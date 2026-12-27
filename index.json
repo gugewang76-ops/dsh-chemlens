@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "ChemLens 作者索引",
+    "en": "ChemLens by gugewang76-ops"
+  },
+  "description": {
+    "zh": "ChemLens 化合物身份与活性助手，核对中文名称、CAS、SMILES 与结构，查看 ChEMBL 实验及文献，批量导出 Excel。",
+    "en": "Verify compound identities, inspect experimental bioactivity and export records with source links."
+  },
+  "metadata": {
+    "categories": {
+      "tools": {
+        "title": {
+          "zh": "研究工具",
+          "en": "Research tools"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-chemlens",
+      "title": {
+        "zh": "ChemLens 化合物身份与活性助手",
+        "en": "ChemLens · Compound Identity and Activity"
+      },
+      "description": {
+        "zh": "ChemLens 化合物身份与活性助手，核对中文名称、CAS、SMILES 与结构，查看 ChEMBL 实验及文献，批量导出 Excel。",
+        "en": "Verify compound identities, inspect experimental bioactivity and export records with source links."
+      },
+      "author": "gugewang76-ops",
+      "homepage": "https://github.com/gugewang76-ops/dsh-chemlens#readme",
+      "repository": {
+        "url": "https://github.com/gugewang76-ops/dsh-chemlens"
+      },
+      "metadata": {
+        "category": "tools",
+        "keywords": [
+          "化合物",
+          "化合物身份",
+          "生物活性",
+          "靶点",
+          "分子结构",
+          "PubChem",
+          "ChEMBL",
+          "CAS",
+          "SMILES",
+          "InChIKey",
+          "ChemLens"
+        ]
+      },
+      "icon": "https://raw.githubusercontent.com/gugewang76-ops/dsh-chemlens/main/assets/icon.png",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798380149,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/gugewang76-ops/dsh-chemlens",
+            "commit": "65a06ec2fb381e3957eceb17dfb23f2d6c3b0a6b"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.5 <0.4.0"
+          }
+        }
+      ]
+    }
+  ]
+}
