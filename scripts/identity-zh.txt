@@ -1,0 +1,355 @@
+96|Acetoacetic acid|乙酰乙酸
+101|3-hydroxybenzaldehyde|间羟基苯甲醛|3-羟基苯甲醛
+126|4-hydroxybenzaldehyde|对羟基苯甲醛|4-羟基苯甲醛
+175|Acetate|乙酸根|醋酸根
+179|Acetoin|乙偶姻|3-羟基-2-丁酮
+199|Agmatine|胍丁胺
+203|Allantoic acid|尿囊酸
+204|Allantoin|尿囊素
+215|Aminoacetone|氨基丙酮
+227|Anthranilic acid|邻氨基苯甲酸
+240|Benzaldehyde|苯甲醛
+242|Benzoate|苯甲酸根
+244|Benzyl alcohol|苯甲醇|苄醇
+247|Glycine betaine|甜菜碱|甘氨酸甜菜碱
+249|Betaine aldehyde|甜菜碱醛
+259|Bromide|溴离子
+261|Butanal|丁醛
+262|Butane-2,3-diol|2,3-丁二醇
+263|Butan-1-ol|正丁醇|1-丁醇
+264|Butyric acid|丁酸|正丁酸
+271|Calcium(2+)|钙离子|Ca²⁺
+273|Cadaverine|尸胺|1,5-戊二胺
+278|Carbamoyl phosphate|氨甲酰磷酸
+281|Carbon monoxide|一氧化碳
+283|Formate|甲酸根
+288|Carnitine|肉碱
+297|Methane|甲烷
+307|3-phenylprop-2-enal|肉桂醛
+308|Cinnamyl alcohol|肉桂醇
+309|Aconitic acid|乌头酸
+312|Chloride|氯离子
+335|o-cresol|邻甲酚
+342|m-cresol|间甲酚
+356|Octane|正辛烷
+359|Phloroglucinol|间苯三酚
+385|Pimelic acid|庚二酸
+389|Ornithine|鸟氨酸
+397|Indole-3-acetamide|吲哚-3-乙酰胺
+403|4-aminophenol|对氨基苯酚
+421|Dihydrolipoic acid|二氢硫辛酸
+441|3-hydroxybutyric acid|3-羟基丁酸|β-羟基丁酸
+444|Bupropion|安非他酮
+454|Octanal|辛醛
+457|1-methylnicotinamide|1-甲基烟酰胺
+460|Guaiacol|愈创木酚
+464|N-benzoylglycine|马尿酸|N-苯甲酰甘氨酸
+487|Methylmalonic acid|甲基丙二酸
+496|N1-acetylspermidine|N1-乙酰亚精胺
+499|5-oxoproline|焦谷氨酸
+527|Propanal|丙醛
+568|Dibenzofuran|二苯并呋喃
+598|Coenzyme M|辅酶M
+648|Dihydroorotic acid|二氢乳清酸
+650|Butane-2,3-dione|2,3-丁二酮|双乙酰
+660|3,4-dihydrocoumarin|3,4-二氢香豆素
+670|Dihydroxyacetone|二羟基丙酮
+674|Dimethylamine|二甲胺
+700|Ethanolamine|乙醇胺
+706|Farnesyl diphosphate|法尼基焦磷酸|FPP
+752|Glyceric acid|甘油酸
+756|Glycolaldehyde|羟乙醛
+760|Glyoxylic acid|乙醛酸
+776|Histidinol|组氨醇
+780|Homogentisic acid|尿黑酸
+787|Hydroxylamine|羟胺
+795|1H-imidazole|咪唑
+798|1H-indole|吲哚
+802|Indole-3-acetic acid|吲哚乙酸|吲哚-3-乙酸|IAA
+807|Diiodine|碘单质
+813|Potassium(1+)|钾离子
+835|Dehydroascorbic acid|脱氢抗坏血酸
+851|Selenocysteine|硒半胱氨酸
+863|Lipoamide|硫辛酰胺
+864|Lipoic acid|硫辛酸
+880|Methylglyoxal|甲基乙二醛|丙酮醛
+888|Magnesium(2+)|镁离子
+903|N-acetylserotonin|N-乙酰血清素
+904|N-phenylacetamide|乙酰苯胺
+916|N1-acetylspermine|N1-乙酰精胺
+923|Sodium(1+)|钠离子
+931|Naphthalene|萘
+943|Nitrate|硝酸根
+946|Nitrite|亚硝酸根
+948|Dinitrogen oxide|氧化亚氮
+951|Noradrenaline|去甲肾上腺素
+957|Octan-1-ol|正辛醇
+961|Hydroxide|氢氧根
+964|3-hydroxypyruvic acid|羟基丙酮酸
+967|Orotic acid|乳清酸
+970|Oxaloacetic acid|草酰乙酸
+972|Oxalosuccinic acid|草酰琥珀酸
+974|Oxamic acid|草氨酸
+980|4-nitrophenol|对硝基苯酚
+984|Hexadecanal|十六醛
+988|Pantothenic acid|泛酸|维生素B5
+995|Phenanthrene|菲
+998|Phenylacetaldehyde|苯乙醛
+999|Phenylacetic acid|苯乙酸
+1001|2-phenylethylamine|苯乙胺
+1014|Phosphocholine|磷酸胆碱
+1018|Picolinic acid|吡啶甲酸
+1021|Porphobilinogen|卟胆原
+1030|Propane-1,2-diol|1,2-丙二醇|丙二醇
+1031|Propan-1-ol|正丙醇
+1032|Propionic acid|丙酸
+1045|Putrescine|腐胺
+1048|1H-pyrazole|吡唑
+1049|Pyridine|吡啶
+1050|Pyridoxal|吡哆醛
+1057|Pyrogallol|焦没食子酸|邻苯三酚
+1061|phosphate(3−)|磷酸根
+1066|Quinolinic acid|喹啉酸
+1068|Dimethyl sulfide|二甲硫醚
+1084|thiosulfate(2−)|硫代硫酸根
+1090|selenite(2−)|亚硒酸根
+1102|Spermidine|亚精胺
+1103|Spermine|精胺
+1112|Succinic semialdehyde|琥珀酸半醛
+1117|Sulfate|硫酸根
+1119|Sulfur dioxide|二氧化硫
+1146|Trimethylamine|三甲胺
+1150|Tryptamine|色胺
+1178|Urocanic acid|尿刊酸
+1245|Vanillylmandelic acid|香草扁桃酸
+1292|Mandelic acid|扁桃酸
+1318|1,10-phenanthroline|邻菲罗啉|1,10-菲罗啉
+1474|2,2'-bipyridine|2,2′-联吡啶
+1567|Mercaptoethanol|巯基乙醇|β-巯基乙醇
+1738|Homovanillic acid|高香草酸
+1880|7,8-dihydroxyflavone|7,8-二羟基黄酮
+1890|7-hydroxyflavanone|7-羟基黄烷酮
+1923|Quinolin-8-ol|8-羟基喹啉
+2082|Albendazole|阿苯达唑
+2083|Albuterol|沙丁胺醇
+2130|Amantadine|金刚烷胺
+2146|Aminoguanidine|氨基胍
+2157|Amiodarone|胺碘酮
+2160|Amitriptyline|阿米替林
+2187|Anastrozole|阿那曲唑
+2206|Antipyrine|安替比林
+2214|Apocynin|夹竹桃麻素
+2265|Azathioprine|硫唑嘌呤
+2331|Benzamide|苯甲酰胺
+2332|Benzamidine|苯甲脒
+2337|Benzocaine|苯佐卡因
+2361|β-naphthoflavone|β-萘黄酮
+2405|Bisoprolol|比索洛尔
+2537|Camphor|樟脑
+2541|Candesartan|坎地沙坦
+2585|Carvedilol|卡维地洛
+3081361|Vandetanib|凡德他尼
+3899|Leflunomide|来氟米特
+3845|Kynurenic acid|犬尿喹啉酸
+5564|Triclosan|三氯生
+4763|Phenobarbital|苯巴比妥
+92729|γ-tocopherol|γ-生育酚
+6451164|Rilpivirine|利匹韦林
+3117|Disulfiram|双硫仑
+5092|Rolipram|咯利普兰
+5280360|Prostaglandin E2|前列腺素E2|PGE2
+3435|Furazolidone|呋喃唑酮
+28557|18-crown-6|18-冠-6
+3194|Ebselen|依布硒啉
+24826799|Ponatinib|普纳替尼
+77991|Rivastigmine|卡巴拉汀
+5327|Sulfamethazine|磺胺二甲嘧啶
+60795|Aripiprazole|阿立哌唑
+110635|Tadalafil|他达拉非
+5280492|Leukotriene B4|白三烯B4|LTB4
+5479537|Cefepime|头孢吡肟
+6041|Phenylephrine|去氧肾上腺素
+31211|Zingerone|姜酮
+2724705|Levoglucosan|左旋葡萄糖酐
+457964|Aphidicolin|蚜栖菌素
+5280493|Leukotriene C4|白三烯C4|LTC4
+5879|Androsterone|雄酮
+26879|Levamisole|左旋咪唑
+638015|All-trans-retinal|全反式视黄醛
+5281222|Butein|紫铆素
+9931954|Rucaparib|卢卡帕利
+8417|Scoparone|滨蒿内酯
+104850|Rimonabant|利莫那班
+5282347|α-tocotrienol|α-生育三烯酚
+5742673|Cefotaxime|头孢噻肟
+6604200|Nitrofurantoin|呋喃妥因
+54671008|Raltegravir|拉替拉韦
+5610|Tyramine|酪胺
+7955|Melamine|三聚氰胺
+36294|Tobramycin|妥布霉素
+3034034|Quinine|奎宁
+222285|Erythritol|赤藓糖醇
+5282349|γ-tocotrienol|γ-生育三烯酚
+5324346|Fluvoxamine|氟伏沙明
+5479529|Cefuroxime|头孢呋辛
+10113978|Pazopanib|帕唑帕尼
+11243969|Saxagliptin|沙格列汀
+68570|17α-estradiol|17α-雌二醇
+71815|Secnidazole|塞克硝唑
+11167602|Regorafenib|瑞戈非尼
+42611257|Vemurafenib|维莫非尼
+5215|Sulfadiazine|磺胺嘧啶
+5505|Tolbutamide|甲苯磺丁脲
+5490064|Avicularin|扁蓄苷
+6585|Peracetic acid|过氧乙酸
+11683|Megestrol acetate|醋酸甲地孕酮
+36336|15-crown-5|15-冠-5
+3000226|Fusidic acid|夫西地酸
+9926791|Tofacitinib|托法替布
+24958200|Niraparib|尼拉帕利
+44480399|Fruquintinib|呋喹替尼
+68289010|Savolitinib|赛沃替尼
+7762|Ethyl butyrate|丁酸乙酯
+31423|Pyrene|芘
+94312|Dihydrouridine|二氢尿苷
+492405|Favipiravir|法匹拉韦
+854026|Huperzine A|石杉碱甲
+5282367|Menaquinone-4|甲萘醌类维生素K2（MK-4）|MK-4
+3111|Metamizole|安乃近
+3121|Valproic acid|丙戊酸
+3547|Fasudil|法舒地尔
+5578|Trimethoprim|甲氧苄啶
+5757|17β-estradiol|17β-雌二醇
+5870|Estrone|雌酮
+5282350|δ-tocotrienol|δ-生育三烯酚
+5288783|Calcipotriol|卡泊三醇
+5318997|Icariin|淫羊藿苷
+25141092|Entrectinib|恩曲替尼
+4477|Niclosamide|氯硝柳胺
+68740|Zoledronic acid|唑来膦酸
+73412|Madecassic acid|羟基积雪草酸
+132971|Abiraterone|阿比特龙
+216210|Dabigatran|达比加群
+452548|Teniposide|替尼泊苷
+4044|Mefenamic acid|甲芬那酸
+13109|Levonorgestrel|左炔诺孕酮
+57449|D-lysine|D-赖氨酸
+72429|Leupeptin|亮抑酶肽
+107970|Fingolimod|芬戈莫德
+449193|Roflumilast|罗氟司特
+11450633|Alogliptin|阿格列汀
+24821094|Ibrutinib|伊布替尼
+44205240|Baricitinib|巴瑞替尼
+2682|Hexadecan-1-ol|十六醇|鲸蜡醇
+4632|Oxybenzone|二苯酮-3
+5403|Terbutaline|特布他林
+6167|(S)-colchicine|秋水仙碱
+8193|Dodecan-1-ol|十二醇
+68861|Dienogest|地诺孕素
+644241|Nilotinib|尼洛替尼
+54726191|Dolutegravir|多替拉韦
+2942|Dacarbazine|达卡巴嗪
+2973|Desferrioxamine B|去铁胺B
+3840|Kojic acid|曲酸
+7237|o-xylene|邻二甲苯
+8249|Phenformin|苯乙双胍
+21648|Raspberry ketone|覆盆子酮
+24823|Ozone|臭氧
+60825|Lamivudine|拉米夫定
+60871|Adefovir pivoxil|阿德福韦酯
+441199|Cefoxitin|头孢西丁
+5281544|Oleuropein|橄榄苦苷
+5282452|Pitavastatin|匹伐他汀
+10182969|Apixaban|阿哌沙班
+5355|Sulpiride|舒必利
+9085|L-homoarginine|L-高精氨酸
+10281|Thymoquinone|百里醌
+39042|Bezafibrate|苯扎贝特
+60172|Adefovir|阿德福韦
+60877|Emtricitabine|恩曲他滨
+5280980|Clavulanic acid|克拉维酸
+5282348|β-tocotrienol|β-生育三烯酚
+5328940|Bosutinib|博舒替尼
+11954171|Asiaticoside|积雪草苷
+25271887|Pregabalin|普瑞巴林
+4421|Nalidixic acid|萘啶酸
+4781|Phenylbutazone|保泰松
+4912|Probucol|普罗布考
+11294|Malachite green|孔雀石绿
+441140|Griseofulvin|灰黄霉素
+5273569|Fraxetin|秦皮素
+9809542|Ginsenoside F1|人参皂苷F1
+54675769|Novobiocin|新生霉素
+54690031|Lornoxicam|氯诺昔康
+2796|Clofibrate|氯贝丁酯
+37768|Amikacin|阿米卡星
+39186|Diltiazem|地尔硫卓
+114811|Florfenicol|氟苯尼考
+439302|Oxytocin|催产素
+441074|Quinidine|奎尼丁
+5281718|Trans-piceid|反式虎杖苷|虎杖苷
+15951529|Enzalutamide|恩扎卢胺
+44462760|Dabrafenib|达拉非尼
+4054|Memantine|美金刚
+6853|Fluorene|芴
+8663|2-naphthol|2-萘酚|β-萘酚
+445858|Trans-ferulic acid|反式阿魏酸
+439655|D-tartaric acid|D-酒石酸
+11333|Lactulose|乳果糖
+5222465|Sodium butyrate|丁酸钠
+119245|Dioscin|薯蓣皂苷
+639665|Xanthohumol|黄腐酚
+14340|Dihydroferulic acid|二氢阿魏酸
+439353|β-D-galactose|β-D-半乳糖
+6134|β-lactose|β-乳糖
+444212|Trans-aconitic acid|反式乌头酸
+71070|D-arginine|D-精氨酸
+7027|D-glucono-1,5-lactone|葡萄糖酸内酯
+5281227|Canthaxanthin|角黄素
+5281680|Quercetagetin|万寿菊素
+64959|Xanthosine|黄苷
+135191|D-xylopyranose|D-吡喃木糖|木糖
+24360|Camptothecin|喜树碱
+449093|Trans-zeatin|反式玉米素
+6255|β-maltose|β-麦芽糖
+71082|D-ornithine|D-鸟氨酸
+151261|D-ribulose|D-核酮糖
+444041|β-cyclodextrin|β-环糊精
+638014|β-ionone|β-紫罗兰酮
+5281600|Amentoflavone|穗花杉双黄酮
+6918840|Rebaudioside A|莱鲍迪苷A
+11790|α-naphthoflavone|α-萘黄酮
+5282160|quercetin 7-O-β-D-glucoside|槲皮素-7-O-β-D-葡萄糖苷
+68374|7-methylxanthine|7-甲基黄嘌呤
+123938|L-γ-glutamyl-L-cysteine|γ-谷氨酰半胱氨酸
+5281894|7-hydroxyflavone|7-羟基黄酮
+18950|D-mannopyranose|D-吡喃甘露糖|甘露糖
+736186|Isoferulic acid|异阿魏酸
+5316900|3,3'-dimethylquercetin|3,3′-二甲基槲皮素
+5289590|D-xylulose|D-木酮糖
+11349|Flavonol|黄酮醇母核|黄酮醇
+689014|7,8-dimethoxyflavone|7,8-二甲氧基黄酮
+5282073|4',7-dihydroxyflavone|4′,7-二羟基黄酮
+5460407|L-threonic acid|L-苏糖酸
+444539|Trans-cinnamic acid|反式肉桂酸
+54679073|L-ascorbic acid 2-phosphate|L-抗坏血酸-2-磷酸
+65084|(+)-gallocatechin|(+)-没食子儿茶素
+96118|4',5,6,7-tetramethoxyflavone|4′,5,6,7-四甲氧基黄酮
+444913|α-cyclodextrin|α-环糊精
+5280784|All-trans-phytoene|全反式八氢番茄红素
+442583|5,6,7-trimethoxyflavone|5,6,7-三甲氧基黄酮
+90008|D-psicose|D-阿洛酮糖|阿洛酮糖
+94156|Flavan|黄烷
+439357|α-D-galactose|α-D-半乳糖
+4369188|α-carotene|α-胡萝卜素
+439163|D-fructofuranose|D-呋喃果糖|D-果糖|果糖|Fructose
+24310|β-D-fructopyranose|β-D-吡喃果糖|果糖
+107957|(+)-catechin monohydrate|(+)-儿茶素一水合物
+148123|Docetaxel trihydrate|多西他赛三水合物
+11540687|Dasatinib monohydrate|达沙替尼一水合物
+3062316|Dasatinib (anhydrous)|达沙替尼（无水）|达沙替尼
+53297473|Saxagliptin hydrate|沙格列汀水合物
+22420|Cyclophosphamide hydrate|环磷酰胺水合物
+62921|Cephalexin monohydrate|头孢氨苄一水合物
+53239799|Alectinib hydrochloride|盐酸阿来替尼
+46908927|Ponatinib hydrochloride|盐酸普纳替尼

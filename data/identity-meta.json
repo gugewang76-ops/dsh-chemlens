@@ -1,0 +1,575 @@
+{
+  "version": "0.1.0",
+  "snapshot": "2026-12-27",
+  "count": 10795,
+  "fields": {
+    "cid": 10795,
+    "chebi": 10794,
+    "chembl": 8349,
+    "cas": 10607,
+    "extraCas": 1,
+    "zh": 716,
+    "key": 10795,
+    "smiles": 10795,
+    "iupac": 10756,
+    "formula": 10795,
+    "logp": 10196,
+    "tpsa": 10795,
+    "hbd": 10795,
+    "hba": 10795,
+    "rot": 10795,
+    "parent": 59
+  },
+  "sources": [
+    "ChEBI 258",
+    "UniChem 2026-12-26",
+    "PubChem PUG REST",
+    "ChEMBL 37"
+  ],
+  "tool": "RDKit 2026.09.3",
+  "checked": 10852,
+  "skipped": {
+    "key_mismatch": 49,
+    "smiles_or_inchi_mismatch": 8
+  },
+  "sha256": "fdc12410b18b97143f2badc15ff916d183c48383aecd93bc2ee538b3e08e2d1d",
+  "inputs": [
+    {
+      "path": "chebi/compounds.tsv.gz",
+      "size": 7107745,
+      "sha256": "bacb7e05011b92b7be4384d6378456273d07493ef7de203e49ded199474bb520"
+    },
+    {
+      "path": "chebi/chemical_data.tsv.gz",
+      "size": 3756859,
+      "sha256": "d77eb2ed76a38df89d5b4303f49f5e21bc59850bac898d5fefc0d913dde2c33d"
+    },
+    {
+      "path": "chebi/database_accession.tsv.gz",
+      "size": 4399158,
+      "sha256": "e6e937103b756140742f9c1239d9bf4462bcff7e52d040ab157dcadd86b3c3b0"
+    },
+    {
+      "path": "chebi/structures.tsv.gz",
+      "size": 93022234,
+      "sha256": "4988bc091c5a5a1e4fbc1c58186ae87c3263f052075870e027e344121421046f"
+    },
+    {
+      "path": "chebi/names.tsv.gz",
+      "size": 9788508,
+      "sha256": "63967f8aef539e7e667486c2086cfb599a314716c7c5e81da0fe5c77d33289f4"
+    },
+    {
+      "path": "chebi/status.tsv.gz",
+      "size": 82,
+      "sha256": "4cc8b2d6a67f7b485e5531c59d8681afa2bd788a7e2213e440195cf4fe5fc9c3"
+    },
+    {
+      "path": "unichem/src7src22.txt.gz",
+      "size": 1426702,
+      "sha256": "23555bf09c81ac078b0ae4bb7e49959fa59e0d66fbd12d2252611b84f4e89324"
+    },
+    {
+      "path": "unichem/src1src7.txt.gz",
+      "size": 371008,
+      "sha256": "442530fbbf4334f433e82d6ed89fddd758c4583dc2014d78d3d1a05d73f93228"
+    },
+    {
+      "path": "pubchem/82b986afdb260049.json",
+      "size": 78967,
+      "sha256": "45fe9e7c15fad70e7ed75a2f285b8b02585ac4fd47dd3fb5df925ea8a5d95def"
+    },
+    {
+      "path": "pubchem/db5c9226dee906f4.json",
+      "size": 83250,
+      "sha256": "49c01f921d2d4a93287ac2be8b780afe95177f77325b6374264224344d5a7ddd"
+    },
+    {
+      "path": "pubchem/037a881462e995d9.json",
+      "size": 85928,
+      "sha256": "9360fa912bfad8f0a2d89bb8a0988c18c8993b07738ce25575b042d59526367b"
+    },
+    {
+      "path": "pubchem/2893a32761ff9bad.json",
+      "size": 84999,
+      "sha256": "127b13f64c097dcdfa6218158a43cfa3213aa399a3df93744e380c5a71745fed"
+    },
+    {
+      "path": "pubchem/708295c23c7e2c9d.json",
+      "size": 86842,
+      "sha256": "9c5a5c71b5ade3dc77e0456a44fd49d79211b71f8598e8787eb2e004cc9c340a"
+    },
+    {
+      "path": "pubchem/21e94a7393d0547a.json",
+      "size": 80996,
+      "sha256": "3d40572eb59bc3ea0acfd3ecfaabf7c07032c897dafa27183e910164cef2623c"
+    },
+    {
+      "path": "pubchem/c97dd44162cecd32.json",
+      "size": 79289,
+      "sha256": "8fc087e420d518e4741c73f77b898dc14d6d18e4d7f949060b4c63a0a02fdd51"
+    },
+    {
+      "path": "pubchem/f5626f3e23e97a9f.json",
+      "size": 81230,
+      "sha256": "c13a6741c635505f98085d594cba77d2ed1c238f54d6007fd266e05fe81ae527"
+    },
+    {
+      "path": "pubchem/0af9e238c7e5a383.json",
+      "size": 81023,
+      "sha256": "d36af9ecb1e372f6652a213c5406fa6573dbc4578a08b2fa59a0eb72f4575068"
+    },
+    {
+      "path": "pubchem/cec004d7324273c2.json",
+      "size": 81215,
+      "sha256": "9c2414c9ddf76f3252214f796c4405400a5dc685e73b1e52a35bda92d0528cbc"
+    },
+    {
+      "path": "pubchem/07cba9231efaf641.json",
+      "size": 82767,
+      "sha256": "8bb2d6fbb3d4e8c6b840478e16657c138a07ab3803d687b7b0d76d4473f64548"
+    },
+    {
+      "path": "pubchem/534729b1879dfa05.json",
+      "size": 84866,
+      "sha256": "0c82547695ef0a2fb6c0df29775e2da2c4170480d30cbc4f3f194e8c01118a6d"
+    },
+    {
+      "path": "pubchem/8f86814bd96a2448.json",
+      "size": 84622,
+      "sha256": "ced663462fea5b183539d863c13c765ae9641b5a22efb7c30d5ff89f5d847165"
+    },
+    {
+      "path": "pubchem/181215fffe111a0e.json",
+      "size": 84237,
+      "sha256": "4450e8f187d847540bc88a7f554e575e43e430e264e4403919156913365b330b"
+    },
+    {
+      "path": "pubchem/1b10358310b00ec4.json",
+      "size": 76968,
+      "sha256": "2a428ea181707106c12a8b02ab882b23a3efa8dbefca9277c4f16defaef18a4d"
+    },
+    {
+      "path": "pubchem/9eaed2453524f5c3.json",
+      "size": 77496,
+      "sha256": "e7dcc8a3b41fbd17a606e78ced7f6650347d4a4cdb9e7cc53a8316b183698dac"
+    },
+    {
+      "path": "pubchem/05d8514f8e35bbcc.json",
+      "size": 88131,
+      "sha256": "5848a42eb8dac6102c978bd2cba2ca96e594fec4d130122718d0252ce3330af0"
+    },
+    {
+      "path": "pubchem/e7c5ff4b3a02a33e.json",
+      "size": 75107,
+      "sha256": "635c5e5d28eb9d8ac2174ac2857f3344b29f679da6da62ff8edeaefbb08c83a8"
+    },
+    {
+      "path": "pubchem/49a80000f588f136.json",
+      "size": 87127,
+      "sha256": "1e4fb4f8b8f6eb12751656a7fac7b3a7af160d471580f53d51107c0c3084525d"
+    },
+    {
+      "path": "pubchem/84e02aa5d83d3140.json",
+      "size": 72557,
+      "sha256": "edcb20f55919564e058a1f1c543182515ff8e2fbc417c82c74e8309fdaf1acb1"
+    },
+    {
+      "path": "pubchem/21b6c2f396fd986f.json",
+      "size": 86551,
+      "sha256": "8e31f8c03d5a96db430dd4fae951482cd45347548ba8a93493db8b4bdc14e661"
+    },
+    {
+      "path": "pubchem/0dd01b2cd2c9adb1.json",
+      "size": 77211,
+      "sha256": "b732d9643e3c483e303c0c4ce9ddc40d34673cd2c938570180fcbff9198d966b"
+    },
+    {
+      "path": "pubchem/c97798b9217e3012.json",
+      "size": 86899,
+      "sha256": "84476a8898b7c0a1a160b1d2c214c1e3463f4621e1df435d312c59647c26deca"
+    },
+    {
+      "path": "pubchem/2f6a6058aff7973f.json",
+      "size": 72994,
+      "sha256": "14111f7062beacfa5051ee6603f9250488aa2cf50ef5a52876d939cb18c27906"
+    },
+    {
+      "path": "pubchem/11d25c1f8c01253b.json",
+      "size": 90532,
+      "sha256": "8f8d91b6b72d08736550148b096decec91886ca7f3dcfd26ccc53adcfdd82af5"
+    },
+    {
+      "path": "pubchem/3b71619be5f5734a.json",
+      "size": 69712,
+      "sha256": "ec2cefc91c1454b8c4a2637e23e0f379f7ebb9e5b88a1646aedb9b9acda01f37"
+    },
+    {
+      "path": "pubchem/87e232f19e677efb.json",
+      "size": 85340,
+      "sha256": "36d656cef081ca87c5ae7eb5b20c72d51490025683191d61ae7b4d9d170aefe3"
+    },
+    {
+      "path": "pubchem/69ac4ca246c71896.json",
+      "size": 86321,
+      "sha256": "a735d53367dd027ee439a7e05f558ce9a88d0f9870823dd8cf3f2010928bb775"
+    },
+    {
+      "path": "pubchem/27f456d3caa420c9.json",
+      "size": 78080,
+      "sha256": "9acae0f6ecda578276b6dcf1e39680a5f61ee2a7c0fdc1c2eb6842c37f726029"
+    },
+    {
+      "path": "pubchem/7423b76bb61d27a4.json",
+      "size": 86183,
+      "sha256": "aca156d1c6300b95df3a4e66c10ad7fe81fa6b7c7d32ce000865cde2742047a5"
+    },
+    {
+      "path": "pubchem/fd7eb2705bc5c743.json",
+      "size": 70153,
+      "sha256": "abf99f4b34b28c6e9345b33818d2c4cccbbb578d187af28f8216a031b5b79bfc"
+    },
+    {
+      "path": "pubchem/dc7c3fe8c7030cb9.json",
+      "size": 84536,
+      "sha256": "2f69f3daa97a4cf1ade86ee9d48943538a4880f0b5c464d78122539c16661423"
+    },
+    {
+      "path": "pubchem/1dda128cb02c8883.json",
+      "size": 77224,
+      "sha256": "40c41f31d7379d16869caf4951fd073769744ed8850db064266d774cc163e5c4"
+    },
+    {
+      "path": "pubchem/7da55695561dabe8.json",
+      "size": 76998,
+      "sha256": "ecf71944d9d781cff05de3b5d17691ac84ad677e743f4decdf04b68aa2db5d75"
+    },
+    {
+      "path": "pubchem/8e1d33448f575d5f.json",
+      "size": 83791,
+      "sha256": "0367edc3b640f9e8b0de65654a5321b37db75a8a84c73681bd4a3b825e3f31b6"
+    },
+    {
+      "path": "pubchem/e056b99a94bd81a1.json",
+      "size": 71003,
+      "sha256": "f865c6d9f90de5936944f2c9e1ee322f83e7af7f81d0af02fabf21d4ce52b120"
+    },
+    {
+      "path": "pubchem/a4dee3895500533f.json",
+      "size": 87697,
+      "sha256": "a4303cc8c431aeddd87482168162267051997e1716f2a35534a15a4a9c7a42bf"
+    },
+    {
+      "path": "pubchem/5a5a77493f81463d.json",
+      "size": 83189,
+      "sha256": "1421d693d3da1ae62f9c196893209000f67877f89b0517f217f98bb538a72ee5"
+    },
+    {
+      "path": "pubchem/62ec2e6af006e248.json",
+      "size": 70876,
+      "sha256": "a9d4a2d23cffddf9c966d261e8eefb236785d4db7078c0f87b25926febf378b2"
+    },
+    {
+      "path": "pubchem/43ef58149a2b62ab.json",
+      "size": 85033,
+      "sha256": "c876d334c209cc85dbe972412aee4b8ce84a73893b64af8b99406f307e391bdf"
+    },
+    {
+      "path": "pubchem/28f08765ec6f1607.json",
+      "size": 74009,
+      "sha256": "47080dadeacd4e45c523d7a021368e85c814049125826e0c1246007ae0e44cd8"
+    },
+    {
+      "path": "pubchem/5cc7441cb7ab238b.json",
+      "size": 73924,
+      "sha256": "fb5d56028a7ae518760d9ad3aa230a1e9bc21257e922ca786223f6d3501a2b73"
+    },
+    {
+      "path": "pubchem/093852734840973a.json",
+      "size": 84809,
+      "sha256": "c3ab4236af5dfff5191f466bacf58ae6637623451b707414bd2e8f5dcfd67edd"
+    },
+    {
+      "path": "pubchem/f97ccdc044efc709.json",
+      "size": 86466,
+      "sha256": "8ceef5e05077646be2c60df95a23ae75bc66b82e83abdd43b2925b3776bab863"
+    },
+    {
+      "path": "pubchem/61ef290b8f4e87a2.json",
+      "size": 69924,
+      "sha256": "58edad81d62a479960070748d05590876cd551a6f1460b9090520ddf55f070c5"
+    },
+    {
+      "path": "pubchem/05ac275ef2238660.json",
+      "size": 88817,
+      "sha256": "ec189b7f3ea8a424ae9eb622e0542f549d7d95d27625a7d142625d3af4bbfe5b"
+    },
+    {
+      "path": "pubchem/4866b6500f82580f.json",
+      "size": 72898,
+      "sha256": "59a57ebaae4789e1916c6448a9ed63bbb52f6499bff4b1291c081757a219ac90"
+    },
+    {
+      "path": "pubchem/2c32f26ed1d59889.json",
+      "size": 69432,
+      "sha256": "d2dca54b80f2e87f6c4e51f13a80b321e2ef3ddeaca8436a43d43d493c885218"
+    },
+    {
+      "path": "pubchem/c4e7d70b3f896136.json",
+      "size": 79661,
+      "sha256": "c1b92c6c6b80bfd38274b51217073dfc3b5264b5ff13ffaf561de45d4d9a0f2d"
+    },
+    {
+      "path": "pubchem/f449adae052f35fa.json",
+      "size": 87579,
+      "sha256": "aea892d045e66bb256ac0e50090f774376ad9e2d4ff4af886515c0a3c0f15be7"
+    },
+    {
+      "path": "pubchem/da9f829fcce5803c.json",
+      "size": 88481,
+      "sha256": "9cbfe0e77591908acf7fc07433651e7352e8edee77c5b25eae6709d827039ab4"
+    },
+    {
+      "path": "pubchem/f01bcebf74f8d34c.json",
+      "size": 70559,
+      "sha256": "0ffe060e5e7c91d46193965adf7ffc702046e1d5786720bf3b0ee147287a6224"
+    },
+    {
+      "path": "pubchem/a7500e75e717b740.json",
+      "size": 87998,
+      "sha256": "b5e2a03642b4a2fd481fa0df7b3dc56d052435ccc67e92eb256caca63dc3a6b6"
+    },
+    {
+      "path": "pubchem/a735b91d4113e8b3.json",
+      "size": 91034,
+      "sha256": "ef2a880ce67232686307f44bd0e4249b046099a293323cb30c4c36117d448a93"
+    },
+    {
+      "path": "pubchem/6dc84a51e384945b.json",
+      "size": 67736,
+      "sha256": "e84c8e446eb4b64d023f8876dbe1ca4c89b4dad71d9c5963e98ea5d1af1ca74d"
+    },
+    {
+      "path": "pubchem/f547d86cb493aeb5.json",
+      "size": 76761,
+      "sha256": "541483cb1e37673ca8d956c83a9964a2af6b8eaa450e2794b679665adeb8da27"
+    },
+    {
+      "path": "pubchem/670931f80795c714.json",
+      "size": 86276,
+      "sha256": "caf0bc70731c4216ecc61bb3d6230e4b39776362f334c5b5355aac1ee219cca8"
+    },
+    {
+      "path": "pubchem/63ef5016359f7451.json",
+      "size": 83711,
+      "sha256": "78e779043d5af88dac703829a0a7a6da70c3bdb14c382d9216c7fde98915dc38"
+    },
+    {
+      "path": "pubchem/9f46570d0be0f59d.json",
+      "size": 83796,
+      "sha256": "4e351c87d504ef71a7598a0a62eb7b0138bbf964e4388034aa7d09a588c8e51b"
+    },
+    {
+      "path": "pubchem/5d2cecd4ed7b6194.json",
+      "size": 76879,
+      "sha256": "f0038e2ad42f1eb8add78fa2a94ca2f9b923e6342d0510a3971fdd3eaca062c4"
+    },
+    {
+      "path": "pubchem/6c93c4316818cacb.json",
+      "size": 87923,
+      "sha256": "052b635fae5aeb556bd5bc3543a17509fb942a62d9b38ebc3b198bc319bb13ff"
+    },
+    {
+      "path": "pubchem/2824dc32253316ee.json",
+      "size": 75505,
+      "sha256": "818b49f6528ede34b3182b6f9c6eff8ddbb6d68cb2d2691f44cbece61953cc3c"
+    },
+    {
+      "path": "pubchem/e34cdf85074aef42.json",
+      "size": 67609,
+      "sha256": "3e64f287efb2102e61e838c1b92a0c56cdd54e5bb6c5c7ef20714e5e88944e13"
+    },
+    {
+      "path": "pubchem/0e559a9e78d5ff40.json",
+      "size": 80251,
+      "sha256": "efd67736a2380b464b51b4f21ffd4446c0ae2a1f317da92c6cd6e34194352af4"
+    },
+    {
+      "path": "pubchem/46bd10910e9ded33.json",
+      "size": 84190,
+      "sha256": "a9e4805c3e636e3be9be35dcf37ecb5f8b74e1fcb49c719793db839ce1e40fd1"
+    },
+    {
+      "path": "pubchem/179dd5137f87b589.json",
+      "size": 90773,
+      "sha256": "b730e5e181ad00b477cfbd53e17421c1017cc521f795049b1b74202357d65368"
+    },
+    {
+      "path": "pubchem/85513edd4048d48b.json",
+      "size": 71154,
+      "sha256": "6657738fc0cee8f6e09c29551d52ce88142a6a0bb4dc879ef236ee0d5143cfaf"
+    },
+    {
+      "path": "pubchem/3c4e878dd809b419.json",
+      "size": 81185,
+      "sha256": "e0d17c11a36aff55e1675e1096a03371e3ea5139f1bae75da07b1aac9862a5ea"
+    },
+    {
+      "path": "pubchem/6027fd94bb0764ad.json",
+      "size": 91500,
+      "sha256": "06cf816bbd64c7bc37b3059e2f1d805fa881f847931f4972e9aa8c8fc3a5ceee"
+    },
+    {
+      "path": "pubchem/819e91090a703b2a.json",
+      "size": 67549,
+      "sha256": "e9a190a3735bbbfb8ae3ca99946176ed0081dfcfdd4f8192fef656c8624f89a7"
+    },
+    {
+      "path": "pubchem/6c4bf2b05c243847.json",
+      "size": 73646,
+      "sha256": "70204ea5301d1da845f80d4a8dd4e0a10c8a99a2bc61993e2c3f6036e0c61ef5"
+    },
+    {
+      "path": "pubchem/ee48a63c2bb8b1af.json",
+      "size": 83804,
+      "sha256": "71ceb61c0dd706bbe23f0e9f3a8676f370c08f7b3df72e3e72cc7f6fbe7afd22"
+    },
+    {
+      "path": "pubchem/9c572bcb11d1dd1e.json",
+      "size": 91958,
+      "sha256": "b0e04fcdb5e72bf391088fc5738672532c46d5d45bd77e11c26137f288e45d4b"
+    },
+    {
+      "path": "pubchem/16ca8cea8b2745a5.json",
+      "size": 78216,
+      "sha256": "b2b86a25d1c6530232aefaaebbd8a0d0cac015812cebf2d9e77bee6362e0518a"
+    },
+    {
+      "path": "pubchem/3a479f0a73e75690.json",
+      "size": 77988,
+      "sha256": "b5b220afef7c2cbdc7f3a16c450741b55438b60ee59c3648bf89fb4714129f8f"
+    },
+    {
+      "path": "pubchem/ef6898cf6a360240.json",
+      "size": 90018,
+      "sha256": "ecd275c20840f73500a76ba2ef81a00654792ff049e2955b5158039101cc6f75"
+    },
+    {
+      "path": "pubchem/47c0837430828816.json",
+      "size": 84282,
+      "sha256": "f5e8408b46617763c1f7fcd7d168eee7a7b68fde862123457fb51cc8849648ef"
+    },
+    {
+      "path": "pubchem/75d16172f44cff59.json",
+      "size": 75316,
+      "sha256": "0ee88c7e540699603b01047f0e2492688551adbacb331f9d3573e7cc22791e4a"
+    },
+    {
+      "path": "pubchem/c3881f752cb55c6c.json",
+      "size": 84308,
+      "sha256": "a87fbad0841f3962ce5c5fb7b6a4bc85bb2a2ae01d53670f170e4a07dfc2e303"
+    },
+    {
+      "path": "pubchem/99713c22d566ca8e.json",
+      "size": 91258,
+      "sha256": "31a7233961291b91dc3f358f2bfd5e130cbd6c25a001c83111154bb9bcc900c8"
+    },
+    {
+      "path": "pubchem/069640e9b60ac38e.json",
+      "size": 70512,
+      "sha256": "f27bf7d250d35cdbf0594afa1d92c9e022443b0f88e716eb4210092c93dd68bd"
+    },
+    {
+      "path": "pubchem/638192a47e33456b.json",
+      "size": 80845,
+      "sha256": "8398d5035ff6c13d38d6791211802b14bb6c9625b1e35b617532673e782d4d37"
+    },
+    {
+      "path": "pubchem/0f3927f7a77858a7.json",
+      "size": 84518,
+      "sha256": "45090cb4c0e6ceedcb510430039a41654ef7716e69317ba0066239b53732b1d1"
+    },
+    {
+      "path": "pubchem/b29b1ca5eaac9652.json",
+      "size": 86746,
+      "sha256": "b8becf927c849b6cdac69e65ef4674b59077283bfebd1520d49c17f50a809f21"
+    },
+    {
+      "path": "pubchem/216b7d168d96f3d6.json",
+      "size": 80722,
+      "sha256": "6399be7e57d6acc3c3888daec7e950ae5f13768f4b57d4ce142a09f7ef56d71c"
+    },
+    {
+      "path": "pubchem/fc526e8d1e3ec03f.json",
+      "size": 85983,
+      "sha256": "21983f699e6660314abc1b242b96d004d9f1c9b795b345a40c11a394367c7cec"
+    },
+    {
+      "path": "pubchem/c93ceb3f8dd03317.json",
+      "size": 78346,
+      "sha256": "2f7eaff4c023ee643dd580a1466650957f7e8800c166c7366dabae632f0226be"
+    },
+    {
+      "path": "pubchem/468f316de0c4ffd4.json",
+      "size": 72771,
+      "sha256": "5651d13b8141879d0a6331d4176f0486533680b3d9c1668768f08c369e146d0c"
+    },
+    {
+      "path": "pubchem/6ad0b4963f6279aa.json",
+      "size": 85095,
+      "sha256": "99bbd1289e48c26f294c1efa76da3241794577e497509f8444faa1a826a5d1a3"
+    },
+    {
+      "path": "pubchem/193860144f262fd8.json",
+      "size": 85927,
+      "sha256": "f7f14350da80a27c824e3d5c04388ee720b25cbfdab2851711d80e710d09c1b0"
+    },
+    {
+      "path": "pubchem/e7fb7f83da1c832f.json",
+      "size": 84265,
+      "sha256": "9b3579e1b7beeb7bf54dcbac4026e8f2745309b5812e84e5cc24c70657521e48"
+    },
+    {
+      "path": "pubchem/4663617ede5d47ff.json",
+      "size": 78632,
+      "sha256": "e7038ffad99d7e3113d003ee1e34f4ba8a9e07820ba7491ec2edcde5a5c54b4a"
+    },
+    {
+      "path": "pubchem/0cec2865b301be40.json",
+      "size": 89056,
+      "sha256": "f8352011e3043c467000ac6852239d45e2addc0ea768029b930a186b3fcfadaa"
+    },
+    {
+      "path": "pubchem/6627f87b7478752b.json",
+      "size": 70502,
+      "sha256": "d548f40ada4793649f3b70dd7864399933bdb4bf7c13728f0c017d46e01f0874"
+    },
+    {
+      "path": "pubchem/971337bf1b0392e7.json",
+      "size": 65410,
+      "sha256": "45c3422f75a1c7a11d7a6c94fed2a3492e5daa070c4fa6aa7da6e1530d12c267"
+    },
+    {
+      "path": "pubchem/0d4b4c50a6c61b75.json",
+      "size": 71463,
+      "sha256": "b31d20604fb67d875e9442ee7ee90745730e17034fdec60ff49b5ef58f451a93"
+    },
+    {
+      "path": "pubchem/d215c49d9546325c.json",
+      "size": 66388,
+      "sha256": "de0b8c67dc75c970bce720605a5d6cfccbd1f4ee804e6c1d3c46220d6b5ce966"
+    },
+    {
+      "path": "cas-5793.json",
+      "size": 22034,
+      "sha256": "7445348a71278dbf5519046d6db30173dbdc1cea26616bf9ec361aa797b6a5cb"
+    },
+    {
+      "path": "cas-5284452.json",
+      "size": 8414,
+      "sha256": "58779601ceb744e33acd893b76ee65a9ff9f8e2cfcf354f96cd7b8b25185396f"
+    }
+  ],
+  "labels_sha256": "14bcfcbccfc19480ef4708d9f4b5591c2ef15412796ad230f203104afed93781",
+  "extra_labels_sha256": "15ec5e8ff0371cc9e5907a4570650061f1e480a1841a5c491fb4ee0639e70719"
+}

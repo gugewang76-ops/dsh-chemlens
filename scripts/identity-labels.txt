@@ -1,0 +1,391 @@
+quercetin|槲皮素|栎精|槲皮黄素
+kaempferol|山奈酚|山柰酚|山萘酚
+luteolin|木犀草素|木樨草素
+apigenin|芹菜素|芹黄素
+rutin|芦丁|芸香苷|芸香甙|芦丁苷
+acetylsalicylic acid|阿司匹林|乙酰水杨酸|Aspirin
+ibuprofen|布洛芬|异丁苯丙酸
+caffeine|咖啡因|咖啡碱|咖啡硷
+paracetamol|对乙酰氨基酚|扑热息痛|醋氨酚|Acetaminophen
+metformin|二甲双胍
+metformin hydrochloride|盐酸二甲双胍|二甲双胍盐酸盐
+curcumin|姜黄素|姜黄色素
+resveratrol|白藜芦醇（未指定构型）|白藜芦醇
+trans-resveratrol|反式白藜芦醇|反式-白藜芦醇|白藜芦醇
+cis-resveratrol|顺式白藜芦醇|顺式-白藜芦醇|白藜芦醇
+naringenin|柚皮素（未指定构型）|柚皮素|柚皮苷元
+(S)-naringenin|(S)-柚皮素|柚皮素
+(R)-naringenin|(R)-柚皮素|柚皮素
+naringin|柚皮苷|柚皮甙
+catechin|儿茶素（未指定构型）|儿茶素
+(+)-catechin|(+)-儿茶素|儿茶素
+(-)-catechin|(-)-儿茶素|儿茶素
+(-)-epicatechin|(-)-表儿茶素|表儿茶素
+(-)-epigallocatechin|(-)-表没食子儿茶素|表没食子儿茶素|EGC
+(-)-epigallocatechin 3-gallate|表没食子儿茶素没食子酸酯|表没食子儿茶素-3-没食子酸酯|EGCG
+dexibuprofen|右布洛芬|(S)-布洛芬
+levibuprofen|左布洛芬|(R)-布洛芬
+hesperetin|橙皮素|橙皮苷元
+hesperidin|橙皮苷|橙皮甙
+genistein|染料木素|染料木黄酮|金雀异黄素
+daidzein|大豆苷元|大豆黄酮
+daidzin|大豆苷|大豆甙
+genistin|染料木苷
+baicalin|黄芩苷|黄芩甙
+baicalein|黄芩素|黄芩苷元
+morin|桑色素|桑黄素
+quercitrin|槲皮苷|槲皮素-3-O-鼠李糖苷
+isoquercitrin|异槲皮苷|异槲皮素
+myricetin|杨梅素|杨梅黄酮
+myricitrin|杨梅苷
+fisetin|漆黄素|非瑟酮
+isorhamnetin|异鼠李素
+diosmin|地奥司明
+diosmetin|香叶木素
+flavone|黄酮母核|黄酮
+flavanone|黄烷酮
+puerarin|葛根素
+chrysin|白杨素|柯因
+galangin|高良姜素
+wogonin|汉黄芩素
+pinocembrin|松属素
+vitexin|牡荆素
+isovitexin|异牡荆素
+orientin|荭草苷
+isoorientin|异荭草苷
+epicatechin gallate|表儿茶素没食子酸酯
+kaempferide|山柰素|山奈酚-4′-甲醚
+hyperoside|金丝桃苷
+silibinin|水飞蓟宾
+phloretin|根皮素
+phlorizin|根皮苷
+taxifolin|二氢槲皮素|花旗松素
+tangeretin|橘皮素
+nobiletin|川陈皮素
+liquiritigenin|甘草素
+isoliquiritigenin|异甘草素
+glabridin|光甘草定
+eriocitrin|圣草次苷
+cyanidin|矢车菊素
+delphinidin|飞燕草素
+pelargonidin|天竺葵素
+malvidin|锦葵素
+peonidin|芍药素
+petunidin|矮牵牛素
+chalcone|查耳酮
+isoflavone|异黄酮母核
+pterostilbene|紫檀芪
+piceatannol|白皮杉醇
+ellagic acid|鞣花酸
+gallic acid|没食子酸|五倍子酸
+ferulic acid|阿魏酸
+caffeic acid|咖啡酸
+chlorogenic acid|绿原酸
+rosmarinic acid|迷迭香酸
+sinapic acid|芥子酸
+vanillic acid|香草酸
+protocatechuic acid|原儿茶酸
+p-coumaric acid|对香豆酸
+cinnamic acid|肉桂酸
+vanillin|香兰素|香草醛
+eugenol|丁香酚
+coumarin|香豆素
+umbelliferone|伞形花内酯
+scopoletin|东莨菪内酯
+esculetin|七叶亭
+psoralen|补骨脂素
+xanthotoxin|花椒毒素
+emodin|大黄素
+aloe-emodin|芦荟大黄素
+rhein|大黄酸
+physcion|大黄素甲醚
+chrysophanol|大黄酚
+tanshinone IIA|丹参酮IIA|丹参酮IIA型
+cryptotanshinone|隐丹参酮
+salvianolic acid B|丹酚酸B
+danshensu|丹参素
+arbutin|熊果苷
+glycyrrhizic acid|甘草酸
+glycyrrhetinic acid|甘草次酸
+ginsenoside Rg1|人参皂苷Rg1
+ginsenoside Rb1|人参皂苷Rb1
+ginsenoside Rg3|人参皂苷Rg3
+astragaloside IV|黄芪甲苷
+salidroside|红景天苷
+paeoniflorin|芍药苷
+honokiol|和厚朴酚
+magnolol|厚朴酚
+carnosic acid|鼠尾草酸
+ursolic acid|熊果酸
+oleanolic acid|齐墩果酸
+betulin|白桦脂醇
+betulinic acid|白桦脂酸
+lupeol|羽扇豆醇
+berberine|小檗碱|黄连素
+palmatine|巴马汀
+matrine|苦参碱
+oxymatrine|氧化苦参碱
+sophoridine|槐定碱
+capsaicin|辣椒素|辣椒碱
+piperine|胡椒碱
+theobromine|可可碱
+theophylline|茶碱
+adenine|腺嘌呤
+cytosine|胞嘧啶
+guanine|鸟嘌呤
+thymine|胸腺嘧啶
+uracil|尿嘧啶
+adenosine|腺苷
+inosine|肌苷
+guanosine|鸟苷
+cytidine|胞苷
+uridine|尿苷
+thymidine|胸苷
+xanthine|黄嘌呤
+hypoxanthine|次黄嘌呤
+uric acid|尿酸
+ATP|三磷酸腺苷|腺苷三磷酸
+ADP|二磷酸腺苷|腺苷二磷酸
+AMP|一磷酸腺苷|腺苷一磷酸
+GTP|三磷酸鸟苷
+GMP|一磷酸鸟苷
+NAD(+)|氧化型辅酶I|NAD+
+NADH|还原型辅酶I
+NADP(+)|氧化型辅酶II|NADP+
+NADPH|还原型辅酶II
+coenzyme A|辅酶A
+acetyl-CoA|乙酰辅酶A
+L-lysine|L-赖氨酸|赖氨酸
+L-aspartic acid|L-天冬氨酸|天冬氨酸
+L-asparagine|L-天冬酰胺|天冬酰胺
+L-alanine|L-丙氨酸|丙氨酸
+L-arginine|L-精氨酸|精氨酸
+L-glutamic acid|L-谷氨酸|谷氨酸
+L-glutamine|L-谷氨酰胺|谷氨酰胺
+L-proline|L-脯氨酸|脯氨酸
+L-leucine|L-亮氨酸|亮氨酸
+L-isoleucine|L-异亮氨酸|异亮氨酸
+L-valine|L-缬氨酸|缬氨酸
+L-histidine|L-组氨酸|组氨酸
+L-phenylalanine|L-苯丙氨酸|苯丙氨酸
+L-tyrosine|L-酪氨酸|酪氨酸
+L-threonine|L-苏氨酸|苏氨酸
+L-cysteine|L-半胱氨酸|半胱氨酸
+L-cystine|L-胱氨酸|胱氨酸
+L-methionine|L-甲硫氨酸|甲硫氨酸|蛋氨酸
+L-serine|L-丝氨酸|丝氨酸
+L-tryptophan|L-色氨酸|色氨酸
+glycine|甘氨酸
+taurine|牛磺酸
+4-aminobutyric acid|γ-氨基丁酸|GABA
+glutathione|谷胱甘肽|还原型谷胱甘肽|GSH
+creatine|肌酸
+creatinine|肌酐
+urea|尿素
+D-glucopyranose|D-吡喃葡萄糖|葡萄糖|D-葡萄糖|Glucose|D-Glucose
+D-galactopyranose|D-吡喃半乳糖|半乳糖
+sucrose|蔗糖
+maltose|麦芽糖
+lactose|乳糖
+xylitol|木糖醇
+D-glucitol|D-山梨醇|山梨醇
+D-mannitol|D-甘露醇|甘露醇
+D-glucosamine|D-氨基葡萄糖|氨基葡萄糖
+D-glucuronic acid|D-葡萄糖醛酸|葡萄糖醛酸
+glycerol|甘油|丙三醇
+cholesterol|胆固醇
+stearic acid|硬脂酸
+lauric acid|月桂酸
+palmitic acid|棕榈酸
+oleic acid|油酸
+linoleic acid|亚油酸
+alpha-linolenic acid|α-亚麻酸
+arachidonic acid|花生四烯酸
+docosahexaenoic acid|二十二碳六烯酸|DHA
+eicosapentaenoic acid|二十碳五烯酸|EPA
+squalene|角鲨烯
+retinol|视黄醇|维生素A
+all-trans-retinoic acid|全反式维甲酸|维A酸
+thiamine(1+)|硫胺素|维生素B1
+riboflavin|核黄素|维生素B2
+nicotinic acid|烟酸|维生素B3
+nicotinamide|烟酰胺
+pyridoxine|吡哆醇|维生素B6
+biotin|生物素|维生素B7
+folic acid|叶酸|维生素B9
+cyanocobalamin|氰钴胺|维生素B12
+L-ascorbic acid|L-抗坏血酸|抗坏血酸|维生素C|维C|Vitamin C|Ascorbic acid
+cholecalciferol|胆钙化醇|维生素D3
+ergocalciferol|麦角钙化醇|维生素D2
+alpha-tocopherol|α-生育酚|维生素E
+phylloquinone|叶绿醌|维生素K1
+menadione|甲萘醌|维生素K3
+beta-carotene|β-胡萝卜素|胡萝卜素
+lycopene|番茄红素
+lutein|叶黄素
+astaxanthin|虾青素
+zeaxanthin|玉米黄质
+melatonin|褪黑素|褪黑激素
+serotonin|5-羟色胺|血清素
+dopamine|多巴胺
+acetylcholine|乙酰胆碱
+choline|胆碱
+histamine|组胺
+estradiol|雌二醇
+progesterone|孕酮|黄体酮
+testosterone|睾酮|睾丸酮
+cortisol|皮质醇|氢化可的松
+corticosterone|皮质酮
+thyroxine|甲状腺素
+hydrogen peroxide|过氧化氢|双氧水
+water|水
+ethanol|乙醇|酒精
+methanol|甲醇
+isopropanol|异丙醇
+propan-2-ol|异丙醇
+acetone|丙酮
+acetonitrile|乙腈
+dimethyl sulfoxide|二甲基亚砜|DMSO
+N,N-dimethylformamide|N,N-二甲基甲酰胺|DMF
+benzene|苯
+toluene|甲苯
+ethyl acetate|乙酸乙酯
+chloroform|氯仿|三氯甲烷
+dichloromethane|二氯甲烷
+tetrahydrofuran|四氢呋喃|THF
+formaldehyde|甲醛
+acetaldehyde|乙醛
+phenol|苯酚
+hydroquinone|对苯二酚
+catechol|邻苯二酚
+resorcinol|间苯二酚
+acetic acid|乙酸|醋酸
+formic acid|甲酸
+oxalic acid|草酸
+benzoic acid|苯甲酸
+salicylic acid|水杨酸
+citric acid|柠檬酸
+succinic acid|琥珀酸
+fumaric acid|富马酸
+malic acid|苹果酸
+pyruvic acid|丙酮酸
+lactic acid|乳酸
+carbon dioxide|二氧化碳
+dioxygen|氧气
+dinitrogen|氮气
+sodium chloride|氯化钠|食盐
+potassium chloride|氯化钾
+sodium acetate|乙酸钠|醋酸钠
+sodium hydroxide|氢氧化钠
+sodium hydrogencarbonate|碳酸氢钠
+hydrogen chloride|氯化氢
+sulfuric acid|硫酸
+phosphoric acid|磷酸
+nitric acid|硝酸
+ammonia|氨
+magnesium sulfate|硫酸镁
+calcium carbonate|碳酸钙
+ammonium sulfate|硫酸铵
+calcium chloride|氯化钙
+ethylenediaminetetraacetic acid|乙二胺四乙酸|EDTA
+tris(hydroxymethyl)aminomethane|三羟甲基氨基甲烷|Tris
+sodium dodecyl sulfate|十二烷基硫酸钠|SDS
+methylene blue|亚甲蓝|美蓝
+fluorescein (lactone form)|荧光素（内酯型）
+fluorescein isothiocyanate|异硫氰酸荧光素|FITC
+dexamethasone|地塞米松
+prednisolone|泼尼松龙
+prednisone|泼尼松
+doxorubicin|多柔比星|阿霉素
+doxorubicin hydrochloride|盐酸多柔比星|盐酸阿霉素
+amoxicillin|阿莫西林
+ampicillin|氨苄西林
+penicillin G|青霉素G
+azithromycin|阿奇霉素
+erythromycin|红霉素
+doxycycline|多西环素
+tetracycline|四环素
+chloramphenicol|氯霉素
+ciprofloxacin|环丙沙星
+levofloxacin|左氧氟沙星
+ofloxacin|氧氟沙星
+streptomycin|链霉素
+cephalexin|头孢氨苄
+ceftriaxone|头孢曲松
+rifampicin|利福平
+sulfamethoxazole|磺胺甲噁唑
+naproxen|萘普生
+indomethacin|吲哚美辛
+diclofenac|双氯芬酸
+diclofenac sodium|双氯芬酸钠
+celecoxib|塞来昔布
+atorvastatin|阿托伐他汀
+simvastatin|辛伐他汀
+lovastatin|洛伐他汀
+rosuvastatin|瑞舒伐他汀
+amlodipine|氨氯地平
+losartan|氯沙坦
+losartan potassium|氯沙坦钾
+captopril|卡托普利
+enalapril|依那普利
+nifedipine|硝苯地平
+propranolol|普萘洛尔
+atenolol|阿替洛尔
+furosemide|呋塞米
+omeprazole|奥美拉唑
+lansoprazole|兰索拉唑
+famotidine|法莫替丁
+ranitidine|雷尼替丁
+glibenclamide|格列本脲
+dapagliflozin|达格列净
+empagliflozin|恩格列净
+sitagliptin|西格列汀
+linagliptin|利格列汀
+pioglitazone|吡格列酮
+rosiglitazone|罗格列酮
+carbamazepine|卡马西平
+fluoxetine|氟西汀
+sertraline|舍曲林
+paroxetine|帕罗西汀
+loratadine|氯雷他定
+cetirizine|西替利嗪
+diphenhydramine|苯海拉明
+lidocaine|利多卡因
+lidocaine hydrochloride|盐酸利多卡因
+clopidogrel|氯吡格雷
+rivaroxaban|利伐沙班
+warfarin|华法林
+paclitaxel|紫杉醇
+docetaxel|多西他赛
+cisplatin|顺铂
+carboplatin|卡铂
+oxaliplatin|奥沙利铂
+etoposide|依托泊苷
+methotrexate|甲氨蝶呤
+5-fluorouracil|5-氟尿嘧啶|5-FU
+gemcitabine|吉西他滨
+capecitabine|卡培他滨
+cyclophosphamide|环磷酰胺
+tamoxifen|他莫昔芬
+imatinib|伊马替尼
+imatinib mesylate|甲磺酸伊马替尼
+gefitinib|吉非替尼
+erlotinib|厄洛替尼
+osimertinib|奥希替尼
+sorafenib|索拉非尼
+sunitinib|舒尼替尼
+trametinib|曲美替尼
+rapamycin|雷帕霉素|西罗莫司|sirolimus
+everolimus|依维莫司
+tacrolimus|他克莫司
+cyclosporin A|环孢素A
+artemisinin|青蒿素
+dihydroartemisinin|双氢青蒿素
+artesunate|青蒿琥酯
+hydroxychloroquine|羟氯喹
+chloroquine|氯喹
+remdesivir|瑞德西韦
+ribavirin|利巴韦林
+oseltamivir|奥司他韦
+acyclovir|阿昔洛韦
+ganciclovir|更昔洛韦
