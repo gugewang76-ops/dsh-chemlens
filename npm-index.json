@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "ChemLens 作者索引 · npm",
+    "en": "ChemLens by gugewang76-ops · npm"
+  },
+  "description": {
+    "zh": "化合物身份与活性助手，从 npm 公开源安装。",
+    "en": "Install the published ChemLens package from npm."
+  },
+  "metadata": {
+    "categories": {
+      "tools": {
+        "title": {
+          "zh": "研究工具",
+          "en": "Research tools"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-chemlens",
+      "title": {
+        "zh": "ChemLens 化合物身份与活性助手",
+        "en": "ChemLens · Compound Identity and Activity"
+      },
+      "description": {
+        "zh": "ChemLens 化合物身份与活性助手，核对中文名称、CAS、SMILES 与结构，查看 ChEMBL 实验及文献，批量导出 Excel。",
+        "en": "Verify compound identities, inspect experimental bioactivity and export records with source links."
+      },
+      "author": "gugewang76-ops",
+      "homepage": "https://github.com/gugewang76-ops/dsh-chemlens#readme",
+      "repository": {
+        "url": "https://github.com/gugewang76-ops/dsh-chemlens"
+      },
+      "metadata": {
+        "category": "tools"
+      },
+      "icon": "https://raw.githubusercontent.com/gugewang76-ops/dsh-chemlens/main/assets/icon.png",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798425804,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.5 <0.4.0"
+          }
+        }
+      ],
+      "keywords": [
+        "化合物",
+        "化合物身份",
+        "生物活性",
+        "靶点",
+        "分子结构",
+        "PubChem",
+        "ChEMBL",
+        "CAS",
+        "SMILES",
+        "InChIKey",
+        "ChemLens"
+      ]
+    }
+  ]
+}

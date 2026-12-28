@@ -10,13 +10,15 @@
 
 适用于 DeepSeek Harness（DSH）0.3.0-rc.5 至 0.4.0 之前版本，实测 0.3.0-rc.5。安装时请核对作者 `gugewang76-ops`、包名 `dsh-chemlens` 和版本 `0.1.0`。以下方式任选一种。
 
-- **从「发现」搜索**。在「插件 → 实验性插件」启用「自定义插件索引」，选择「发现 → 添加索引源」，粘贴下方作者索引。搜索 `ChemLens` 或「化合物身份」，点击安装并确认来源。
-- **直接从 GitHub 添加**。在「插件 → 添加插件」输入 `https://github.com/gugewang76-ops/dsh-chemlens`。仓库包含预编译的后端、面板和数据。
-- **用安装包**。下载上方 .tgz 文件，选择本地安装。离线命令行用户可在安装包所在目录执行 `dsh plugin --profile desktop add --offline ./dsh-chemlens-0.1.0.tgz`。
+- **从 npm 安装**。在「插件 → 添加插件」输入 `dsh-chemlens@0.1.0`，选择「npm 官方源」，点击「安装 → 立即启用」。[npm 版本页](https://www.npmjs.com/package/dsh-chemlens/v/0.1.0)
+- **从「发现」搜索**。在「插件 → 实验性插件」启用「自定义插件索引」，选择「发现 → 添加索引源」，粘贴下方作者索引。搜索 `ChemLens` 或「化合物」，核对包名和版本后安装。该索引从 npm 获取预编译包。
+- **从文件安装**。下载上方 .tgz 文件，选择本地安装。离线命令行用户可在安装包所在目录执行 `dsh plugin --profile desktop add --offline ./dsh-chemlens-0.1.0.tgz`。
 
 ```text
-https://raw.githubusercontent.com/gugewang76-ops/dsh-chemlens/main/index.json
+https://raw.githubusercontent.com/gugewang76-ops/dsh-chemlens/main/npm-index.json
 ```
+
+如需备用地址，可使用 [npm 作者索引的 CDN 镜像](https://cdn.jsdelivr.net/gh/gugewang76-ops/dsh-chemlens@main/npm-index.json)。原有的 [Git 作者索引](https://raw.githubusercontent.com/gugewang76-ops/dsh-chemlens/main/index.json) 仍指向 0.1.0 的固定提交。选择一个来源即可。
 
 按宿主提示重新加载后，从侧栏或「更多」打开「化合物身份与活性助手」。单文件版下载后用支持 WebAssembly 和 Web Workers 的新版浏览器打开。独立版仅使用内置数据，联网核对和对话需使用 DSH。
 
