@@ -1,4 +1,20 @@
-# ChEMBL 活性证据说明
+# ChemLens 0.2.0 活性和互作蛋白证据
+
+## 已报道互作蛋白
+
+新版将常规测量样本扩展到 20 个受试分子、2,028 条测量。下文的 19 个分子为基础样本，补充的红霉素记录来自 [CHEMBL532](https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL532)。单独的蛋白证据来自以下检索，按来源编号去重，和常规活性测量有交集，两者计数不相加。
+
+- **结构接触**。通过 [RCSB PDB](https://search.rcsb.org/) 的完整 InChIKey 匹配，或用 UniChem 交叉定位配体。使用 [PDBe](https://www.ebi.ac.uk/pdbe/) 复核已发布的化学组分及实际记录的接触链。仅把接触链对应的蛋白列入结果。结构接触本身不能说明生理作用。
+- **直接互作注释**。仅列出 ChEMBL 记录为直接互作、靶点唯一且只有一个蛋白组分的机制条目。保留机制原始编号和可核实的 PMID。
+- **亲和力与抑制测量**。在 ChEMBL 精确受试分子数据中只保留 B 类实验、单蛋白、靶点归属评分 9、具有明确的等号和正摩尔浓度的 Ki、Kd 或 IC₅₀。剔除范围、无效、阴性和疑似重复的记录。IC₅₀ 归于抑制测量，不能单独证明直接结合。[ChEMBL 评分说明](https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/chembl-data-questions)
+- **来源**。按 UniProt 编号、物种及变体分组，核对论文编号与文献记录后提取标题和期刊。论文不明确时保留结构、测量、实验或机制记录的入口。以红霉素为例，可从 [8IBU](https://www.rcsb.org/structure/8IBU) 追溯至 [PubMed 36921049](https://pubmed.ncbi.nlm.nih.gov/36921049/)。
+- **范围**。只统计已加载且符合条件的证据。常规活性、结合实验和机制分别检索，每批最多 100 条。PDB 核对至多 4 个配体编号、展示至多 120 条结构证据，人源优先。已收录的数量受来源覆盖和数据更新时间影响。没有合格记录无法证明没有互作。
+
+本版根据 2026-12-30 取得的公开记录筛选、汇总和关联。结构与接触链来自 wwPDB、RCSB PDB 和 PDBe，参见 [PDB 使用政策](https://www.rcsb.org/pages/policies) 与 [PDBe 的 CC0 数据声明](https://www.ebi.ac.uk/pdbe/about/public-data-access-statement)。UniProt Consortium 的蛋白标识和基因名称由 [UniProt](https://www.uniprot.org/api-documentation/) 提供，其适用部分按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。ChEMBL 的来源、版本和署名见下。快照只保存结构化题录字段，未打包论文或摘要。
+
+## DSH 联网加载
+
+确认单个分子后，面板自动获取缺失的活性。先按测量编号展示第一批数据，随后补充实验、靶点和文献。各页共享同一份已加载结果。打开「已报道互作蛋白」时另行并发请求三种来源。超时、取消和部分返回不会清空已有结果。点击「更多实验」或「再取 100 条」获取后续页，导出只覆盖已加载的内容。
 
 ## 数据、署名与再利用
 

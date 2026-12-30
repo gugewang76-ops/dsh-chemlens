@@ -1,0 +1,439 @@
+.cl-app .auto-net {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 11.5px;
+  grid-column: 1/-1;
+}
+.cl-app .auto-net button {
+  font-size: 12.5px;
+  color: var(--blue);
+  padding: 2px 0;
+}
+.cl-app .auto-net button[aria-checked='false'] {
+  color: var(--sub);
+}
+.cl-app .auto-net i {
+  display: block;
+  background: #90a3bd;
+  position: relative;
+  width: 27px;
+  height: 16px;
+  border-radius: 10px;
+}
+.cl-app .auto-net i:after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px #00488945;
+}
+.cl-app .auto-net button[aria-checked='true'] i {
+  background: #2277ee;
+}
+.cl-app .auto-net button[aria-checked='true'] i:after {
+  left: 13px;
+}
+.cl-app .auto-net + button.primary {
+  margin-top: 10px;
+}
+.cl-app .network-busy,
+.cl-app .cl-warning {
+  background: #f1f7ff;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: #235998;
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+.cl-app .network-busy button,
+.cl-app .cl-warning button {
+  margin-left: auto;
+  flex: none;
+}
+.cl-app .cl-warning {
+  background: #fff8eb;
+  color: #845215;
+}
+.cl-app .cl-warning p {
+  font-size: 12px;
+  color: inherit;
+}
+.cl-app .network-busy > svg,
+.cl-app .cl-warning > svg {
+  flex: none;
+}
+.cl-app .top .network-busy,
+.cl-app .top .cl-warning {
+  margin-top: 10px;
+}
+.cl-app .loading-rows {
+  border: 1px solid var(--line);
+  padding: 22px 18px;
+  border-radius: 12px;
+  display: grid;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.cl-app .loading-rows i {
+  height: 13px;
+  border-radius: 5px;
+  background: linear-gradient(95deg, #e8f1ff, #f3f8ff, #e8f1ff);
+  background-size: 200% 100%;
+  animation: cl-shimmer 1.5s infinite;
+}
+.cl-app .loading-rows i:first-child {
+  width: 54%;
+}
+.cl-app .loading-rows i:last-child {
+  width: 73%;
+}
+@keyframes cl-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-app .loading-rows i {
+    animation: none;
+  }
+}
+.cl-app .search-progress {
+  text-align: center;
+  padding: 22px;
+}
+.cl-app .search-progress .loading {
+  min-height: 90px;
+  padding: 18px;
+}
+.cl-app .lower {
+  container: evidence / inline-size;
+}
+.cl-app .viewtabs {
+  flex-wrap: nowrap;
+  gap: clamp(5px, 2.3cqw, 32px);
+}
+.cl-app .viewtabs button {
+  white-space: nowrap;
+}
+.cl-app .protein-view {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.cl-app .protein-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: linear-gradient(105deg, #f2f8ff 0%, #f4f9ff 40%, #effaf9 100%);
+  border: 1px solid #dcebf9;
+  border-radius: 12px;
+  padding: 14px 0;
+}
+.cl-app .protein-summary > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.cl-app .protein-summary > div + div {
+  border-left: 1px solid #dae7f4;
+}
+.cl-app .protein-summary b {
+  font-size: 22px;
+  color: var(--ink);
+  font-weight: 690;
+  line-height: 1.3;
+}
+.cl-app .protein-summary svg {
+  width: 19px;
+  height: 19px;
+  color: #307beb;
+}
+.cl-app .protein-summary > div:nth-child(2) svg {
+  color: #7764cf;
+}
+.cl-app .protein-summary > div:nth-child(3) svg {
+  color: #0d9a8f;
+}
+.cl-app .protein-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.84fr) minmax(0, 1fr);
+  gap: 8px;
+  margin: 14px 0 8px;
+}
+.cl-app .protein-filters :is(select, .search) {
+  height: 35px;
+  font-size: 12.5px;
+}
+.cl-app .protein-filters select {
+  text-overflow: ellipsis;
+}
+.cl-app .protein-filters svg {
+  width: 16px;
+  height: 16px;
+}
+.cl-app .protein-caption {
+  font-size: 12px;
+  color: var(--sub);
+  line-height: 1.65;
+  margin: 10px 0;
+}
+.cl-app .protein-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+  padding: 13px 15px;
+  min-width: 0;
+}
+.cl-app .protein-card:hover {
+  border-color: #b9d6f7;
+}
+.cl-app .protein-title,
+.cl-app .protein-name,
+.cl-app .protein-id,
+.cl-app .protein-line,
+.cl-app .protein-source,
+.cl-app .protein-more,
+.cl-app .protein-assay {
+  display: flex;
+  align-items: center;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.cl-app .protein-title,
+.cl-app .protein-line,
+.cl-app .protein-more {
+  justify-content: space-between;
+}
+.cl-app .protein-name {
+  flex: 1 1 230px;
+  font-size: 13px;
+  color: var(--sub);
+  gap: 3px 9px;
+}
+.cl-app .protein-name h3 {
+  font-size: 15px;
+  font-weight: 680;
+  line-height: 1.45;
+  display: block;
+  color: var(--ink);
+}
+.cl-app .protein-id {
+  color: var(--sub);
+  font-size: 12px;
+}
+.cl-app .protein-id > span {
+  background: #f2f6fc;
+  padding: 1px 7px;
+  border-radius: 6px;
+  max-width: 240px;
+}
+.cl-app .protein-line {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #e1eaf6;
+  gap: 7px 15px;
+}
+.cl-app .protein-assay {
+  flex: 1 1 auto;
+  font-size: 12.5px;
+}
+.cl-app .protein-assay button.link {
+  font-size: 13px;
+  text-align: left;
+  padding: 0;
+  font-weight: 600;
+}
+.cl-app .protein-card a {
+  min-width: 0;
+  display: inline;
+  line-height: 1.55;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.cl-app .protein-card a svg,
+.cl-app .protein-method a svg {
+  margin-left: 3px;
+  display: inline-block;
+  vertical-align: -1px;
+  width: 11px;
+  height: 11px;
+}
+.cl-app .protein-source {
+  font-size: 12px;
+  color: #5b7193;
+  gap: 5px 11px;
+}
+.cl-app .protein-paper {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  flex: 1 0 100%;
+  min-width: 0;
+  color: var(--sub);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.cl-app .protein-paper svg {
+  margin-top: 3px;
+  flex: none;
+  color: var(--muted);
+}
+.cl-app .protein-paper span {
+  min-width: 0;
+}
+.cl-app .protein-paper strong {
+  font-weight: 600;
+}
+.cl-app .protein-type {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 6px;
+  padding: 3px 7px;
+  background: #e9f3ff;
+  color: #1b5cb4;
+  font-weight: 600;
+  font-size: 11.5px;
+}
+.cl-app .protein-type.mechanism {
+  color: #623db0;
+  background: #f3eeff;
+}
+.cl-app .protein-type.structure {
+  color: #05786b;
+  background: #e3f8f3;
+}
+.cl-app .protein-type.inhibition {
+  color: #90501c;
+  background: #fff3df;
+}
+.cl-app .protein-more {
+  margin: 9px 0 1px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.cl-app .protein-more .link {
+  font-size: 12px;
+  padding: 2px 0;
+}
+.cl-app .variant {
+  color: #7952bd;
+  font-size: 12px;
+  margin-top: 5px;
+}
+.cl-app .protein-method {
+  font-size: 12px;
+  color: var(--sub);
+  margin: 12px 0 2px;
+  line-height: 1.7;
+}
+.cl-app .protein-method summary {
+  cursor: pointer;
+  color: var(--blue);
+  padding: 6px 0;
+}
+.cl-app .protein-method p {
+  margin-bottom: 6px;
+  line-height: 1.7;
+  font-size: 12px;
+}
+@container cl (max-width:860px) {
+  .cl-app .entry .auto-net {
+    order: 1;
+    margin: 0;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .cl-app .auto-net + button.primary {
+    margin: 0;
+  }
+}
+@container evidence (max-width:580px) {
+  .cl-app .viewtabs {
+    justify-content: space-between;
+    gap: 0;
+    min-height: 46px;
+  }
+  .cl-app .viewtabs button {
+    padding: 12px 2px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .cl-app .viewtabs button svg {
+    display: none;
+  }
+  .cl-app .protein-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .cl-app .protein-filters .search {
+    grid-column: 1/-1;
+  }
+  .cl-app .protein-card {
+    padding: 12px;
+  }
+  .cl-app .protein-name {
+    flex-basis: 100%;
+  }
+  .cl-app .protein-summary > div {
+    gap: 5px;
+  }
+}
+@container evidence (max-width:420px) {
+  .cl-app .protein-summary b {
+    font-size: 19px;
+  }
+  .cl-app .protein-summary svg {
+    display: none;
+  }
+  .cl-app .protein-summary > div {
+    gap: 3px;
+    font-size: 11.5px;
+    flex-direction: column;
+  }
+  .cl-app .protein-summary {
+    padding: 10px 0;
+  }
+  .cl-app .viewtabs button .long-label {
+    display: none;
+  }
+  .cl-app .viewtabs button {
+    font-size: 12.5px;
+    padding: 13px 0;
+  }
+  .cl-app .protein-id > span {
+    max-width: 100%;
+  }
+}
+@container evidence (max-width:285px) {
+  .cl-app .viewtabs button {
+    font-size: 11.5px;
+  }
+}
+@container evidence (max-width:245px) {
+  .cl-app .viewtabs {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 12px;
+  }
+}

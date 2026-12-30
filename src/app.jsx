@@ -22,6 +22,7 @@ import {
   Maximize2,
   MessageCircle,
   Network,
+  Link2,
   PanelRightOpen,
   ScanSearch,
   Search,
@@ -34,10 +35,13 @@ import {
   ChevronsRight,
   SquareArrowOutUpRight,
 } from 'lucide-react'
-import { bridge, request } from './bridge.js'
+import { bridge } from './bridge.js'
 import { displayName, matched, idOf, parseQuery, states } from './engine.js'
-import { reconcile } from './online.js'
-import { combinePages, chemURL, pubURL, isSet } from './evidence.js'
+import { usePublicData } from './use-public-data.js'
+import { LookupStatus, ProteinView } from './protein-view.jsx'
+import supplement from './protein-view.css'
+import { queryFor } from './identifiers.js'
+import { chemURL, pubURL, isSet } from './evidence.js'
 import {
   Status,
   CopyButton,
@@ -59,7 +63,7 @@ import { SearchPanel, Batch } from './search.jsx'
 import logo from '../assets/icon.svg'
 import baseCss from './app.css'
 import responsive from './responsive.css'
-const css = baseCss + responsive
+const css = baseCss + responsive + supplement
 export class Boundary extends React.Component {
   state = { failed: false }
   static getDerivedStateFromError() {
@@ -82,6 +86,7 @@ const tabs = [
   ['properties', '理化性质', FlaskConical],
   ['evidence', '实验记录', Table2],
   ['targets', '靶点图谱', Network],
+  ['proteins', '已报道互作蛋白', Link2],
 ]
 const normal = (v) => (v?.length > 54 ? v.slice(0, 52) + '…' : v)
 function Hero({ row, m, d, open, go, search, more, back, online, query, askAI }) {
@@ -185,7 +190,20 @@ function Hero({ row, m, d, open, go, search, more, back, online, query, askAI })
     </>
   )
 }
-function NoMatch({ row, choices, online, query, busy, search }) {
+function NoMatch({ row, choices, lookup }) {
+  const pending = lookup.looking
+  if (pending)
+    return (
+      <div className="panel problem search-progress">
+        <div className="headline">
+          <h2>{normal(row.input)}</h2>
+        </div>
+        <Loading>本地未命中，正在核对公开数据库中的分子身份…</Loading>
+        <button className="link" onClick={() => lookup.stop('identity')}>
+          停止查询
+        </button>
+      </div>
+    )
   return (
     <div className="panel problem">
       <div className="headline">
@@ -193,13 +211,14 @@ function NoMatch({ row, choices, online, query, busy, search }) {
         <Status value={row.status} />
       </div>
       <p>{row.reason}</p>
+      <LookupStatus lookup={lookup} ops={['identity']} />
       {row.computed && (
         <>
           <p className="hint">本地计算 · 尚未完成数据库身份确认</p>
           <dl className="details">
             <Pair label="InChIKey" value={row.computed.key} copy />
-            <Pair label="SMILES" value={row.computed.smiles} copy />
-            <Pair label="分子量" value={fmt(row.computed.mw) + ' g/mol'} />
+            {row.computed.smiles && <Pair label="SMILES" value={row.computed.smiles} copy />}
+            {row.computed.mw && <Pair label="分子量" value={fmt(row.computed.mw) + ' g/mol'} />}
             <Pair label="cLogP" value={row.computed.logp} />
           </dl>
         </>
@@ -225,12 +244,6 @@ function NoMatch({ row, choices, online, query, busy, search }) {
           )}
         </div>
       ))}
-      {row.status === 'unmatched' && !row.candidates.length && online && !row.issue && (
-        <button className="btn" disabled={busy} onClick={query}>
-          <Globe2 />
-          联网补查身份
-        </button>
-      )}
       <p className="hint">
         只有明确匹配的分子才能关联活性。可尝试复制完整 InChIKey、英文名或 PubChem CID 再查。
       </p>
@@ -249,6 +262,12 @@ function Help({ meta, online }) {
       <p>
         点击环形图、条形图或靶点进入明细。选择一个浓度指标可查看分布，点开任意记录核对测试形式、关系符、原始单位和文献。靶点与模型包含细胞系、物种和未核实对象。请勿把记录数当作活性强度。
       </p>
+      <h3>已报道互作蛋白</h3>
+      <p>
+        按完整结构标识核对 PDB 配体，列出 PDBe 记录的接触链和 UniProt 蛋白。ChEMBL 分列直接互作注释、Ki / Kd
+        亲和力测量及 IC₅₀
+        抑制测量。细胞、复合物和归属不明确的实验保留在实验记录中。抑制测量本身不能证明直接结合。
+      </p>
       <h3>批量与导出</h3>
       <p>
         每行一个输入，或导入 CSV、TSV、XLSX、SDF 文件。文件上限 12 MiB、10,000 行。Excel
@@ -261,9 +280,9 @@ function Help({ meta, online }) {
       </p>
       <h3>数据与隐私</h3>
       <p>
-        检索和结构解析在本地进行，文件与历史不写入浏览器存储。
+        输入建议和结构解析在本地进行，文件与历史不写入浏览器存储。
         {online
-          ? '只有点击联网并确认后，才向公共数据库发送单个标识。点击“对话”会把标识放入 DSH 草稿，发送后适用模型服务的数据规则。'
+          ? '默认在提交查询或打开某一行详情后自动补全缺失信息。只向 PubChem、Wikidata、ChEBI、UniChem、ChEMBL、PDB 和 UniProt 发送当前名称或必要的标识，结构在本地转成 InChIKey。打开互作蛋白时自动补充结构和实验证据。保密项目请先关闭「自动联网」。点击“对话”会把标识放入 DSH 草稿，发送后适用模型服务的数据规则。'
           : '此独立版不会联网查询。外部链接在浏览器中另行打开。如需联网补查请使用 DSH 插件版。'}
       </p>
       <p>
@@ -299,12 +318,10 @@ export function App({ load, online, session, compose }) {
     [filter, setFilter] = useState(session.filter || {}),
     [meta, setMeta] = useState(null),
     [detail, showDetail] = useState(null),
-    [live, setLive] = useState(session.live || {}),
     [history, setHistory] = useState(session.history || []),
     [cursor, setCursor] = useState(session.cursor || {}),
     [modal, setModal] = useState(null),
     [busy, setBusy] = useState(false),
-    [network, net] = useState(null),
     [notice, tell] = useState(''),
     [problem, setProblem] = useState(''),
     [retry, again] = useState(0)
@@ -312,14 +329,26 @@ export function App({ load, online, session, compose }) {
     timer = useRef(),
     container = useRef(),
     counter = useRef(0),
-    controller = useRef(),
     right = useRef()
   const { rows, active, bulk, info } = book
   const row = rows[active],
     m = row?.match,
     cm = m?.chembl
-  const d = detail?.id === idOf(m) ? detail : null
-  const data = live[cm] || d?.activity
+  const d = detail?.id === idOf(m) && detail.cm === cm ? detail : null
+  const lookup = usePublicData({ online, session, row, active, busy, tab, meta, d, setBook, notify })
+  const {
+    enabled,
+    live,
+    proteins,
+    data,
+    page,
+    extra,
+    reset: abort,
+    query,
+    running,
+    looking,
+    waiting,
+  } = lookup
   const list = data?.rows || []
   const ask = (op, x) => work.current.ask(op, x)
   const patch = (p) => setS((old) => ({ ...old, ...p }))
@@ -329,11 +358,6 @@ export function App({ load, online, session, compose }) {
     timer.current = setTimeout(() => tell(''), 5800)
   }
   const close = () => setModal(null)
-  const abort = () => {
-    controller.current?.abort()
-    controller.current = null
-    net(null)
-  }
   const jump = () =>
     requestAnimationFrame(() => {
       if (container.current?.clientWidth < 860) right.current?.scrollIntoView({ block: 'start' })
@@ -363,7 +387,6 @@ export function App({ load, online, session, compose }) {
       current = false
       worker.close()
       clearTimeout(timer.current)
-      controller.current?.abort()
     }
   }, [retry])
   useEffect(() => {
@@ -371,10 +394,13 @@ export function App({ load, online, session, compose }) {
     let alive = true
     ask('detail', { m })
       .then((res) => {
-        if (alive) showDetail({ ...res, id: idOf(m) })
+        if (alive) showDetail({ ...res, id: idOf(m), cm: m.chembl })
       })
       .catch((e) => {
-        if (alive) notify(e.message)
+        if (alive) {
+          showDetail({ id: idOf(m), cm: m.chembl, problem: e.message })
+          notify(e.message)
+        }
       })
     setHistory((h) => [m, ...h.filter((t) => idOf(t) !== idOf(m))].slice(0, 5))
     return () => {
@@ -390,6 +416,7 @@ export function App({ load, online, session, compose }) {
     jump()
   }
   function replace(r) {
+    abort()
     setBook((b) => ({ ...b, rows: b.rows.map((old, i) => (i === b.active ? r : old)) }))
     setFilter({})
     setTab('home')
@@ -462,7 +489,13 @@ export function App({ load, online, session, compose }) {
   async function download(format) {
     close()
     try {
-      const bytes = await ask(format === 'template' ? 'template' : 'report', { rows, live, info, format })
+      const bytes = await ask(format === 'template' ? 'template' : 'report', {
+        rows,
+        live,
+        proteins,
+        info,
+        format,
+      })
       const name =
         'ChemLens-' +
         (format === 'template' ? '模板' : bulk ? '批量核对' : m?.cid || '核对') +
@@ -479,46 +512,6 @@ export function App({ load, online, session, compose }) {
       notify(e.message)
     }
   }
-  function confirm(op, offset = 0) {
-    const key = m?.key || row.computed?.key
-    const arg =
-      op === 'activity'
-        ? { chembl: cm, offset }
-        : key
-          ? { input: key, kind: 'key' }
-          : { input: row.input, kind: row.kind }
-    setModal({ type: 'confirm', op, arg })
-  }
-  async function onlineRequest({ op, arg }) {
-    close()
-    abort()
-    const ctl = new AbortController()
-    controller.current = ctl
-    net(op)
-    try {
-      const result = await request(op, arg, ctl.signal)
-      ctl.signal.throwIfAborted()
-      if (op === 'identity') {
-        if (row.match && result.status === 'unmatched') {
-          notify('联网未匹配，已保留本地记录。')
-          return
-        }
-        replace(reconcile(row, result))
-        notify('联网身份核对完成。')
-      } else {
-        const joined = combinePages(live[cm], result)
-        setLive((old) => ({ ...old, [cm]: joined }))
-        notify(result.rows.length ? '已更新实验记录。' : '此分子编号未查到测量记录。')
-      }
-    } catch (e) {
-      if (!ctl.signal.aborted) notify(e.message + ' 当前结果已保留。')
-    } finally {
-      if (controller.current === ctl) {
-        net(null)
-        controller.current = null
-      }
-    }
-  }
   function pick(m) {
     replace({
       ...matched(row.row, row.input, row.kind, [m], '手动选择 · ' + (m.cid ? 'CID ' + m.cid : m.key)),
@@ -531,7 +524,6 @@ export function App({ load, online, session, compose }) {
     record: '实验与文献证据',
     identity: '化合物身份证',
     export: '导出结果',
-    confirm: '确认联网查询',
   }
   return (
     <div className="cl-app" ref={container}>
@@ -546,7 +538,7 @@ export function App({ load, online, session, compose }) {
           <div className="tools">
             <button className="privacy" title="数据与隐私" onClick={help} disabled={!meta}>
               <ShieldCheck />
-              {online ? '本地优先' : '离线版'}
+              {online ? '数据来源' : '离线版'}
             </button>
             <button className="btn" onClick={() => download('template')} disabled={!meta}>
               <FileDown />
@@ -592,20 +584,26 @@ export function App({ load, online, session, compose }) {
         ) : (
           <div className="split">
             <SearchPanel
-              {...{ s, meta, patch, run, search, ask, notify, busy, history, setHistory, help }}
+              {...{
+                s,
+                meta,
+                patch,
+                run,
+                search,
+                ask,
+                notify,
+                busy,
+                history,
+                setHistory,
+                help,
+                online,
+                enabled,
+                toggle: lookup.toggle,
+              }}
               mode={s.mode}
               switchMode={(mode) => patch({ mode, kind: 'auto' })}
             />
             <div className="right" ref={right}>
-              {network && (
-                <div className="network-busy" role="status">
-                  <LoaderCircle className="spin" />
-                  正在查询 {network === 'identity' ? 'PubChem / UniChem' : 'ChEMBL'}…
-                  <button className="link" onClick={abort}>
-                    停止
-                  </button>
-                </div>
-              )}
               {bulk && row && (
                 <div className="batchnav">
                   <button className="link" onClick={() => current(-1)}>
@@ -641,10 +639,14 @@ export function App({ load, online, session, compose }) {
                     <div className="section-head">
                       <h2>化合物身份证</h2>
                       <div className="tools">
-                        {online && (
-                          <button className="link" disabled={!!network} onClick={() => confirm('identity')}>
+                        {enabled && queryFor(row) && !looking && (
+                          <button
+                            className="link"
+                            disabled={running('identity')}
+                            onClick={() => query('identity')}
+                          >
                             <Globe2 />
-                            联网核对
+                            刷新身份
                           </button>
                         )}
                         <button
@@ -657,6 +659,7 @@ export function App({ load, online, session, compose }) {
                         </button>
                       </div>
                     </div>
+                    <LookupStatus lookup={lookup} ops={['identity']} />
                     <Hero
                       {...{ m, row, d, open, search, online }}
                       more={row.before}
@@ -679,6 +682,7 @@ export function App({ load, online, session, compose }) {
                         <button
                           key={v}
                           className={tab === v ? 'on' : ''}
+                          aria-label={t}
                           aria-pressed={tab === v}
                           onClick={() => {
                             setFilter({})
@@ -686,63 +690,97 @@ export function App({ load, online, session, compose }) {
                           }}
                         >
                           <Icon />
-                          {t}
+                          {v === 'proteins' ? (
+                            <span>
+                              <span className="long-label">已报道</span>互作蛋白
+                            </span>
+                          ) : (
+                            t
+                          )}
                         </button>
                       ))}
                     </nav>
-                    {tab !== 'properties' && (
-                      <div className="coverage">
-                        <div>
-                          <Database />
-                          <span>
-                            {live[cm] ? '联网结果' : '本地快照'}
-                            {data
-                              ? ' · ' +
-                                fmt(list.length) +
-                                (isSet(data.total) ? ' / ' + fmt(data.total) : '') +
-                                ' 条测量'
-                              : ''}
-                          </span>
-                          {data?.partial && <span className="tag">部分记录</span>}
-                        </div>
-                        <div className="tools">
-                          {live[cm] && d?.activity && (
-                            <button
-                              className="link"
-                              onClick={() => {
-                                setLive((old) => ({ ...old, [cm]: undefined }))
-                                setFilter({})
-                              }}
-                            >
-                              还原快照
-                            </button>
+                    {tab !== 'properties' && tab !== 'proteins' && (
+                      <>
+                        <div className="coverage">
+                          <div>
+                            <Database />
+                            <span>
+                              {page
+                                ? '联网结果'
+                                : data
+                                  ? '本地快照'
+                                  : looking
+                                    ? '正在核对分子编号'
+                                    : waiting
+                                      ? '正在检索 ChEMBL'
+                                      : enabled
+                                        ? 'ChEMBL'
+                                        : '本地记录'}
+                              {data
+                                ? ' · ' +
+                                  fmt(list.length) +
+                                  (isSet(data.total) ? ' / ' + fmt(data.total) : '') +
+                                  ' 条测量'
+                                : ''}
+                            </span>
+                            {data?.partial && <span className="tag">部分记录</span>}
+                          </div>
+                          {enabled && cm && !m.disputed && !waiting && !d?.blockEvidence && data && (
+                            <div className="tools">
+                              {page && d?.activity && (
+                                <button
+                                  className="link"
+                                  onClick={() => {
+                                    lookup.restore()
+                                    setFilter({})
+                                  }}
+                                >
+                                  还原快照
+                                </button>
+                              )}
+                              <button
+                                className="link"
+                                onClick={() => query('activity', page?.nextOffset || 0)}
+                              >
+                                <CloudDownload />
+                                {page?.nextOffset ? '再取 100 条' : '刷新活性'}
+                              </button>
+                            </div>
                           )}
-                          {online && cm && (
-                            <button
-                              className="link"
-                              disabled={!!network}
-                              onClick={() => confirm('activity', live[cm]?.nextOffset || 0)}
-                            >
-                              <CloudDownload />
-                              {live[cm]?.nextOffset ? '再取 100 条' : '联网查活性'}
-                            </button>
-                          )}
                         </div>
-                      </div>
+                        <LookupStatus lookup={lookup} ops={['activity']} />
+                      </>
                     )}
                     {!d ? (
                       <Loading>读取本地记录…</Loading>
                     ) : tab === 'properties' ? (
                       <Properties m={m} calc={d.structureData} />
+                    ) : d.blockEvidence || m.disputed ? (
+                      <div className="empty">
+                        <TriangleAlert />
+                        <h3>结构或标识存在冲突</h3>
+                        <p>已暂停证据关联，请先核对身份。</p>
+                      </div>
+                    ) : tab === 'proteins' ? (
+                      <ProteinView key={idOf(m)} {...{ m, lookup, show }} />
+                    ) : !list.length && (waiting || looking) ? (
+                      <div className="loading-rows" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                      </div>
+                    ) : !list.length && lookup.jobs.activity?.error ? (
+                      <p className="hint">本次未能取回测量记录，仍可查看理化性质与独立的蛋白结构来源。</p>
                     ) : !list.length ? (
                       <div className="empty">
                         <Database size={28} />
                         <h3>
                           {!cm
                             ? '此形态尚未关联 ChEMBL 编号'
-                            : live[cm]
+                            : page
                               ? '本次查询无测量记录'
-                              : '当前离线快照未收录该分子的活性'}
+                              : '当前本地记录未收录该分子的活性'}
                         </h3>
                         <p>未查到记录不能判定化合物无活性。{!online && '可通过 DSH 插件版联网补查。'}</p>
                         {cm ? (
@@ -784,13 +822,7 @@ export function App({ load, online, session, compose }) {
                   </section>
                 </>
               ) : row ? (
-                <NoMatch
-                  row={row}
-                  choices={pick}
-                  online={online}
-                  query={() => confirm('identity')}
-                  busy={!!network}
-                />
+                <NoMatch row={row} choices={pick} lookup={lookup} />
               ) : null}
             </div>
           </div>
@@ -824,22 +856,6 @@ export function App({ load, online, session, compose }) {
             <Identity m={m} row={row} diagram={d?.structureData?.svg} saveImage={saveImage} />
           ) : modal.type === 'record' ? (
             <Record r={modal.r} />
-          ) : modal.type === 'confirm' ? (
-            <>
-              <p>
-                将向 {modal.op === 'activity' ? 'ChEMBL' : 'PubChem、UniChem 或 ChEMBL'} 发送以下单个标识。
-              </p>
-              <pre>{modal.arg.chembl || modal.arg.input}</pre>
-              <p className="hint">该标识可能揭示分子身份。请仅查询公开信息。不会上传完整表格。</p>
-              <div className="tools end">
-                <button className="btn" onClick={close}>
-                  取消
-                </button>
-                <button className="btn tint" onClick={() => onlineRequest(modal)}>
-                  确认查询
-                </button>
-              </div>
-            </>
           ) : (
             <>
               <p>共 {rows.length} 行。保留原始输入、复核项和已载入的实验记录，页面筛选不影响导出。</p>
@@ -850,7 +866,7 @@ export function App({ load, online, session, compose }) {
                     <b>{f === 'xlsx' ? 'Excel 完整报告' : 'CSV 身份表'}</b>
                     <small>
                       {f === 'xlsx'
-                        ? '七张工作表，含理化性质、靶点、活性明细与出处'
+                        ? '八张工作表，含互作蛋白、实验明细与文献链接'
                         : '适合继续整理编号和核对结果'}
                     </small>
                   </div>

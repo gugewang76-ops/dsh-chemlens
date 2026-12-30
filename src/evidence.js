@@ -113,6 +113,9 @@ export const sourceNames = [
   'ChEBI 258 · https://www.ebi.ac.uk/chebi/',
   'UniChem · https://www.ebi.ac.uk/unichem/',
   'ChEMBL 37 · https://www.ebi.ac.uk/chembl/ · CC BY-SA 3.0',
+  'PDB 结构 · https://www.rcsb.org/ · PDBe 接触链 https://www.ebi.ac.uk/pdbe/',
+  'UniProt · https://www.uniprot.org/ · CC BY 4.0',
+  'Wikidata 中文名 · https://www.wikidata.org/ · CC0',
   'RDKit.js 2026.09.3 · 本地结构与描述符',
 ]
 export function combinePages(a, b) {

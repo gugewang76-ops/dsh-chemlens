@@ -3,7 +3,19 @@ import { basename, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash, randomUUID } from 'node:crypto'
 import { openDb } from './service.js'
-import { fetchActivities } from './activity.js'
+import { fetchActivities, fetchMechanisms } from './activity.js'
+import { fetchStructures } from './structures.js'
+import {
+  proteinRecords,
+  groupProteins,
+  primarySource,
+  proteinText,
+  proteinKinds,
+  proteinURL,
+  pdbURL,
+  mechanismURL,
+} from './proteins.js'
+import { queryFor } from './identifiers.js'
 import { endpoint, onlineIdentity, reconcile } from './online.js'
 import { stats, selected, chemRE, kinds, displayName } from './engine.js'
 import { targets, filterRows, evidenceStats } from './evidence.js'
@@ -54,12 +66,6 @@ export function loadDb() {
   const raw = readFileSync(new URL('./lib/client.data.js', import.meta.url), 'utf8')
   return openDb(JSON.parse(raw.split('/*PAYLOAD*/')[1].split('/*END*/')[0]))
 }
-const publicQuery = (r) =>
-  r.computed?.key
-    ? { input: r.computed.key, kind: 'key' }
-    : r.match?.key
-      ? { input: r.match.key, kind: 'key' }
-      : { input: r.input, kind: r.kind }
 async function lookup(db, args, signal) {
   const arr = args.ids || [args.id]
   check(
@@ -76,7 +82,8 @@ async function lookup(db, args, signal) {
   if (args.live) {
     const r = rows[0]
     if (!['conflict', 'invalid', 'ambiguous'].includes(r.status) && !r.input.includes(' | ')) {
-      const q = publicQuery(r)
+      const q = queryFor(r)
+      if (!q) return rows
       try {
         const result = await onlineIdentity(q, signal)
         if (r.match && result.status === 'unmatched') r.networkNote = '联网未找到对应结构。保留本地记录。'
@@ -89,8 +96,9 @@ async function lookup(db, args, signal) {
   }
   return rows
 }
-function panelRoute() {
+export function panelRoute() {
   let active = 0
+  const pending = new Map()
   const send = (body, status = 200) =>
     Response.json(body, {
       status,
@@ -114,9 +122,24 @@ function panelRoute() {
         check(body.length <= 4096, '请求过长。')
         const x = JSON.parse(body),
           signal = AbortSignal.any([req.signal, AbortSignal.timeout(62000)])
-        if (x.op === 'health') return send({ ok: true, result: { version: '0.1.0' } })
+        if (x.op === 'health') return send({ ok: true, result: { version: '0.2.0' } })
         if (x.op === 'identity') return send({ ok: true, result: await onlineIdentity(x, signal) })
-        if (x.op === 'activity') {
+        if (x.op === 'structures') {
+          check(typeof x.key === 'string', '结构标识格式不正确。')
+          return send({ ok: true, result: await fetchStructures(x.key, { signal }) })
+        }
+        if (x.op === 'mechanisms') {
+          check(typeof x.chembl === 'string' && chemRE.test(x.chembl), '请核对分子编号。')
+          return send({ ok: true, result: await fetchMechanisms(x.chembl, { signal }) })
+        }
+        for (const [id, job] of pending) if (job.expires <= Date.now()) pending.delete(id)
+        if (x.op === 'annotations') {
+          const job = pending.get(x.id)
+          check(job && job.cm === x.chembl && job.offset === x.offset, '查询已过期，请刷新记录。')
+          pending.delete(x.id)
+          return send({ ok: true, result: await job.load(signal) })
+        }
+        if (x.op === 'activity' || x.op === 'binding') {
           check(
             typeof x.chembl === 'string' &&
               chemRE.test(x.chembl) &&
@@ -125,10 +148,24 @@ function panelRoute() {
               x.offset <= 1000000,
             '请核对分子编号或分页参数。',
           )
-          return send({
-            ok: true,
-            result: await fetchActivities(x.chembl, { signal, offset: x.offset, limit: 100 }),
+          const data = await fetchActivities(x.chembl, {
+            signal,
+            offset: x.offset,
+            limit: 100,
+            binding: x.op === 'binding',
+            timeoutMs: x.progressive === true ? 42000 : 27000,
+            defer: x.progressive === true,
           })
+          if (!data.preview) return send({ ok: true, result: data })
+          const id = randomUUID()
+          while (pending.size >= 15) pending.delete(pending.keys().next().value)
+          pending.set(id, {
+            cm: x.chembl,
+            offset: x.offset,
+            expires: Date.now() + 90000,
+            load: data.complete,
+          })
+          return send({ ok: true, result: { ...data.preview, annotationId: id } })
         }
         throw Error('未知查询。')
       } catch (e) {
@@ -319,13 +356,101 @@ export function apply(ctx) {
         }
       },
     )
+  add(
+    'proteins',
+    '按明确的化合物结构列出已报道互作蛋白、物种、证据类型、UniProt 及论文或数据库来源。抑制测量不单独证明直接结合。',
+    schema(
+      {
+        id,
+        kind,
+        live,
+        q: str('基因、UniProt、PDB 或文献标识'),
+        organism: str('蛋白物种拉丁名'),
+        evidence: { type: 'string', enum: Object.keys(proteinKinds) },
+        limit: num('每页蛋白数，默认 8', 1, 20),
+        page: num('结果页，从 1 开始', 1, 10000),
+      },
+      ['id'],
+    ),
+    async (db, a, e) => {
+      let [r] = await lookup(db, { ...a, live: false }, e.signal)
+      if (a.live && !r.match?.chembl) [r] = await lookup(db, a, e.signal)
+      if (!r.match || r.match.disputed) return { row: r, note: '未确认唯一身份，未关联蛋白。' }
+      const m = r.match,
+        cm = m.chembl,
+        key = m.key
+      const ex = { ...db.proteins[key] },
+        notes = []
+      if (a.live) {
+        const tasks = { structures: () => fetchStructures(key, { signal: e.signal }) }
+        if (cm) {
+          tasks.binding = () => fetchActivities(cm, { signal: e.signal, binding: true, timeoutMs: 34000 })
+          tasks.mechanisms = () => fetchMechanisms(cm, { signal: e.signal })
+        }
+        await Promise.all(
+          Object.entries(tasks).map(async ([k, run]) => {
+            try {
+              const v = await run()
+              if (v.rows.length || !ex[k]) ex[k] = v
+            } catch (err) {
+              e.signal.throwIfAborted()
+              notes.push(k + ' · ' + getError(err))
+            }
+          }),
+        )
+      }
+      const records = proteinRecords(
+        cm,
+        db.activities[cm]?.key === key ? db.activities[cm].rows : [],
+        ex,
+        key,
+      )
+      const groups = groupProteins(records, { q: a.q, kind: a.evidence, organism: a.organism })
+      const limit = Math.min(20, Math.max(1, a.limit || 8)),
+        start = Math.max(0, (a.page || 1) - 1) * limit
+      return {
+        compound: displayName(m),
+        key,
+        chembl: cm,
+        items: groups.length,
+        notes,
+        scope: '仅限已加载的公开证据。结构接触不等于生理效应，抑制测量不单独证明直接结合。',
+        rows: groups
+          .slice(start, start + limit)
+          .map(({ rows, ...g }) => ({
+            ...g,
+            citations: g.citations.length,
+            uniprotUrl: proteinURL(g.uniprot),
+            count: rows.length,
+            examples: rows
+              .slice(0, 3)
+              .map((t) => ({
+                kind: proteinKinds[t.kind],
+                result: proteinText(t),
+                source: t.source,
+                reference: primarySource(t),
+                pmid: t.pmid,
+                doi: t.doi,
+                paper: t.paper,
+                journal: t.journal,
+                record: t.pdb
+                  ? pdbURL(t.pdb)
+                  : t.mechanismId
+                    ? mechanismURL(t.mechanismId)
+                    : 'https://www.ebi.ac.uk/chembl/api/data/activity.json?activity_id=' + t.id,
+              })),
+          })),
+        more: start + limit < groups.length,
+      }
+    },
+  )
   const columns = {
     path: str('本机工作区内的 CSV、TSV、XLSX 或 SDF。', 1024),
     sheet: str('可见工作表名', 31),
     idColumn: str('要核对的输入列名'),
     headerless: flag('没有表头，默认 false。'),
   }
-  const format = { type: 'string', enum: ['xlsx', 'csv'], description: 'Excel 七表或仅身份 CSV。' }
+  const format = { type: 'string', enum: ['xlsx', 'csv'], description: 'Excel 八表或仅身份 CSV。' }
   add(
     'inspect',
     '仅检查文件中的可见工作表、列名与可识别类型。',

@@ -1,61 +1,45 @@
-import { writeFileSync } from 'node:fs'
+// Run from the repository root after creating the release commit.
+// For npm, pass the public registry's time[version] only after checking the tarball.
+import { readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
-import { createRequire } from 'node:module'
-const pkg = createRequire(import.meta.url)('../package.json')
-const hash = process.argv[2]
-if (!/^[a-f0-9]{40}$/.test(hash)) throw Error('Provide the full release commit.')
+import assert from 'node:assert/strict'
+
+const [hash, releasedAt] = process.argv.slice(2)
+assert.match(hash ?? '', /^[a-f0-9]{40}$/, 'Provide the full release commit.')
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+const pkg = JSON.parse(git('show', hash + ':package.json'))
+assert.equal(pkg.name, 'dsh-chemlens')
+assert.match(pkg.version, /^\d+\.\d+\.\d+$/)
 const url = 'https://github.com/gugewang76-ops/dsh-chemlens'
-const publishTimestamp = Number(
-  execFileSync('git', ['show', '-s', '--format=%ct', hash], { encoding: 'utf8' }).trim(),
-)
 const description = {
-  zh: 'ChemLens 化合物身份与活性助手，核对中文名称、CAS、SMILES 与结构，查看 ChEMBL 实验及文献，批量导出 Excel。',
-  en: 'Verify compound identities, inspect experimental bioactivity and export records with source links.',
+  zh: 'ChemLens 化合物身份与活性助手，核对中英文名、CAS 与结构，自动补全活性，按互作蛋白查看实验和文献，导出 Excel。',
+  en: 'Resolve compound identifiers, look up bioactivity and trace reported protein interactions to experiments and publications.',
 }
-const plugin = {
-  name: pkg.name,
-  title: { zh: 'ChemLens 化合物身份与活性助手', en: 'ChemLens · Compound Identity and Activity' },
-  description,
-  author: pkg.author,
-  homepage: url + '#readme',
-  repository: { url },
-  metadata: {
-    category: 'tools',
-    keywords: [
-      '化合物',
-      '化合物身份',
-      '生物活性',
-      '靶点',
-      '分子结构',
-      'PubChem',
-      'ChEMBL',
-      'CAS',
-      'SMILES',
-      'InChIKey',
-      'ChemLens',
-    ],
-  },
-  icon: 'https://raw.githubusercontent.com/gugewang76-ops/dsh-chemlens/main/assets/icon.png',
-  versions: [
-    {
-      version: pkg.version,
-      publishTimestamp,
-      source: { type: 'git', url, commit: hash },
-      engines: pkg.engines,
-    },
-  ],
+const keywords = [
+  'ChemLens', '化合物', '化合物身份与活性助手', '化合物身份', '生物活性', '互作蛋白',
+  '靶点', '分子结构', 'PubChem', 'ChEMBL', 'UniProt', 'PDB', 'CAS', 'SMILES', 'InChIKey',
+]
+function update(file, source, publishTimestamp) {
+  assert.ok(Number.isSafeInteger(publishTimestamp) && publishTimestamp > 0)
+  const doc = JSON.parse(readFileSync(file, 'utf8'))
+  assert.equal(doc.format, 1)
+  const entry = doc.plugins.find((p) => p.name === pkg.name)
+  assert.equal(entry.repository.url, url)
+  assert.ok(entry.versions.every((v) => v.source.type === source.type))
+  const older = entry.versions.filter((v) => v.version !== pkg.version)
+  assert.ok(older.every((v) => v.publishTimestamp <= publishTimestamp), 'Refuse to roll back an index')
+  const current = { version: pkg.version, publishTimestamp, source, engines: pkg.engines }
+  const prior = entry.versions.find((v) => v.version === pkg.version)
+  if (prior) assert.deepEqual(current, prior, 'Published version metadata changed')
+  entry.description = description
+  entry.keywords = keywords
+  entry.metadata = { category: 'tools' }
+  entry.versions = [current, ...older]
+  if (source.type === 'git') doc.description = description
+  writeFileSync(file, JSON.stringify(doc, null, 2) + '\n')
 }
-writeFileSync(
-  'index.json',
-  JSON.stringify(
-    {
-      format: 1,
-      title: { zh: 'ChemLens 作者索引', en: 'ChemLens by gugewang76-ops' },
-      description,
-      metadata: { categories: { tools: { title: { zh: '研究工具', en: 'Research tools' } } } },
-      plugins: [plugin],
-    },
-    null,
-    2,
-  ) + '\n',
-)
+
+update('index.json', { type: 'git', url, commit: hash }, Number(git('show', '-s', '--format=%ct', hash)))
+if (releasedAt) {
+  update('npm-index.json', { type: 'npm' }, Math.floor(Date.parse(releasedAt) / 1000))
+}

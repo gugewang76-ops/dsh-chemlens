@@ -1,7 +1,7 @@
 {
   "name": "dsh-chemlens",
-  "version": "0.1.0",
-  "description": "化合物身份与活性助手 · ChemLens | 查分子、核对编号、按实验追溯公开活性证据。",
+  "version": "0.2.0",
+  "description": "化合物身份与活性助手 · ChemLens | 自动补全分子身份与活性，按蛋白追溯实验和文献来源。",
   "author": "gugewang76-ops",
   "homepage": "https://github.com/gugewang76-ops/dsh-chemlens#readme",
   "repository": {
@@ -18,7 +18,11 @@
     "deepseek-harness",
     "chemlens",
     "化合物",
+    "化合物身份与活性助手",
     "生物活性",
+    "互作蛋白",
+    "protein-interactions",
+    "uniprot",
     "pubchem",
     "chembl",
     "smiles"

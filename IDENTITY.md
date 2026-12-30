@@ -1,4 +1,14 @@
-# ChemLens 0.1.0 化合物身份数据
+# ChemLens 0.2.0 化合物身份数据
+
+## 本版补充和自动查找
+
+本版在下列基础索引上增加一个完整结构的本地备份。红霉素的 [PubChem CID 12560](https://pubchem.ncbi.nlm.nih.gov/compound/12560)、[ChEBI 42355](https://www.ebi.ac.uk/chebi/CHEBI:42355)、[CHEMBL532](https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL532) 与 [Wikidata Q213511](https://www.wikidata.org/wiki/Q213511) 经完整 InChIKey 核对。本版共 10,796 个分子，717 个具有中文主名。
+
+当中文名在本地索引中没有匹配时，DSH 面板优先使用 2026-12-30 复核过的 25 条中文名查找线索，也会查询 [Wikidata 的结构化数据](https://www.wikidata.org/wiki/Wikidata:Licensing)。保留精确名称或别名的候选，核对 PubChem CID 和完整 InChIKey。线索来自 Wikidata 的 P235、P662 和 P231，旧的弃用声明不参与匹配。中文名条目、别名与数据库结构不一致时不会自动合并。名称匹配有覆盖限制，不能保证别名或内部代号可解析。
+
+DSH 根据标识类别调用 [PubChem PUG REST](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest)、ChEBI 或 ChEMBL，通过 UniChem 与完整结构键核对编号。网络不可用和没有匹配的提示分开。更多说明见[数据与隐私](PRIVACY.md)。
+
+## 基础索引
 
 2026-12-27 的本地索引包含 **10,795 个不同的 PubChem CID**，每条记录有完整的标准 InChIKey、InChI 和 SMILES。本地索引只覆盖一部分常用化合物，未命中时请核对名称、形态与数据库编号。
 

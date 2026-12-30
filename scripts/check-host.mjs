@@ -18,7 +18,7 @@ const manifest = await metadata(installed)
 assert.match(basename(profile), /^chemlens-test-[a-z0-9]+$/)
 assert.equal(dirname(profile), resolve(process.env.DSH_HOME, 'profiles'))
 assert.equal(manifest.name, 'dsh-chemlens')
-assert.equal(manifest.version, '0.1.0')
+assert.equal(manifest.version, '0.2.0')
 assert.ok((await metadata(profile)).dsh.profile.bundles.includes(manifest.name))
 const archive = resolve(process.argv[2])
 const py = (code, args = [], input) =>
@@ -82,9 +82,17 @@ print(json.dumps(output,ensure_ascii=False))
 }
 
 const shell = new (await moduleOf('cordis')).Context()
-const names = ['lookup', 'properties', 'activity', 'targets', 'inspect', 'batch', 'export', 'template'].map(
-  (k) => 'chemlens_' + k,
-)
+const names = [
+  'lookup',
+  'properties',
+  'activity',
+  'targets',
+  'proteins',
+  'inspect',
+  'batch',
+  'export',
+  'template',
+].map((k) => 'chemlens_' + k)
 const summary = {
   dsh: (await metadata(join(runtime, 'dsh'))).version,
   node: process.version,
@@ -131,6 +139,7 @@ const sheets = [
   '05 活性明细',
   '06 待复核项',
   '07 数据来源',
+  '08 互作蛋白',
 ]
 try {
   for (const service of [
@@ -166,6 +175,10 @@ try {
   summary.skill = { name: skill.name, provider: skill.provider }
   const run = async (k, args = {}) => JSON.parse(await invoke('chemlens_' + k, args))
   const conflict = '槲皮素 | CID 2244'
+  const interactions = await run('proteins', { id: '红霉素', q: 'MLNR' })
+  assert.equal(interactions.rows[0].uniprot, 'O43193')
+  assert.ok(interactions.rows[0].examples.some((r) => r.pmid === '36921049' && r.record.endsWith('/8IBU')))
+  summary.interactionExample = interactions.rows[0]
   const lookup = await run('lookup', { ids: ['槲皮素', '117-39-5', '槲皮素二水合物', conflict, '117-39-9'] })
   assert.deepEqual(
     lookup.rows.map((r) => r.status),

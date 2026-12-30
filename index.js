@@ -631,13 +631,13 @@ var require_saxes = __commonJS({
         if (i2 >= chunk.length) {
           return EOC;
         }
-        const code = chunk.charCodeAt(i2);
+        const code2 = chunk.charCodeAt(i2);
         this.column++;
-        if (code < 55296) {
-          if (code >= SPACE || code === TAB) {
-            return code;
+        if (code2 < 55296) {
+          if (code2 >= SPACE || code2 === TAB) {
+            return code2;
           }
-          switch (code) {
+          switch (code2) {
             case NL:
               this.line++;
               this.column = 0;
@@ -653,16 +653,16 @@ var require_saxes = __commonJS({
               return NL_LIKE;
             default:
               this.fail("disallowed character.");
-              return code;
+              return code2;
           }
         }
-        if (code > 56319) {
-          if (!(code >= 57344 && code <= 65533)) {
+        if (code2 > 56319) {
+          if (!(code2 >= 57344 && code2 <= 65533)) {
             this.fail("disallowed character.");
           }
-          return code;
+          return code2;
         }
-        const final = 65536 + (code - 55296) * 1024 + (chunk.charCodeAt(i2 + 1) - 56320);
+        const final = 65536 + (code2 - 55296) * 1024 + (chunk.charCodeAt(i2 + 1) - 56320);
         this.i = i2 + 2;
         if (final > 1114111) {
           this.fail("disallowed character.");
@@ -684,13 +684,13 @@ var require_saxes = __commonJS({
         if (i2 >= chunk.length) {
           return EOC;
         }
-        const code = chunk.charCodeAt(i2);
+        const code2 = chunk.charCodeAt(i2);
         this.column++;
-        if (code < 55296) {
-          if (code > 31 && code < 127 || code > 159 && code !== LS || code === TAB) {
-            return code;
+        if (code2 < 55296) {
+          if (code2 > 31 && code2 < 127 || code2 > 159 && code2 !== LS || code2 === TAB) {
+            return code2;
           }
-          switch (code) {
+          switch (code2) {
             case NL:
               this.line++;
               this.column = 0;
@@ -712,16 +712,16 @@ var require_saxes = __commonJS({
               return NL_LIKE;
             default:
               this.fail("disallowed character.");
-              return code;
+              return code2;
           }
         }
-        if (code > 56319) {
-          if (!(code >= 57344 && code <= 65533)) {
+        if (code2 > 56319) {
+          if (!(code2 >= 57344 && code2 <= 65533)) {
             this.fail("disallowed character.");
           }
-          return code;
+          return code2;
         }
-        const final = 65536 + (code - 55296) * 1024 + (chunk.charCodeAt(i2 + 1) - 56320);
+        const final = 65536 + (code2 - 55296) * 1024 + (chunk.charCodeAt(i2 + 1) - 56320);
         this.i = i2 + 2;
         if (final > 1114111) {
           this.fail("disallowed character.");
@@ -1586,10 +1586,10 @@ var require_saxes = __commonJS({
               case LESS: {
                 this.state = S_OPEN_WAKA;
                 if (handler !== void 0) {
-                  const { text: text3 } = this;
+                  const { text: text4 } = this;
                   const slice = chunk.slice(start, this.prevI);
-                  if (text3.length !== 0) {
-                    handler(text3 + slice);
+                  if (text4.length !== 0) {
+                    handler(text4 + slice);
                     this.text = "";
                   } else if (slice.length !== 0) {
                     handler(slice);
@@ -1651,15 +1651,15 @@ var require_saxes = __commonJS({
         let nonSpace = false;
         outRootLoop:
           while (true) {
-            const code = this.getCode();
-            switch (code) {
+            const code2 = this.getCode();
+            switch (code2) {
               case LESS: {
                 this.state = S_OPEN_WAKA;
                 if (handler !== void 0) {
-                  const { text: text3 } = this;
+                  const { text: text4 } = this;
                   const slice = chunk.slice(start, this.prevI);
-                  if (text3.length !== 0) {
-                    handler(text3 + slice);
+                  if (text4.length !== 0) {
+                    handler(text4 + slice);
                     this.text = "";
                   } else if (slice.length !== 0) {
                     handler(slice);
@@ -1688,7 +1688,7 @@ var require_saxes = __commonJS({
                 }
                 break outRootLoop;
               default:
-                if (!isS(code)) {
+                if (!isS(code2)) {
                   nonSpace = true;
                 }
             }
@@ -1749,9 +1749,9 @@ var require_saxes = __commonJS({
         if (this.state !== S_BEGIN && this.state !== S_TEXT) {
           this.fail("unexpected end.");
         }
-        const { text: text3 } = this;
-        if (text3.length !== 0) {
-          (_a2 = this.textHandler) === null || _a2 === void 0 ? void 0 : _a2.call(this, text3);
+        const { text: text4 } = this;
+        if (text4.length !== 0) {
+          (_a2 = this.textHandler) === null || _a2 === void 0 ? void 0 : _a2.call(this, text4);
           this.text = "";
         }
         this._closed = true;
@@ -2700,16 +2700,16 @@ var require_RDKit_minimal = __commonJS({
             return FS.isChrdev(this.mode);
           }
           addListener(cb, exclusive = false) {
-            var entry = { cb, exclusive };
+            var entry2 = { cb, exclusive };
             var listeners = this.listeners ??= /* @__PURE__ */ new Set();
-            listeners.add(entry);
-            return { listeners, entry };
+            listeners.add(entry2);
+            return { listeners, entry: entry2 };
           }
           notifyListeners(flags) {
             if (!this.listeners) return;
             var excl;
-            for (var entry of this.listeners) if (entry.exclusive) (excl ||= []).push(entry);
-            else entry.cb(flags);
+            for (var entry2 of this.listeners) if (entry2.exclusive) (excl ||= []).push(entry2);
+            else entry2.cb(flags);
             if (excl) {
               var i2 = (this.exclTurn || 0) % excl.length;
               this.exclTurn = i2 + 1;
@@ -6343,11 +6343,11 @@ function unzipSync(data, opts) {
 }
 
 // src/chemistry.js
-function structure(rd, text3, draw = false) {
-  if (!text3 || text3.length > 18e4) throw Error("结构为空或超长");
+function structure(rd, text4, draw = false) {
+  if (!text4 || text4.length > 18e4) throw Error("结构为空或超长");
   let mol;
   try {
-    mol = rd.get_mol(text3, JSON.stringify({ sanitize: true, removeHs: true }));
+    mol = rd.get_mol(text4, JSON.stringify({ sanitize: true, removeHs: true }));
     if (!mol || !mol.is_valid()) throw Error("无法解析化学结构");
     if (mol.get_num_atoms() > 600) throw Error("结构超过 600 个原子");
     const inchi = mol.get_inchi();
@@ -6523,11 +6523,25 @@ function createIndex(molecules, rdkit) {
       const all = unique(refs.flatMap((r) => r.candidates));
       const good = all.filter((m) => refs.every((r) => r.candidates.some((x2) => idOf(x2) === idOf(m))));
       if (good.length === 1) return { ...matched(row, input, "auto", good, "多项标识指向同一条目") };
+      if (refs.some((r) => r.status === "invalid")) return fail3("有标识格式无效，请检查各项输入。");
+      const known = unique(refs.filter((r) => r.match).map((r) => idOf(r.match)));
+      if (known.length > 1)
+        return {
+          row,
+          input,
+          kind: kind2,
+          status: "conflict",
+          match: null,
+          candidates: all,
+          reason: "已有标识指向不同结构，已暂停关联活性。"
+        };
       if (refs.some((r) => !r.candidates.length))
         return {
           row,
           input,
           kind: kind2,
+          parts: refs,
+          blockOnline: !!molblock,
           status: "unmatched",
           reason: "至少有一个标识未核实，请拆行检查。",
           match: null,
@@ -6558,6 +6572,7 @@ function createIndex(molecules, rdkit) {
           match: null,
           status: conflict ? "conflict" : "unmatched",
           reason: conflict ? "SDF 结构与附带标识冲突，已暂停关联活性。" : "SDF 结构和附带标识尚未同时核实。",
+          blockOnline: true,
           candidates: unique([...m, ...r.candidates])
         };
       }
@@ -6582,6 +6597,7 @@ function createIndex(molecules, rdkit) {
         if (q.kind === "inchi") {
           key2 = rd.get_inchikey_for_inchi(q.value);
           if (!keyRE.test(key2)) return fail3("InChI 无法转为完整 InChIKey。");
+          computed = { key: key2 };
         } else {
           computed = structure(rd, molblock || q.value);
           key2 = computed.key;
@@ -6598,7 +6614,7 @@ function createIndex(molecules, rdkit) {
           candidates: [],
           status: "unmatched",
           computed,
-          reason: computed ? "结构可解析，尚无对应数据库条目。" : "本地索引未命中，可核对拼写或按需联网。"
+          reason: computed ? "结构可解析，本地暂无对应条目。" : "本地索引没有匹配的条目。"
         };
       return matched(row, input, q.kind, hits, reason);
     } catch (e) {
@@ -6654,7 +6670,14 @@ function stats(rows) {
 }
 
 // src/evidence.js
+var chemURL = (type, id3) => "https://www.ebi.ac.uk/chembl/explore/" + type + "/" + encodeURIComponent(id3);
+var refURL = (r) => r.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(r.pmid) + "/" : r.doi ? "https://doi.org/" + encodeURIComponent(r.doi).replaceAll("%2F", "/") : r.doc ? chemURL("document", r.doc) : null;
 var isSet = (x2) => x2 !== null && x2 !== void 0 && x2 !== "";
+function measure(r, raw = false) {
+  const [t, rel2, v, u, top, txt] = raw ? [r.rawType, r.rawRelation, r.rawValue, r.rawUnit, r.rawUpperValue, r.rawTextValue] : [r.standardType, r.relation, r.value, r.unit, r.upperValue, r.textValue];
+  const val = isSet(v) ? String(v) + (isSet(top) ? " – " + top : "") : txt;
+  return [t, isSet(val) ? rel2 : null, val, isSet(val) ? u : null].filter(isSet).join(" ") || "—";
+}
 function groups(rows, get) {
   const map = /* @__PURE__ */ new Map();
   for (const r of rows) {
@@ -6729,6 +6752,9 @@ var sourceNames = [
   "ChEBI 258 · https://www.ebi.ac.uk/chebi/",
   "UniChem · https://www.ebi.ac.uk/unichem/",
   "ChEMBL 37 · https://www.ebi.ac.uk/chembl/ · CC BY-SA 3.0",
+  "PDB 结构 · https://www.rcsb.org/ · PDBe 接触链 https://www.ebi.ac.uk/pdbe/",
+  "UniProt · https://www.uniprot.org/ · CC BY 4.0",
+  "Wikidata 中文名 · https://www.wikidata.org/ · CC0",
   "RDKit.js 2026.09.3 · 本地结构与描述符"
 ];
 
@@ -6751,9 +6777,9 @@ var fail = (message) => {
   throw new Error("ChemLens · " + message);
 };
 var sdfColumn = "结构或标识符";
-function parseSdf(text3) {
+function parseSdf(text4) {
   const rows = [];
-  const normal = text3.replace(/\r\n?/g, "\n");
+  const normal = text4.replace(/\r\n?/g, "\n");
   let total = 0;
   const records = normal.split(/^\${4}[ \t]*(?:\n|$)/gm, 10002);
   if (records.length > 10001) fail("每次最多导入 10000 条 SDF 记录。");
@@ -6887,25 +6913,25 @@ var kinds2 = new Map(
 );
 var columnKindFor = (name2) => kinds2.get(key(name2)) || "auto";
 function issueOf(raw) {
-  const text3 = String(raw ?? "").trim();
-  if (!text3) return "empty";
-  if (/^\d{2,7}-\d{2}-\d$/.test(text3)) return "";
-  if (/^[=+@]|^-(?:[=+@-]|\d+\s*[+*/]|[a-z_]+\s*\()/i.test(text3)) return "formula";
-  if (/^#(?:N\/A|REF!|DIV\/0!|NAME\?|VALUE!|NUM!|NULL!)$/i.test(text3) || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(text3))
+  const text4 = String(raw ?? "").trim();
+  if (!text4) return "empty";
+  if (/^\d{2,7}-\d{2}-\d$/.test(text4)) return "";
+  if (/^[=+@]|^-(?:[=+@-]|\d+\s*[+*/]|[a-z_]+\s*\()/i.test(text4)) return "formula";
+  if (/^#(?:N\/A|REF!|DIV\/0!|NAME\?|VALUE!|NUM!|NULL!)$/i.test(text4) || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(text4))
     return "error";
   if (/^(?:\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}日?|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4})(?:[ t]\d{1,2}:\d{2}.*)?$/i.test(
-    text3
+    text4
   ))
     return "date";
   return "";
 }
-function parseDelimited(text3, separator, accept) {
-  let cells = [], field = "", quoted = false, closed = false, row = 1;
+function parseDelimited(text4, separator, accept) {
+  let cells = [], field2 = "", quoted = false, closed = false, row = 1;
   function finishCell() {
-    if (cells.length === maxColumns || field.length > maxCell)
+    if (cells.length === maxColumns || field2.length > maxCell)
       fail2("列数超过 256 或单元格超过 32767 个字符。");
-    cells.push({ value: field });
-    field = "";
+    cells.push({ value: field2 });
+    field2 = "";
     closed = false;
   }
   function finishRow() {
@@ -6913,12 +6939,12 @@ function parseDelimited(text3, separator, accept) {
     accept(row++, cells);
     cells = [];
   }
-  for (let i2 = 0; i2 < text3.length; i2++) {
-    const c = text3[i2];
+  for (let i2 = 0; i2 < text4.length; i2++) {
+    const c = text4[i2];
     if (quoted) {
-      if (c !== '"') field += c;
-      else if (text3[i2 + 1] === '"') {
-        field += '"';
+      if (c !== '"') field2 += c;
+      else if (text4[i2 + 1] === '"') {
+        field2 += '"';
         i2++;
       } else {
         quoted = false;
@@ -6926,15 +6952,15 @@ function parseDelimited(text3, separator, accept) {
       }
     } else if (c === separator) finishCell();
     else if (c === "\r" || c === "\n") {
-      if (c === "\r" && text3[i2 + 1] === "\n") i2++;
+      if (c === "\r" && text4[i2 + 1] === "\n") i2++;
       finishRow();
-    } else if (closed || c === '"' && field.length) fail2("第 " + row + " 行的双引号位置有误。");
+    } else if (closed || c === '"' && field2.length) fail2("第 " + row + " 行的双引号位置有误。");
     else if (c === '"') quoted = true;
-    else field += c;
-    if (field.length > maxCell) fail2("单元格超过 32767 个字符。");
+    else field2 += c;
+    if (field2.length > maxCell) fail2("单元格超过 32767 个字符。");
   }
   if (quoted) fail2("文本表格含未闭合的引号。");
-  if (field || closed || cells.length) finishRow();
+  if (field2 || closed || cells.length) finishRow();
 }
 function utf8(bytes) {
   try {
@@ -6997,13 +7023,13 @@ var unescapeCell = (s) => s.replace(/_x([\da-f]{4})_/gi, (_, n) => String.fromCh
 function sharedStrings(bytes) {
   const strings = [];
   if (!bytes) return strings;
-  let value = "", text3 = false, phonetic = false;
+  let value = "", text4 = false, phonetic = false;
   parseXml(
     bytes,
     (name2) => {
       if (name2 === "si") value = "";
       if (name2 === "rPh") phonetic = true;
-      if (name2 === "t" && !phonetic) text3 = true;
+      if (name2 === "t" && !phonetic) text4 = true;
     },
     (name2) => {
       if (name2 === "si") {
@@ -7011,10 +7037,10 @@ function sharedStrings(bytes) {
         strings.push(unescapeCell(value));
       }
       if (name2 === "rPh") phonetic = false;
-      if (name2 === "t") text3 = false;
+      if (name2 === "t") text4 = false;
     },
     (s) => {
-      if (text3) value += s;
+      if (text4) value += s;
     }
   );
   return strings;
@@ -7157,9 +7183,9 @@ function parseTable(input, { format, sheet, idColumn, headerless = false } = {},
       canAutoSelect: true,
       columnCount: 1
     };
-    const text3 = utf8(bytes);
+    const text4 = utf8(bytes);
     if (preview) return meta2;
-    const rows2 = parseSdf(text3);
+    const rows2 = parseSdf(text4);
     for (const row of rows2) if (row.kind !== "mol") row.issue ||= issueOf(row.input);
     return { ...meta2, idColumn: sdfColumn, columnKind: "auto", rows: rows2 };
   }
@@ -7235,10 +7261,10 @@ var relationships = (entries) => xml(
   ).join("") + "</Relationships>"
 );
 function column(index) {
-  let text3 = "";
+  let text4 = "";
   for (let n = index + 1; n > 0; n = Math.floor((n - 1) / 26))
-    text3 = String.fromCharCode(65 + (n - 1) % 26) + text3;
-  return text3;
+    text4 = String.fromCharCode(65 + (n - 1) % 26) + text4;
+  return text4;
 }
 var fonts = [
   ["213F56"],
@@ -7285,16 +7311,16 @@ var statusStyles = /* @__PURE__ */ new Map([
   ["映射冲突", 5],
   ["查询失败", 5]
 ]);
-function safeText(text3) {
+function safeText(text4) {
   return attr(
-    text3.replace(/_x([\da-f]{4})_/gi, "_x005F_x$1_").replace(
+    text4.replace(/_x([\da-f]{4})_/gi, "_x005F_x$1_").replace(
       /[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,
       (c) => "_x" + c.charCodeAt(0).toString(16).padStart(4, "0") + "_"
     )
   ).replaceAll("\r", "&#13;");
 }
-var span = (text3) => text3.replace(/[^\x00-\x7f]/g, "xx").length;
-var trusted = /^https:\/\/(?:www\.ebi\.ac\.uk|pubchem\.ncbi\.nlm\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.uniprot\.org|doi\.org|creativecommons\.org)\/[^\\\s\x00-\x1f]*$/i;
+var span = (text4) => text4.replace(/[^\x00-\x7f]/g, "xx").length;
+var trusted = /^https:\/\/(?:www\.ebi\.ac\.uk|pubchem\.ncbi\.nlm\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.uniprot\.org|www\.rcsb\.org|www\.wikidata\.org|doi\.org|creativecommons\.org)\/[^\\\s\x00-\x1f]*$/i;
 function renderBars(bars = []) {
   return bars.map(([range, max2, color], i2) => {
     if (!/^[A-Z]+\d+(?::[A-Z]+\d+)?$/.test(range) || !Number.isFinite(max2) || max2 <= 0 || !/^[0-9A-F]{6}$/.test(color))
@@ -7385,6 +7411,124 @@ function writeWorkbook(sheets) {
   return typeof Buffer === "undefined" ? packed : Buffer.from(packed.buffer, packed.byteOffset, packed.byteLength);
 }
 
+// src/proteins.js
+var proteinKinds = {
+  structure: "结构接触",
+  mechanism: "直接互作注释",
+  affinity: "亲和力测量",
+  inhibition: "抑制测量"
+};
+var rank = { structure: 0, mechanism: 1, affinity: 2, inhibition: 3 };
+var pid = /^[1-9]\d{0,18}$/;
+var accession = /^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})(?:-\d+)?$/;
+var negative = /\b(?:inactive|inconclusive|inconclusive activity|not (?:active|determined|detected|tested|inhibitory)|no (?:activity|inhibition|binding|effect|interaction)|non[- ]?binder|negative|undetermined|inaccurate|interference|unreliable|invalid)\b/i;
+function evidenceKind(r, cm) {
+  if (!chemRE.test(cm) || r?.chembl !== cm || r.targetType !== "SINGLE PROTEIN" || !chemRE.test(r.targetId) || !accession.test(r.uniprot) || !r.target || r.componentAccessions?.length || r.duplicate || r.validity && r.validity !== "Manually validated" || r.variantAccession && r.variantAccession.split("-")[0] !== r.uniprot.split("-")[0])
+    return null;
+  if (r.mechanismId) return r.direct === true && pid.test(r.mechanismId) && r.mechanism ? "mechanism" : null;
+  if (!pid.test(r.id) || !chemRE.test(r.assay) || r.confidence !== 9 || r.assayType !== "B" || pointValue(r) === null || negative.test([r.comment, r.textValue, r.rawTextValue].join(" ")) || r.mutation && /multiple|unspecified/i.test(r.mutation))
+    return null;
+  if (["Kd", "Ki"].includes(r.standardType)) return "affinity";
+  if (r.standardType === "IC50") return "inhibition";
+  return null;
+}
+var proteinText = (r) => r.pdb ? "PDB " + r.pdb + " · 链 " + r.chain : r.mechanism || measure(r);
+var primarySource = (r) => {
+  if (r.pmid && pid.test(r.pmid)) return { label: "PMID " + r.pmid, url: refURL({ pmid: r.pmid }) };
+  if (r.doi && /^10\.\d{4,9}\/[^\s\\]+$/i.test(r.doi))
+    return { label: "DOI " + r.doi, url: refURL({ doi: r.doi }) };
+  if (chemRE.test(r.doc)) return { label: "文献 " + r.doc, url: chemURL("document", r.doc) };
+  if (r.pdb) return { label: "PDB " + r.pdb, url: pdbURL(r.pdb) };
+  if (r.mechanismId) return { label: "ChEMBL 机制 #" + r.mechanismId, url: mechanismURL(r.mechanismId) };
+  return { label: "实验 " + r.assay, url: chemURL("assay", r.assay) };
+};
+var mechanismURL = (id3) => "https://www.ebi.ac.uk/chembl/api/data/mechanism/" + encodeURIComponent(id3) + ".json";
+var proteinURL = (id3) => "https://www.uniprot.org/uniprotkb/" + encodeURIComponent(id3) + "/entry";
+var pdbURL = (id3) => "https://www.rcsb.org/structure/" + encodeURIComponent(id3);
+var evidenceId = (r) => r.pdb ? "p" + r.pdb + "-" + r.ligand + "-" + r.uniprot : r.mechanismId ? "m" + r.mechanismId : "a" + r.id;
+var sourceTags = (r) => unique([r.pmid, ...r.pmids || []].filter((s) => pid.test(s)));
+var proteinCitations = (r) => {
+  const ids2 = sourceTags(r);
+  return ids2.length ? ids2.map((x2) => "pmid:" + x2) : r.doi ? ["doi:" + r.doi.toLowerCase()] : r.doc ? [r.doc] : [];
+};
+function proteinRecords(cm, rows = [], extra = {}, key2) {
+  const byId = /* @__PURE__ */ new Map();
+  const attached = key2 && extra?.key && extra.key !== key2 ? {} : extra;
+  const checked = (source) => source?.key && key2 && source.key !== key2 ? [] : source?.rows;
+  for (const set of [rows, checked(attached?.binding), checked(attached?.mechanisms)]) {
+    for (const r of set || []) {
+      if (r?.chembl !== cm) continue;
+      const k = evidenceId(r), previous = byId.get(k);
+      if (previous && previous.targetId !== r.targetId) continue;
+      if (previous && !evidenceKind(r, cm) && !r.targetType && !r.validity && !r.duplicate) continue;
+      const same = previous && previous.doc === r.doc && previous.assay === r.assay && !(previous.pmid && r.pmid && previous.pmid !== r.pmid) && !(previous.doi && r.doi && previous.doi !== r.doi);
+      const e = { ...r };
+      if (same) {
+        for (const k2 of ["pmid", "doi", "paper", "journal"]) if (!e[k2] && previous[k2]) e[k2] = previous[k2];
+      }
+      const kind2 = evidenceKind(e, cm);
+      if (kind2) byId.set(k, { ...e, kind: kind2 });
+      else byId.delete(k);
+    }
+  }
+  for (const r of checked(attached?.structures) || []) {
+    if (keyRE.test(key2) && r.key === key2 && accession.test(r.uniprot) && r.target && r.chain && /^[A-Z0-9]{3,5}$/.test(r.ligand) && /^[1-9][A-Z0-9]{3}$/.test(r.pdb))
+      byId.set(evidenceId(r), { ...r, kind: "structure" });
+  }
+  return [...byId.values()].sort(
+    (a, b) => rank[a.kind] - rank[b.kind] || (b.year || 0) - (a.year || 0) || evidenceId(a).localeCompare(evidenceId(b), "en")
+  );
+}
+function groupProteins(records, { kind: kind2, q, organism } = {}) {
+  const text4 = (q || "").trim().toLowerCase(), result = /* @__PURE__ */ new Map();
+  for (const r of records) {
+    if (kind2 && r.kind !== kind2 || organism && r.organism !== organism) continue;
+    const key2 = [r.uniprot, r.organism || "", r.mutation || "", r.variantAccession || ""].join("|");
+    if (!result.has(key2))
+      result.set(key2, {
+        key: key2,
+        name: r.target,
+        gene: r.gene,
+        uniprot: r.uniprot,
+        organism: r.organism,
+        mutation: r.mutation,
+        variant: r.variantAccession,
+        rows: []
+      });
+    const item = result.get(key2);
+    item.gene ||= r.gene;
+    item.rows.push(r);
+  }
+  const matches = (r) => [
+    r.gene,
+    r.target,
+    r.uniprot,
+    r.targetId,
+    r.organism,
+    r.mutation,
+    r.variantAccession,
+    r.mechanism,
+    r.assay,
+    r.doc,
+    r.id,
+    r.doi,
+    r.pdb,
+    r.ligand,
+    r.paper,
+    r.journal,
+    ...sourceTags(r)
+  ].join(" ").toLowerCase().includes(text4);
+  return [...result.values()].filter((g) => !text4 || g.rows.some(matches)).map(
+    (g) => text4 ? { ...g, rows: g.rows.slice().sort((a, b) => Number(matches(b)) - Number(matches(a))) } : g
+  ).map((g) => ({
+    ...g,
+    kinds: unique(g.rows.map((r) => r.kind)),
+    citations: unique(g.rows.flatMap(proteinCitations))
+  })).sort(
+    (a, b) => rank[a.kinds[0]] - rank[b.kinds[0]] || b.citations.length - a.citations.length || b.rows.length - a.rows.length || (a.gene || a.name).localeCompare(b.gene || b.name, "en")
+  );
+}
+
 // src/report.js
 var labels = {
   confirmed: "已确认",
@@ -7425,7 +7569,8 @@ var sheetNames = [
   "04 靶点汇总",
   "05 活性明细",
   "06 待复核项",
-  "07 数据来源"
+  "07 数据来源",
+  "08 互作蛋白"
 ];
 var idHead = [
   "原行号",
@@ -7575,6 +7720,9 @@ var getNumber = (v) => {
 var makeUrl = (header, value) => {
   if (!present(value)) return "";
   const s = String(value);
+  if (header === "PDB 结构" && /^[1-9][A-Z0-9]{3}$/.test(s)) return pdbURL(s);
+  if (header === "机制 ID" && /^[1-9]\d{0,18}$/.test(s)) return mechanismURL(s);
+  if (header === "配体" && /^[A-Z0-9]{3,5}$/.test(s)) return "https://www.rcsb.org/ligand/" + s;
   if (header === "PubChem CID" && /^\d+$/.test(s)) return "https://pubchem.ncbi.nlm.nih.gov/compound/" + s;
   if (header === "ChEBI ID" && /^CHEBI:\d+$/i.test(s)) return "https://www.ebi.ac.uk/chebi/" + s;
   if (header === "测量 ID" && /^\d+$/.test(s))
@@ -7633,7 +7781,14 @@ function auditData({ rows = [], activities = {} }) {
   }
   for (const { r, c, status, cid, same, inputFirst } of checked) {
     if (cid && !evidence.has(cid))
-      evidence.set(cid, { c, ...recordsFor(activities?.[cid], cid, owners.get(cid).size > 1) });
+      evidence.set(cid, {
+        c,
+        ...recordsFor(
+          activities?.[cid],
+          cid,
+          owners.get(cid).size > 1 || !!(activities?.[cid]?.key && c.key && activities[cid].key !== c.key) || !!c.disputed
+        )
+      });
     const e = evidence.get(cid);
     audit.push([
       r.row,
@@ -7817,7 +7972,7 @@ function sourceData(meta, info, evidence) {
       "",
       "",
       "",
-      meta.version || "0.1.0",
+      meta.version || "0.2.0",
       meta.date,
       "数据日期、来源版本和收录范围可能因记录不同。"
     ],
@@ -7919,16 +8074,101 @@ function sourceData(meta, info, evidence) {
   }
   return rows;
 }
+var proteinHead = [
+  "化合物",
+  "ChEMBL ID",
+  "InChIKey",
+  "基因",
+  "蛋白名称",
+  "物种",
+  "UniProt",
+  "变体",
+  "证据类型",
+  "测量或结构",
+  "来源",
+  "PMID",
+  "DOI",
+  "文献 ID",
+  "年份",
+  "PDB 结构",
+  "配体",
+  "接触链",
+  "靶点 ID",
+  "实验 ID",
+  "测量 ID",
+  "机制 ID",
+  "其他 PMID",
+  "来源日期",
+  "范围说明",
+  "期刊",
+  "文献标题"
+];
+function proteinSheet(entities, evidence, extra = {}) {
+  const table = [proteinHead];
+  for (const { c } of entities.values()) {
+    if (!c.key || c.disputed) continue;
+    const cm = c.chembl;
+    const data = evidence.get(cm);
+    if (data?.scope === "映射冲突" || data?.key && data.key !== c.key) continue;
+    const ex = Object.hasOwn(extra, c.key) ? extra[c.key] : {};
+    for (const r of proteinRecords(cm, data?.rows || [], ex, c.key)) {
+      if (table.length > 2e4) throw Error("互作证据超过 20000 条，请分批导出。");
+      const source = r.pdb ? ex.structures : r.mechanismId ? ex.mechanisms : ex.binding?.rows?.some((x2) => x2.id === r.id) ? ex.binding : data;
+      table.push([
+        title(c),
+        cm,
+        c.key,
+        r.gene,
+        r.target,
+        r.organism,
+        r.uniprot,
+        r.mutation || r.variantAccession,
+        proteinKinds[r.kind],
+        proteinText(r),
+        r.source,
+        id(r.pmid),
+        r.doi,
+        r.doc,
+        r.year,
+        r.pdb,
+        r.ligand,
+        r.chain,
+        r.targetId,
+        r.assay,
+        id(r.id),
+        r.mechanismId,
+        sourceTags(r).slice(1).join(", "),
+        source?.date?.slice(0, 10),
+        r.pdb ? "结构接触不等于生理作用" : r.kind === "inhibition" ? "抑制测量不能单独证明直接结合" : r.mechanismId ? "数据库直接互作注释" : "结合实验中的亲和力测量",
+        r.journal,
+        r.paper
+      ]);
+    }
+  }
+  return table;
+}
 function report(result, meta = {}, info = {}) {
   const { audit, checked, entities, evidence, tally, repeats } = auditData(result);
   const { activities, targets: targets2, nPartial, knownTargets, assays, knownDocs } = activityData(evidence);
   const properties = propertiesData(entities, checked);
   const review = reviewData(checked, evidence);
   const sources = sourceData(meta, info, evidence);
+  const proteinRows = proteinSheet(entities, evidence, result.proteins);
+  sources.push([
+    "互作蛋白",
+    "已加载证据",
+    "",
+    "按结构及测量去重",
+    proteinRows.length - 1,
+    "",
+    "",
+    "",
+    "保留经完整 InChIKey 核实的 PDBe 接触链、ChEMBL 单蛋白直接互作注释及归属评分 9 的有效结合实验。文献和实验编号可点击。"
+  ]);
   const n = checked.length;
   const matched2 = (tally.confirmed || 0) + (tally.related || 0);
   const overview = [
-    ["ChemLens " + (meta.version || "0.1.0"), "本次结果", "如何阅读", "快速跳转"],
+    ["ChemLens " + (meta.version || "0.2.0"), "本次结果", "如何阅读", "快速跳转"],
     ["输入总行数", n, "保留原始行号和中间空白行。蓝色下划线可跳转到对应工作表或原始记录。", sheetNames[1]],
     ["身份核对通过率", n ? matched2 / n : "", "已确认和关联形式行数占输入总行数的比例，保留重复输入。"],
     ["已确认", tally.confirmed || 0, "此行对应一个明确的化合物。"],
@@ -7959,6 +8199,12 @@ function report(result, meta = {}, info = {}) {
       nPartial,
       "以上统计限本次导出的记录。请留意缺失、未查询或截断的结果。",
       sheetNames[6]
+    ],
+    [
+      "蛋白互作证据数",
+      proteinRows.length - 1,
+      "每条结构、机制或测量各列一行，可能包含同一蛋白的多条证据。覆盖范围限已加载记录。",
+      sheetNames[7]
     ]
   ];
   return writeWorkbook([
@@ -8099,6 +8345,42 @@ function report(result, meta = {}, info = {}) {
       color: "526E86",
       labelColumn: true,
       link: (row, i2) => i2 === 1 && row[0] === "数据与方法" ? String(row[1]).match(/https:\/\/\S+/)?.[0] : makeUrl(sources[0][i2], row[i2])
+    },
+    {
+      name: sheetNames[7],
+      rows: proteinRows,
+      freeze: 2,
+      widths: [
+        24,
+        18,
+        35,
+        16,
+        40,
+        23,
+        18,
+        19,
+        18,
+        29,
+        22,
+        16,
+        35,
+        20,
+        12,
+        16,
+        14,
+        20,
+        19,
+        19,
+        19,
+        17,
+        28,
+        18,
+        39,
+        23,
+        72
+      ],
+      color: "07867D",
+      link: linkFor(proteinHead)
     }
   ]);
 }
@@ -8133,7 +8415,7 @@ function template() {
       filter: false,
       widths: [24, 78],
       rows: [
-        ["ChemLens 0.1.0", "填写说明"],
+        ["ChemLens 0.2.0", "填写说明"],
         ["第一步", "打开「输入」，从第 2 行开始填写。第一列输入化合物名称或标识符，每行一项。"],
         ["编号", "混合输入时建议保留 CID、CHEMBL 或 CHEBI 前缀。裸数字按 PubChem CID 识别。"],
         ["结构", "可填写完整 InChIKey、InChI 或 SMILES。输入 SMILES 时建议加上 SMILES: 前缀。"],
@@ -8165,7 +8447,7 @@ var unpack = (v) => gunzipSync(
   Uint8Array.fromBase64 ? Uint8Array.fromBase64(v) : Uint8Array.from(atob(v), (c) => c.charCodeAt(0))
 );
 function openDb(payload) {
-  const { molecules, activities, date: date2 } = JSON.parse(strFromU8(unpack(payload.data)));
+  const { molecules, activities, proteins = {}, date: date2 } = JSON.parse(strFromU8(unpack(payload.data)));
   let ready;
   function rdkit() {
     return ready ??= WebAssembly.compile(unpack(payload.wasm)).then(
@@ -8182,7 +8464,7 @@ function openDb(payload) {
   }
   const index = createIndex(molecules, rdkit);
   const meta = {
-    version: "0.1.0",
+    version: "0.2.0",
     date: date2,
     sources: sourceNames,
     size: molecules.length,
@@ -8191,8 +8473,14 @@ function openDb(payload) {
     zhCount: molecules.filter((m) => m.zh).length
   };
   const resolve = async (rows) => ({ rows: await index.resolve(rows) });
-  const makeReport = (rows, live2 = {}, info = {}, format = "xlsx") => {
-    const result = { rows, activities: selected(rows, { ...activities, ...live2 }) };
+  const makeReport = (rows, live2 = {}, info = {}, format = "xlsx", onlineProteins = {}) => {
+    const byKey = {};
+    for (const r of rows)
+      if (r.match?.key) {
+        const k = r.match.key;
+        byKey[k] = { ...proteins[k], ...onlineProteins[k] };
+      }
+    const result = { rows, activities: selected(rows, { ...activities, ...live2 }), proteins: byKey };
     return (format === "csv" ? csv : report)(result, meta, info);
   };
   async function task(op, x2 = {}) {
@@ -8212,29 +8500,56 @@ function openDb(payload) {
       }
       case "detail": {
         const m = x2.m;
-        let structureData, problem;
+        let structureData, problem, blockEvidence = false;
         if (m.smiles) {
           try {
             structureData = structure(await rdkit(), m.smiles, true);
-            if (m.key && m.key !== structureData.key) throw Error("渲染结构与数据库标识不一致，请核对来源。");
+            if (m.key && m.key !== structureData.key) {
+              blockEvidence = true;
+              throw Error("渲染结构与数据库标识不一致，请核对来源。");
+            }
           } catch (e) {
             problem = e.message || "无法绘制该结构。";
             structureData = null;
           }
         }
         const related = index.related(m);
-        const activity = activities[m.chembl];
-        return { structureData, problem, related, activity };
+        const a = activities[m.chembl];
+        const activity = a?.key === m.key ? a : void 0;
+        return {
+          structureData,
+          problem,
+          blockEvidence,
+          related,
+          activity: blockEvidence ? void 0 : activity,
+          proteins: blockEvidence ? void 0 : proteins[m.key]
+        };
       }
       case "report":
-        return makeReport(x2.rows, x2.live, x2.info, x2.format);
+        return makeReport(x2.rows, x2.live, x2.info, x2.format, x2.proteins);
       case "template":
         return template();
       default:
         throw Error("未知本地操作");
     }
   }
-  return { index, meta, activities, task, makeReport, stats };
+  return { index, meta, activities, proteins, task, makeReport, stats };
+}
+
+// src/literature.js
+var field = (s, n) => typeof s === "string" ? s.replace(/<\/?(?:sub|sup|i|b|em|strong)>/gi, "").replace(/\s+/g, " ").trim().slice(0, n) : "";
+function paperFrom(record) {
+  const paper = field(record?.title, 450);
+  if (!paper || /^(to be published|unpublished|not published)\.?$/i.test(paper)) return {};
+  const journal = field(
+    record?.journal_info?.ISO_abbreviation || record?.journal_info?.pdb_abbreviation || record?.journal,
+    90
+  );
+  return { paper, ...journal ? { journal } : {} };
+}
+function primaryPaper(papers) {
+  if (!Array.isArray(papers)) return void 0;
+  return papers.length === 1 ? papers[0] : papers.find((c) => c.is_primary === true);
 }
 
 // src/activity.js
@@ -8242,7 +8557,7 @@ var API = "https://www.ebi.ac.uk/chembl/api/data/";
 var ID = /^CHEMBL[1-9]\d{0,11}$/;
 var FIELDS = {
   assay: "assay_chembl_id,confidence_score,assay_organism,assay_cell_type,assay_type",
-  document: "document_chembl_id,pubmed_id,doi,year",
+  document: "document_chembl_id,pubmed_id,doi,year,title,journal",
   target: "target_chembl_id,target_type,target_components,pref_name,organism"
 };
 var names = { assay: "实验", document: "文献", target: "靶点" };
@@ -8334,6 +8649,7 @@ function normalizeActivities(chembl2, activities, related = {}) {
       pmid: identifier(d?.pubmed_id),
       doi: /^10\.\d{4,9}\/\S+$/i.test(str(d?.doi)) ? str(d.doi) : "",
       year: number(a.document_year) ?? number(d?.year),
+      ...paperFrom(d),
       srcId: str(a.src_id),
       source: "ChEMBL"
     };
@@ -8367,7 +8683,7 @@ async function requestJSON(url, context) {
     };
     signal?.addEventListener("abort", onAbort, { once: true });
     timer = setTimeout(() => {
-      reject(new Error("ChEMBL 查询已超时，请稍后重试。"));
+      reject(Object.assign(new Error("ChEMBL 查询已超时，请稍后重试。"), { code: "CHEMBL_TIMEOUT" }));
       controller.abort();
     }, ms);
   });
@@ -8451,7 +8767,15 @@ async function getRelated(activities, context) {
     missing: Object.keys(FIELDS).filter((k) => missing.has(k)).map((k) => names[k])
   };
 }
-async function fetchActivities(chembl2, { signal, limit = 100, offset = 0, fetcher = globalThis.fetch, timeoutMs = 3e4 } = {}) {
+async function fetchActivities(chembl2, {
+  signal,
+  limit = 100,
+  offset = 0,
+  fetcher = globalThis.fetch,
+  timeoutMs = 3e4,
+  binding = false,
+  defer = false
+} = {}) {
   const id3 = requireId(chembl2);
   if (!Number.isInteger(limit) || limit < 1 || limit > 500)
     throw new RangeError("每次可查询 1–500 条 ChEMBL 测量。");
@@ -8469,7 +8793,7 @@ async function fetchActivities(chembl2, { signal, limit = 100, offset = 0, fetch
   while (activities.length < limit) {
     const position = offset + activities.length;
     const size = Math.min(limit - activities.length, 100);
-    const url = API + "activity.json?molecule_chembl_id=" + id3 + "&limit=" + size + "&offset=" + position + "&order_by=activity_id";
+    const url = API + "activity.json?molecule_chembl_id=" + id3 + "&limit=" + size + "&offset=" + position + "&order_by=activity_id" + (binding ? "&assay_type=B&standard_type__in=Ki,Kd,IC50&standard_relation=%3D" : "");
     let page;
     try {
       page = await getJSON(url, context);
@@ -8494,25 +8818,409 @@ async function fetchActivities(chembl2, { signal, limit = 100, offset = 0, fetch
     if (offset + activities.length >= total) break;
   }
   checkCancelled(signal);
-  const { related, missing } = await getRelated(activities, context);
-  checkCancelled(signal);
-  const rows = normalizeActivities(id3, activities, related);
-  const end = offset + rows.length;
-  const partial = offset > 0 || end < total;
-  if (partial && rows.length)
-    notes.push("当前为第 " + (offset + 1) + "–" + end + " 条，共 " + total + " 条。");
-  if (partial && !rows.length) notes.push("已到末页，共 " + total + " 条。");
-  if (missing.length) notes.push("部分" + missing.join("、") + "详情暂未取回，保留测量编号和原始记录。");
+  if (defer && activities.length) {
+    const end = offset + activities.length;
+    const preview = {
+      rows: normalizeActivities(id3, activities),
+      total,
+      offset,
+      nextOffset: end < total ? end : null,
+      partial: offset > 0 || end < total,
+      metadataPartial: true,
+      date: (/* @__PURE__ */ new Date()).toISOString(),
+      note: "已载入测量，部分靶点、实验或文献详情尚缺。"
+    };
+    return {
+      preview,
+      complete: (s) => complete({ ...context, signal: s, deadline: Date.now() + timeoutMs + 4500 })
+    };
+  }
+  return complete(context);
+  async function complete(current) {
+    const { related, missing } = await getRelated(activities, current);
+    checkCancelled(current.signal);
+    const rows = normalizeActivities(id3, activities, related);
+    const end = offset + rows.length;
+    const partial = offset > 0 || end < total;
+    if (partial && rows.length)
+      notes.push("当前为第 " + (offset + 1) + "–" + end + " 条，共 " + total + " 条。");
+    if (partial && !rows.length) notes.push("已到末页，共 " + total + " 条。");
+    if (missing.length) notes.push("部分" + missing.join("、") + "详情暂未取回，保留测量编号和原始记录。");
+    return {
+      rows,
+      total,
+      partial,
+      offset,
+      nextOffset: end < total ? end : null,
+      metadataPartial: missing.length > 0,
+      date: (/* @__PURE__ */ new Date()).toISOString(),
+      note: notes.join("")
+    };
+  }
+}
+async function fetchMechanisms(chembl2, { signal, fetcher = globalThis.fetch, timeoutMs = 26e3 } = {}) {
+  const id3 = requireId(chembl2);
+  const ctx = { signal, fetcher, timeoutMs, deadline: Date.now() + 2 * timeoutMs + 3e3 };
+  const url = API + "mechanism.json?molecule_chembl_id=" + id3 + "&limit=100";
+  let result;
+  try {
+    result = await getJSON(url, ctx);
+  } catch (error) {
+    checkCancelled(signal);
+    if (error.code !== "CHEMBL_TIMEOUT") throw error;
+    result = await requestJSON(url, { ...ctx, timeoutMs: Math.min(timeoutMs, 18e3) });
+  }
+  if (!Array.isArray(result?.mechanisms) || result.mechanisms.length > 100 || result.mechanisms.some((m) => m?.molecule_chembl_id !== id3))
+    throw Error("ChEMBL 机制记录与受试分子不匹配。");
+  const candidates = result.mechanisms.filter(
+    (m) => Number(m.direct_interaction) === 1 && identifier(m.mec_id) && chemblId(m.target_chembl_id) && str(m.mechanism_of_action)
+  );
+  const { related, missing } = await getRelated(
+    candidates.map((m) => ({ target_chembl_id: m.target_chembl_id })),
+    ctx
+  );
+  const rows = [];
+  for (const m of candidates) {
+    const t = related.target.find((t2) => t2.target_chembl_id === m.target_chembl_id);
+    if (t?.target_type !== "SINGLE PROTEIN" || t.target_components?.length !== 1) continue;
+    const p = t.target_components[0];
+    if (p?.component_type !== "PROTEIN" || !str(p.accession)) continue;
+    const genes = unique2(
+      (p.target_component_synonyms || []).filter((s) => s.syn_type === "GENE_SYMBOL").map((s) => str(s.component_synonym))
+    );
+    const pmids = unique2(
+      (m.mechanism_refs || []).filter((x2) => /^pubmed$/i.test(x2.ref_type)).map((x2) => identifier(x2.ref_id))
+    );
+    rows.push({
+      chembl: id3,
+      mechanismId: identifier(m.mec_id),
+      direct: true,
+      mechanism: str(m.mechanism_of_action),
+      actionType: str(m.action_type),
+      source: "ChEMBL · 作用机制",
+      variantAccession: str(m.variant_sequence?.accession),
+      mutation: str(m.variant_sequence?.mutation),
+      targetId: t.target_chembl_id,
+      targetType: t.target_type,
+      target: str(t.pref_name),
+      gene: genes.length === 1 ? genes[0] : "",
+      uniprot: str(p.accession),
+      organism: str(t.organism),
+      pmids,
+      pmid: pmids[0] || ""
+    });
+  }
+  const partial = missing.length > 0 || result.page_meta?.total_count > result.mechanisms.length;
   return {
     rows,
-    total,
     partial,
-    offset,
-    nextOffset: end < total ? end : null,
     metadataPartial: missing.length > 0,
     date: (/* @__PURE__ */ new Date()).toISOString(),
-    note: notes.join("")
+    note: partial ? "部分作用机制或关联蛋白详情未取回。" : ""
   };
+}
+
+// data/zh-crossrefs.json
+var zh_crossrefs_default = {
+  verified: "2026-12-30",
+  rows: [
+    {
+      zh: "奥美拉唑",
+      wd: "Q422210",
+      cid: 4594,
+      key: "SUBDBMMJDZJVOS-UHFFFAOYSA-N",
+      cas: "73590-58-6",
+      chembl: "CHEMBL1503"
+    },
+    {
+      zh: "氟西汀",
+      wd: "Q422244",
+      cid: 3386,
+      key: "RTHCYVBBDHJXIQ-UHFFFAOYSA-N",
+      cas: "54910-89-3",
+      chembl: "CHEMBL41",
+      chebi: "CHEBI:86990"
+    },
+    {
+      zh: "罗红霉素",
+      wd: "Q424037",
+      cid: 6915744,
+      key: "RXZBMPWDPOLZGW-XMRMVWPWSA-N",
+      cas: "80214-83-1",
+      chembl: "CHEMBL1214185"
+    },
+    {
+      zh: "克拉霉素",
+      wd: "Q118551",
+      cid: 84029,
+      key: "AGOYDEPGAOXOCK-KCBOHYOISA-N",
+      cas: "81103-11-9",
+      chembl: "CHEMBL1741"
+    },
+    {
+      zh: "雷贝拉唑",
+      wd: "Q3515",
+      cid: 5029,
+      key: "YREYEVIYCVEVJK-UHFFFAOYSA-N",
+      cas: "117976-89-3",
+      chembl: "CHEMBL1219"
+    },
+    {
+      zh: "泮托拉唑",
+      wd: "Q286846",
+      cid: 4679,
+      key: "IQPSEEYGBUAQFF-UHFFFAOYSA-N",
+      cas: "102625-70-7",
+      chembl: "CHEMBL1502"
+    },
+    {
+      zh: "普伐他汀",
+      wd: "Q1240093",
+      cid: 54687,
+      key: "TUZYXOIXSAXUGO-PZAWKZKUSA-N",
+      cas: "81093-37-0",
+      chembl: "CHEMBL1144"
+    },
+    {
+      zh: "地氯雷他定",
+      wd: "Q418060",
+      cid: 124087,
+      key: "JAUOIFJMECXRGI-UHFFFAOYSA-N",
+      cas: "100643-71-8",
+      chembl: "CHEMBL1172"
+    },
+    {
+      zh: "缬沙坦",
+      wd: "Q155472",
+      cid: 60846,
+      key: "ACWBQPMHZXGDFX-QFIPXVFZSA-N",
+      cas: "137862-53-4",
+      chembl: "CHEMBL1069"
+    },
+    {
+      zh: "美洛昔康",
+      wd: "Q414028",
+      cid: 54677470,
+      key: "ZRVUJXDFFKFLMG-UHFFFAOYSA-N",
+      cas: "71125-38-7",
+      chembl: "CHEMBL599"
+    },
+    {
+      zh: "美托洛尔",
+      wd: "Q409468",
+      cid: 4171,
+      key: "IUBSYMUCCVWXPE-UHFFFAOYSA-N",
+      cas: "51384-51-1",
+      chembl: "CHEMBL13"
+    },
+    {
+      zh: "西酞普兰",
+      wd: "Q409672",
+      cid: 2771,
+      key: "WSEQXVZVJXJVFP-UHFFFAOYSA-N",
+      cas: "59729-33-8",
+      chembl: "CHEMBL549"
+    },
+    {
+      zh: "艾司西酞普兰",
+      wd: "Q423757",
+      cid: 146570,
+      key: "WSEQXVZVJXJVFP-FQEVSTJZSA-N",
+      cas: "128196-01-0",
+      chembl: "CHEMBL1508"
+    },
+    {
+      zh: "文拉法辛",
+      wd: "Q898407",
+      cid: 5656,
+      key: "PNVNVHUZROJLTJ-UHFFFAOYSA-N",
+      cas: "93413-69-5",
+      chembl: "CHEMBL637"
+    },
+    {
+      zh: "度洛西汀",
+      wd: "Q411932",
+      cid: 60835,
+      key: "ZEUITGRIYCTCEM-KRWDZBQOSA-N",
+      cas: "116539-59-4",
+      chembl: "CHEMBL1175"
+    },
+    {
+      zh: "氯氮平",
+      wd: "Q221361",
+      cid: 135398737,
+      key: "QZUDBNBUXVUHMW-UHFFFAOYSA-N",
+      cas: "5786-21-0",
+      chembl: "CHEMBL42"
+    },
+    {
+      zh: "利培酮",
+      wd: "Q412443",
+      cid: 5073,
+      key: "RAPZEAPATHNIPO-UHFFFAOYSA-N",
+      cas: "106266-06-2",
+      chembl: "CHEMBL85"
+    },
+    {
+      zh: "奥氮平",
+      wd: "Q201872",
+      cid: 135398745,
+      key: "KVWDHTXUZHCGIO-UHFFFAOYSA-N",
+      cas: "132539-06-1",
+      chembl: "CHEMBL715"
+    },
+    {
+      zh: "非布司他",
+      wd: "Q417296",
+      cid: 134018,
+      key: "BQSJTQLCZDPROO-UHFFFAOYSA-N",
+      cas: "144060-53-7",
+      chembl: "CHEMBL1164729"
+    },
+    {
+      zh: "雷帕霉素",
+      wd: "Q32089",
+      cid: 5284616,
+      key: "QFJCIRLUMZQUOT-HPLJOQBZSA-N",
+      cas: "53123-88-9",
+      chembl: "CHEMBL413",
+      chebi: "CHEBI:9168"
+    },
+    {
+      zh: "环孢素",
+      wd: "Q367700",
+      cid: 5284373,
+      key: "PMATZTZNYRCHOR-CGLBZJNRSA-N",
+      chembl: "CHEMBL160"
+    },
+    {
+      zh: "丹参酮IIA",
+      wd: "Q27187517",
+      cid: 164676,
+      key: "HYXITZLLTYIPOF-UHFFFAOYSA-N",
+      cas: "568-72-9",
+      chembl: "CHEMBL187266",
+      chebi: "CHEBI:108595"
+    },
+    {
+      zh: "左旋肉碱",
+      wd: "Q243309",
+      cid: 288,
+      key: "PHIQHXFUZVPYII-UHFFFAOYSA-N",
+      cas: "406-76-8",
+      chembl: "CHEMBL172513"
+    },
+    {
+      zh: "熊去氧胆酸",
+      wd: "Q241374",
+      cid: 31401,
+      key: "RUDATBOHQWOJDD-UZVSRGJWSA-N",
+      cas: "128-13-2",
+      chembl: "CHEMBL1551"
+    },
+    {
+      zh: "辅酶Q10",
+      wd: "Q321285",
+      cid: 5281915,
+      key: "ACTIUHUUMQJHFO-UPTCCGCDSA-N",
+      cas: "303-98-0",
+      chembl: "CHEMBL454801"
+    }
+  ]
+};
+
+// src/identifiers.js
+var reviewed = [
+  {
+    names: ["红霉素", "红霉素A", "红霉素 A", "紅黴素", "紅黴素A", "紅黴素 A"],
+    wd: "Q213511",
+    zh: "红霉素",
+    cid: 12560,
+    key: "ULGZDMOVFRHVEP-RWJQBGPGSA-N",
+    chebi: "CHEBI:42355",
+    chembl: "CHEMBL532",
+    cas: "114-07-8",
+    reviewedCas: true
+  }
+];
+var wd = "https://www.wikidata.org/w/api.php?format=json&";
+var canonical = (s) => String(s || "").normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
+var claims = (item, prop, valid) => unique(
+  (item.claims?.[prop] || []).filter((c) => c.rank !== "deprecated" && c.mainsnak?.snaktype === "value").map((c) => c.mainsnak.datavalue?.value).filter((v) => typeof v === "string" && valid(v))
+);
+var cidRE = /^[1-9]\d{0,10}$/;
+async function chineseHints(name2, get, { fresh = false } = {}) {
+  const label = canonical(name2);
+  const known = reviewed.find((x2) => x2.names.some((n) => canonical(n) === label));
+  if (known) return [known];
+  if (!new RegExp("\\p{Script=Han}", "u").test(label) || label.length > 90) return [];
+  if (!fresh) {
+    const verified = zh_crossrefs_default.rows.find((x2) => canonical(x2.zh) === label);
+    if (verified) return [verified];
+  }
+  const reply = await get(
+    wd + "action=wbsearchentities&language=zh&uselang=zh&limit=8&search=" + encodeURIComponent(name2)
+  );
+  if (!Array.isArray(reply?.search)) throw Error("中文名称服务暂不可用。");
+  const items = unique(
+    reply.search.filter((r) => /^Q[1-9]\d*$/.test(r.id) && [r.match?.text, r.label].some((s) => canonical(s) === label)).map((r) => r.id)
+  ).slice(0, 8);
+  if (!items.length) return [];
+  const details = await get(
+    wd + "action=wbgetentities&props=claims%7Clabels%7Caliases&languages=zh%7Czh-hans%7Czh-hant%7Czh-cn%7Czh-tw%7Czh-hk%7Czh-sg&ids=" + items.join("%7C")
+  );
+  if (!details?.entities) throw Error("未收到可核实的中文名称记录。");
+  const hints = [];
+  for (const id3 of items) {
+    const x2 = details.entities[id3];
+    if (!x2 || x2.id !== id3) continue;
+    const names2 = [...Object.values(x2.labels || {}), ...Object.values(x2.aliases || {}).flat()];
+    const matched2 = reply.search.find((r) => r.id === id3)?.match;
+    if (!names2.some((n) => canonical(n.value) === label) && !(matched2?.language?.startsWith("zh") && canonical(matched2.text) === label))
+      continue;
+    const keys = claims(x2, "P235", (v) => keyRE.test(v));
+    const cids = claims(x2, "P662", (v) => cidRE.test(v));
+    if (keys.length !== 1 || !cids.length || cids.length > 8) continue;
+    const cas = claims(x2, "P231", validCas);
+    for (const cid of cids)
+      hints.push({ wd: id3, zh: name2, cid: +cid, key: keys[0], cas: cas.length === 1 ? cas[0] : void 0 });
+  }
+  return hints;
+}
+async function readChebi(id3, get) {
+  if (!/^CHEBI:[1-9]\d{0,10}$/.test(id3)) throw Error("请检查 ChEBI 编号。");
+  const x2 = await get("https://www.ebi.ac.uk/chebi/backend/api/public/compound/" + id3.slice(6) + "/");
+  if (!x2) return null;
+  const s = x2.default_structure, p = x2.chemical_data;
+  if (x2.chebi_accession !== id3 || !keyRE.test(s?.standard_inchi_key) || s.is_r_group)
+    throw Error("ChEBI 未提供与编号一致的唯一结构。");
+  return {
+    chebi: id3,
+    key: s.standard_inchi_key,
+    name: x2.ascii_name || x2.name,
+    smiles: s.smiles,
+    inchi: s.standard_inchi,
+    formula: p?.formula,
+    mw: p?.mass || void 0,
+    mass: p?.monoisotopic_mass || void 0,
+    source: "ChEBI · " + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10),
+    live: true
+  };
+}
+function queryFor(row) {
+  if (!row || row.issue || row.status === "conflict" || row.status === "ambiguous" || row.status === "invalid" || row.match?.disputed || row.blockOnline)
+    return null;
+  if (row.match?.refresh && row.kind === "name" && row.match.zh === row.input)
+    return { input: row.input, kind: "name" };
+  const key2 = row.match?.key || row.computed?.key;
+  if (keyRE.test(key2)) return { input: key2, kind: "key" };
+  if (row.match && chemRE.test(row.match.chembl)) return { input: row.match.chembl, kind: "chembl" };
+  if (row.status !== "unmatched" || row.candidates?.length || !["name", "key", "cas", "cid", "chembl", "chebi"].includes(row.kind))
+    return null;
+  const v = row.input?.trim();
+  if (!v || v.length > 240 || /[\u0000-\u001f]|\s+\|\s+/.test(v) || /^(?:[a-z][a-z\d+.-]*:\/\/|file:|[A-Za-z]:[\\/]|[\\/]|\.{1,2}[\\/]|~[\\/])/i.test(v))
+    return null;
+  return { input: v, kind: row.kind };
 }
 
 // src/online.js
@@ -8522,24 +9230,48 @@ var ebi = "https://www.ebi.ac.uk/";
 var props = "Title,SMILES,InChIKey,InChI,IUPACName,MolecularFormula,MolecularWeight,ExactMass,Charge,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount";
 var last = /* @__PURE__ */ new Map();
 async function request(url, signal, body) {
+  signal?.throwIfAborted();
+  const deadline = AbortSignal.timeout(19500);
+  const limited = signal ? AbortSignal.any([signal, deadline]) : deadline;
+  try {
+    return await readJSON(url, limited, body);
+  } catch (error) {
+    limited.throwIfAborted();
+    if (error.name !== "TypeError" && ![408, 502, 503, 504].includes(error.status)) throw error;
+    await new Promise((resolve) => setTimeout(resolve, 450));
+    limited.throwIfAborted();
+    return readJSON(url, limited, body);
+  }
+}
+async function readJSON(url, signal, body) {
   const host = new URL(url).hostname;
   const now = Date.now(), due = Math.max(now, (last.get(host) || 0) + (host.startsWith("pubchem") ? 275 : 200));
   if (due - now > 8e3) throw Error("查询较多，请稍后重试。");
   last.set(host, due);
   if (due > now) await new Promise((ok) => setTimeout(ok, due - now));
-  const timed = AbortSignal.timeout(18500);
+  signal.throwIfAborted();
   const r = await fetch(url, {
     method: body ? "POST" : "GET",
-    headers: { Accept: "application/json", ...body ? { "Content-Type": "application/json" } : {} },
+    headers: {
+      Accept: "application/json",
+      "User-Agent": "ChemLens/0.2.0 (https://github.com/gugewang76-ops/dsh-chemlens)",
+      ...body ? { "Content-Type": "application/json" } : {}
+    },
     body: body ? JSON.stringify(body) : void 0,
-    signal: signal ? AbortSignal.any([signal, timed]) : timed,
+    signal,
     redirect: "error",
     credentials: "omit",
     referrerPolicy: "no-referrer"
   });
-  if (r.status === 404) return null;
-  if (!r.ok) throw Error("数据库暂不可用（HTTP " + r.status + "）。");
-  if (Number(r.headers.get("Content-Length")) > 35e5) throw Error("响应过大，请改用具体编号。");
+  if (!r.ok || r.status === 204) {
+    await r.body?.cancel();
+    if (r.status === 404 || r.status === 204) return null;
+    throw Object.assign(Error("数据库暂不可用（HTTP " + r.status + "）。"), { status: r.status });
+  }
+  if (Number(r.headers.get("Content-Length")) > 35e5) {
+    await r.body?.cancel();
+    throw Error("响应过大，请改用具体编号。");
+  }
   const reader = r.body.getReader(), dec = new TextDecoder();
   let s = "", n = 0;
   for (; ; ) {
@@ -8613,16 +9345,28 @@ async function crossref(key2, get) {
     chembl: cm.length === 1 ? cm[0] : void 0,
     chebi: cb.length === 1 ? cb[0] : void 0,
     cid: cid.length === 1 ? +cid[0] : void 0,
-    multiple: cm.length > 1
+    multiple: cm.length > 1,
+    ligands: unique([...ids2("rcsb_pdb"), ...ids2("pdbe")]).filter((k) => /^[0-9A-Z]{3,5}$/.test(k)).slice(0, 6)
   };
 }
 async function onlineIdentity({ input, kind: kind2 = "auto" }, signal, fetchJson = request) {
   if (typeof input !== "string" || input.length > 240 || /\s+\|\s+/.test(input))
     throw Error("联网一次仅核对一个名称、CAS 或公开编号。");
   const q = parseQuery(input, kind2);
-  if (!["cid", "cas", "chembl", "name", "key"].includes(q.kind) || q.value === "." || q.value === "..")
+  if (!["cid", "cas", "chembl", "chebi", "name", "key"].includes(q.kind) || q.value === "." || q.value === "..")
     throw Error("请先在本地解析，再用完整 InChIKey 联网核对。");
-  const get = (url, body) => fetchJson(url, signal, body);
+  const get = (url, body) => {
+    signal?.throwIfAborted();
+    return fetchJson(url, signal, body);
+  };
+  const bounded = (ms) => {
+    const timeout = AbortSignal.timeout(ms);
+    const stop = signal ? AbortSignal.any([signal, timeout]) : timeout;
+    return (url, body) => {
+      stop.throwIfAborted();
+      return fetchJson(url, stop, body);
+    };
+  };
   const missing = {
     row: 1,
     input,
@@ -8632,14 +9376,27 @@ async function onlineIdentity({ input, kind: kind2 = "auto" }, signal, fetchJson
     candidates: [],
     reason: "此查询未返回精确匹配的公开结构。"
   };
-  let hits = [], seed, warning = [], ids2 = [];
+  let hits = [], seed, hints = [], nameError, pcError, warning = [], ids2 = [];
+  if (q.kind === "name") {
+    try {
+      hints = await chineseHints(q.value, bounded(12e3));
+    } catch (e) {
+      signal?.throwIfAborted();
+      nameError = e;
+    }
+  }
+  if (q.kind === "chebi") {
+    seed = await readChebi(q.value, get);
+    if (!seed) return missing;
+  }
   if (q.kind === "chembl") {
     seed = await cheml(q.value, get);
     if (!seed) return missing;
   }
   const key2 = seed?.key || (q.kind === "key" ? q.value : null);
   try {
-    if (q.kind === "cid") ids2 = [Number(q.value)];
+    if (hints.length) ids2 = unique(hints.map((h) => h.cid));
+    else if (q.kind === "cid") ids2 = [Number(q.value)];
     else {
       const result = await get(
         pc + (key2 ? "inchikey/" + key2 : "name/" + encodeURIComponent(q.value)) + "/cids/JSON"
@@ -8649,28 +9406,51 @@ async function onlineIdentity({ input, kind: kind2 = "auto" }, signal, fetchJson
     }
     if (ids2.length) {
       const properties = await get(pc + "cid/" + ids2.slice(0, 10).join(",") + "/property/" + props + "/JSON");
-      if (!Array.isArray(properties?.PropertyTable?.Properties)) throw Error("PubChem 缺少属性记录。");
-      hits = properties.PropertyTable.Properties.filter(
-        (p) => ids2.includes(p.CID) && keyRE.test(p.InChIKey) && (!key2 || p.InChIKey === key2)
+      if (properties !== null && !Array.isArray(properties?.PropertyTable?.Properties))
+        throw Error("PubChem 缺少属性记录。");
+      hits = (properties?.PropertyTable?.Properties || []).filter(
+        (p) => ids2.includes(p.CID) && keyRE.test(p.InChIKey) && (!key2 || p.InChIKey === key2) && (!hints.length || hints.some((h) => h.cid === p.CID && h.key === p.InChIKey))
       ).map(fromPc);
+      if (hints.length && !hits.length && properties?.PropertyTable?.Properties?.length)
+        return { ...missing, status: "conflict", reason: "中文名对应的结构与 PubChem 不一致，已暂停关联。" };
     }
   } catch (e) {
-    if (!seed) throw e;
+    signal?.throwIfAborted();
+    if (!seed && !key2 && !(hints.length === 1 && hints[0].chebi)) throw e;
+    pcError = e;
     warning.push("PubChem 补查未完成");
+  }
+  if (!hits.length && hints.length === 1 && hints[0].chebi) {
+    const backup = await readChebi(hints[0].chebi, get);
+    if (backup?.key === hints[0].key) hits = [backup];
+  }
+  for (const m2 of hits) {
+    const h = hints.find((t) => t.key === m2.key && (!m2.cid || t.cid === m2.cid));
+    if (!h) continue;
+    m2.zh = h.zh;
+    m2.wd = h.wd;
+    m2.source += " / Wikidata " + h.wd;
+    if (h.chembl) m2.chembl = h.chembl;
+    if (h.chebi) m2.chebi = h.chebi;
+    if (h.cas && h.reviewedCas) m2.cas = h.cas;
   }
   if (seed)
     hits = hits.length ? hits.map((m2) => ({
       ...m2,
-      chembl: seed.chembl,
+      ...seed.chembl ? { chembl: seed.chembl } : { chebi: seed.chebi },
       name: m2.name || seed.name,
-      source: m2.source + " / ChEMBL"
+      source: m2.source + (seed.chembl ? " / ChEMBL" : " / ChEBI")
     })) : [seed];
   if (!hits.length && key2 && !seed) {
     const backup = await cheml(key2, get);
     if (backup) hits = [backup];
   }
+  if (!hits.length && nameError)
+    throw Error("中文名称服务暂不可用，PubChem 也未能核实。可以稍后重试或输入英文名、CID。");
+  if (!hits.length && pcError) throw pcError;
   if (!hits.length) return missing;
-  if (ids2.length > 1 || hits.length > 1)
+  const exactAlias = hints.length && ids2.length <= 10 && unique(hints.map((h) => h.key)).length === 1 && hits.length === 1;
+  if (ids2.length > 1 && !exactAlias || hits.length > 1)
     return {
       ...missing,
       candidates: hits,
@@ -8681,20 +9461,21 @@ async function onlineIdentity({ input, kind: kind2 = "auto" }, signal, fetchJson
   await Promise.all([
     (async () => {
       try {
-        const x2 = await crossref(m.key, get);
+        const x2 = await crossref(m.key, bounded(m.chembl ? 6500 : 9500));
         if (x2.multiple || m.chembl && x2.chembl && m.chembl !== x2.chembl) {
           warning.push("ChEMBL 映射存在歧义，已停用活性关联");
           delete m.chembl;
           m.disputed = true;
         } else if (x2.chembl) m.chembl = x2.chembl;
-        if (x2.chebi) m.chebi = x2.chebi;
+        if (x2.chebi && !m.chebi) m.chebi = x2.chebi;
+        if (x2.ligands?.length) m.ligands = x2.ligands;
         if (x2.chembl || x2.chebi) m.source += " / UniChem";
       } catch {
         warning.push("UniChem 映射暂不可用");
       }
       if (!m.chembl && !m.disputed) {
         try {
-          const t = await cheml(m.key, get);
+          const t = await cheml(m.key, bounded(19500));
           if (t) {
             m.chembl = t.chembl;
             m.source += " / ChEMBL";
@@ -8707,12 +9488,14 @@ async function onlineIdentity({ input, kind: kind2 = "auto" }, signal, fetchJson
     (async () => {
       if (!m.cid) return;
       try {
-        const s = await get(pc + "cid/" + m.cid + "/synonyms/JSON");
+        const s = await bounded(7500)(pc + "cid/" + m.cid + "/synonyms/JSON");
         const aliases = (s?.InformationList?.Information?.find((x2) => x2.CID === m.cid)?.Synonym || []).map(clean).filter(Boolean);
         const cas = unique(aliases.filter(validCas));
         m.aliases = aliases.slice(0, 16);
-        if (cas.length === 1) m.cas = cas[0];
-        if (cas.length > 1) warning.push("同义名列表含多个 CAS，未选定");
+        const same = hints.find((h) => h.key === m.key && h.cid === m.cid);
+        if (!m.cas && same?.cas && cas.includes(same.cas)) m.cas = same.cas;
+        if (cas.length === 1 && !m.cas) m.cas = cas[0];
+        if (cas.length > 1 && !m.cas) warning.push("同义名列表含多个 CAS，未选定");
       } catch {
         warning.push("别名补查未完成");
       }
@@ -8744,6 +9527,7 @@ function reconcile(local, remote) {
   }
   if (!local) return remote;
   const found = { ...remote, input: local.input, row: local.row, kind: local.kind };
+  if (!m && local.computed) found.computed = local.computed;
   if (!local.match || !m) return found;
   const combined = {
     ...local.match,
@@ -8753,6 +9537,141 @@ function reconcile(local, remote) {
   };
   if (m.disputed) delete combined.chembl;
   return matched(local.row, local.input, local.kind, [combined], remote.reason);
+}
+
+// src/structures.js
+var ebi2 = "https://www.ebi.ac.uk/pdbe/";
+var code = /^[0-9A-Z]{3,5}$/;
+var entry = /^[1-9][a-z0-9]{3}$/i;
+var accession2 = /^[A-Z0-9]{6,10}(?:-\d+)?$/;
+var text3 = (v) => typeof v === "string" ? v.trim().slice(0, 220) : "";
+var group = (ids2, limit) => Array.from({ length: Math.ceil(ids2.length / limit) }, (_, i2) => ids2.slice(i2 * limit, (i2 + 1) * limit));
+async function componentIds(key2, get) {
+  const query = {
+    query: {
+      type: "terminal",
+      service: "text_chem",
+      parameters: { attribute: "rcsb_chem_comp_descriptor.InChIKey", operator: "exact_match", value: key2 }
+    },
+    return_type: "mol_definition"
+  };
+  try {
+    const response = await get(
+      "https://search.rcsb.org/rcsbsearch/v2/query?json=" + encodeURIComponent(JSON.stringify(query))
+    );
+    if (!response) return { ids: [] };
+    if (response.result_type !== "mol_definition" || !Array.isArray(response.result_set))
+      throw Error("PDB 配体检索返回格式异常。");
+    return {
+      ids: unique(response.result_set.map((x2) => x2.identifier).filter((s) => code.test(s))),
+      total: response.total_count
+    };
+  } catch (err2) {
+    const fallback = await crossref(key2, get);
+    if (!fallback.ligands?.length) throw err2;
+    return { ids: fallback.ligands, fromUniChem: true };
+  }
+}
+async function fetchStructures(key2, { signal, fetcher = request } = {}) {
+  if (!keyRE.test(key2)) throw Error("PDB 结构检索需要完整 InChIKey。");
+  const get = (url, body) => {
+    signal?.throwIfAborted();
+    return fetcher(url, signal, body);
+  };
+  const { ids: ids2, total, fromUniChem } = await componentIds(key2, get);
+  const map = /* @__PURE__ */ new Map(), notes = /* @__PURE__ */ new Set();
+  if (fromUniChem) notes.add("配体编号来自 UniChem");
+  if (ids2.length > 4 || total > ids2.length) notes.add("仅核对前 4 种配体编号");
+  let successes = 0;
+  for (const ligand of ids2.slice(0, 4)) {
+    try {
+      const summary = await get(ebi2 + "api/pdb/compound/summary/" + ligand);
+      if (!summary?.[ligand]?.some((x2) => x2.inchi_key === key2 && x2.release_status === "REL" && !x2.superseded_by)) {
+        notes.add("已跳过未能核对完整结构的配体");
+        continue;
+      }
+      const result = await get(ebi2 + "graph-api/compound/uniprot/" + ligand);
+      if (result && !Array.isArray(result[ligand])) throw Error("PDBe 未返回接触链列表。");
+      successes++;
+      for (const p of result?.[ligand] || []) {
+        if (!accession2.test(p.uniprot_id) || !text3(p.name)) continue;
+        for (const c of p.interacting_chains || []) {
+          const chain = text3(c.auth_asym_id) || text3(c.struct_asym_id);
+          if (!entry.test(c.pdb_id) || !chain) continue;
+          const pdb = c.pdb_id.toUpperCase(), id3 = p.uniprot_id + "|" + pdb + "|" + ligand;
+          if (!map.has(id3))
+            map.set(id3, {
+              key: key2,
+              pdb,
+              ligand,
+              uniprot: p.uniprot_id,
+              target: text3(p.name),
+              organism: text3(p.organism?.scientific_name),
+              chains: [],
+              source: "PDBe · PDB"
+            });
+          map.get(id3).chains.push(chain);
+        }
+      }
+    } catch (e) {
+      signal?.throwIfAborted();
+      notes.add("部分结构来源暂不可用");
+    }
+  }
+  if (ids2.length && !successes) throw Error("未能核实 PDB 配体与接触蛋白，已保留其他证据。");
+  const all = [...map.values()].map(({ chains, ...r }) => ({ ...r, chain: unique(chains).sort().join(", ") })).sort(
+    (a, b) => Number(b.organism === "Homo sapiens") - Number(a.organism === "Homo sapiens") || a.pdb.localeCompare(b.pdb, "en")
+  );
+  const rows = all.slice(0, 120);
+  if (all.length > rows.length) notes.add("列出前 120 条结构证据，人源优先");
+  const pdbs = unique(rows.map((r) => r.pdb.toLowerCase())), proteins = unique(rows.map((r) => r.uniprot.split("-")[0]));
+  const tasks = [];
+  for (const batch of group(pdbs, 24))
+    tasks.push(async () => {
+      const citations = await get(ebi2 + "api/pdb/entry/publications/" + batch.join(","));
+      for (const row of rows) {
+        const pdb = row.pdb.toLowerCase();
+        if (!batch.includes(pdb)) continue;
+        const papers = citations?.[pdb] || [];
+        const paper = primaryPaper(papers);
+        if (!paper) continue;
+        if (/^[1-9]\d{0,9}$/.test(paper.pubmed_id)) row.pmid = String(paper.pubmed_id);
+        if (/^10\.\d{4,9}\/[^\s\\]+$/i.test(paper.doi)) row.doi = paper.doi;
+        if (/^\d{4}$/.test(paper.journal_info?.year)) row.year = Number(paper.journal_info.year);
+        if (row.pmid || row.doi) Object.assign(row, paperFrom(paper));
+      }
+    });
+  for (const batch of group(proteins, 60))
+    tasks.push(async () => {
+      const response = await get(
+        "https://rest.uniprot.org/uniprotkb/accessions?accessions=" + batch.join(",") + "&fields=accession,gene_primary&format=json"
+      );
+      for (const p of response?.results || []) {
+        const gene = text3(p.genes?.[0]?.geneName?.value);
+        if (!gene || p.genes.length !== 1 || !batch.includes(p.primaryAccession)) continue;
+        for (const r of rows) if (r.uniprot.split("-")[0] === p.primaryAccession) r.gene = gene;
+      }
+    });
+  async function worker() {
+    while (tasks.length) {
+      try {
+        await tasks.shift()();
+      } catch {
+        signal?.throwIfAborted();
+        notes.add("部分文献或基因符号未取回");
+      }
+    }
+  }
+  await Promise.all([worker(), worker(), worker()]);
+  signal?.throwIfAborted();
+  return {
+    key: key2,
+    rows,
+    total: all.length,
+    date: (/* @__PURE__ */ new Date()).toISOString(),
+    partial: all.length > rows.length || notes.size > 0,
+    note: [...notes].join("。")
+  };
 }
 
 // src/host.js
@@ -8796,7 +9715,6 @@ function loadDb() {
   const raw = readFileSync(new URL("./lib/client.data.js", import.meta.url), "utf8");
   return openDb(JSON.parse(raw.split("/*PAYLOAD*/")[1].split("/*END*/")[0]));
 }
-var publicQuery = (r) => r.computed?.key ? { input: r.computed.key, kind: "key" } : r.match?.key ? { input: r.match.key, kind: "key" } : { input: r.input, kind: r.kind };
 async function lookup(db, args, signal) {
   const arr = args.ids || [args.id];
   check2(
@@ -8810,7 +9728,8 @@ async function lookup(db, args, signal) {
   if (args.live) {
     const r = rows[0];
     if (!["conflict", "invalid", "ambiguous"].includes(r.status) && !r.input.includes(" | ")) {
-      const q = publicQuery(r);
+      const q = queryFor(r);
+      if (!q) return rows;
       try {
         const result = await onlineIdentity(q, signal);
         if (r.match && result.status === "unmatched") r.networkNote = "联网未找到对应结构。保留本地记录。";
@@ -8825,6 +9744,7 @@ async function lookup(db, args, signal) {
 }
 function panelRoute() {
   let active = 0;
+  const pending = /* @__PURE__ */ new Map();
   const send = (body, status = 200) => Response.json(body, {
     status,
     headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }
@@ -8842,17 +9762,46 @@ function panelRoute() {
         const body = await req.text();
         check2(body.length <= 4096, "请求过长。");
         const x2 = JSON.parse(body), signal = AbortSignal.any([req.signal, AbortSignal.timeout(62e3)]);
-        if (x2.op === "health") return send({ ok: true, result: { version: "0.1.0" } });
+        if (x2.op === "health") return send({ ok: true, result: { version: "0.2.0" } });
         if (x2.op === "identity") return send({ ok: true, result: await onlineIdentity(x2, signal) });
-        if (x2.op === "activity") {
+        if (x2.op === "structures") {
+          check2(typeof x2.key === "string", "结构标识格式不正确。");
+          return send({ ok: true, result: await fetchStructures(x2.key, { signal }) });
+        }
+        if (x2.op === "mechanisms") {
+          check2(typeof x2.chembl === "string" && chemRE.test(x2.chembl), "请核对分子编号。");
+          return send({ ok: true, result: await fetchMechanisms(x2.chembl, { signal }) });
+        }
+        for (const [id3, job] of pending) if (job.expires <= Date.now()) pending.delete(id3);
+        if (x2.op === "annotations") {
+          const job = pending.get(x2.id);
+          check2(job && job.cm === x2.chembl && job.offset === x2.offset, "查询已过期，请刷新记录。");
+          pending.delete(x2.id);
+          return send({ ok: true, result: await job.load(signal) });
+        }
+        if (x2.op === "activity" || x2.op === "binding") {
           check2(
             typeof x2.chembl === "string" && chemRE.test(x2.chembl) && Number.isInteger(x2.offset) && x2.offset >= 0 && x2.offset <= 1e6,
             "请核对分子编号或分页参数。"
           );
-          return send({
-            ok: true,
-            result: await fetchActivities(x2.chembl, { signal, offset: x2.offset, limit: 100 })
+          const data = await fetchActivities(x2.chembl, {
+            signal,
+            offset: x2.offset,
+            limit: 100,
+            binding: x2.op === "binding",
+            timeoutMs: x2.progressive === true ? 42e3 : 27e3,
+            defer: x2.progressive === true
           });
+          if (!data.preview) return send({ ok: true, result: data });
+          const id3 = randomUUID();
+          while (pending.size >= 15) pending.delete(pending.keys().next().value);
+          pending.set(id3, {
+            cm: x2.chembl,
+            offset: x2.offset,
+            expires: Date.now() + 9e4,
+            load: data.complete
+          });
+          return send({ ok: true, result: { ...data.preview, annotationId: id3 } });
         }
         throw Error("未知查询。");
       } catch (e) {
@@ -9026,13 +9975,89 @@ function apply(ctx) {
         };
       }
     );
+  add(
+    "proteins",
+    "按明确的化合物结构列出已报道互作蛋白、物种、证据类型、UniProt 及论文或数据库来源。抑制测量不单独证明直接结合。",
+    schema(
+      {
+        id: id2,
+        kind,
+        live,
+        q: str2("基因、UniProt、PDB 或文献标识"),
+        organism: str2("蛋白物种拉丁名"),
+        evidence: { type: "string", enum: Object.keys(proteinKinds) },
+        limit: num2("每页蛋白数，默认 8", 1, 20),
+        page: num2("结果页，从 1 开始", 1, 1e4)
+      },
+      ["id"]
+    ),
+    async (db, a, e) => {
+      let [r] = await lookup(db, { ...a, live: false }, e.signal);
+      if (a.live && !r.match?.chembl) [r] = await lookup(db, a, e.signal);
+      if (!r.match || r.match.disputed) return { row: r, note: "未确认唯一身份，未关联蛋白。" };
+      const m = r.match, cm = m.chembl, key2 = m.key;
+      const ex = { ...db.proteins[key2] }, notes = [];
+      if (a.live) {
+        const tasks = { structures: () => fetchStructures(key2, { signal: e.signal }) };
+        if (cm) {
+          tasks.binding = () => fetchActivities(cm, { signal: e.signal, binding: true, timeoutMs: 34e3 });
+          tasks.mechanisms = () => fetchMechanisms(cm, { signal: e.signal });
+        }
+        await Promise.all(
+          Object.entries(tasks).map(async ([k, run]) => {
+            try {
+              const v = await run();
+              if (v.rows.length || !ex[k]) ex[k] = v;
+            } catch (err2) {
+              e.signal.throwIfAborted();
+              notes.push(k + " · " + getError(err2));
+            }
+          })
+        );
+      }
+      const records = proteinRecords(
+        cm,
+        db.activities[cm]?.key === key2 ? db.activities[cm].rows : [],
+        ex,
+        key2
+      );
+      const groups2 = groupProteins(records, { q: a.q, kind: a.evidence, organism: a.organism });
+      const limit = Math.min(20, Math.max(1, a.limit || 8)), start = Math.max(0, (a.page || 1) - 1) * limit;
+      return {
+        compound: displayName(m),
+        key: key2,
+        chembl: cm,
+        items: groups2.length,
+        notes,
+        scope: "仅限已加载的公开证据。结构接触不等于生理效应，抑制测量不单独证明直接结合。",
+        rows: groups2.slice(start, start + limit).map(({ rows, ...g }) => ({
+          ...g,
+          citations: g.citations.length,
+          uniprotUrl: proteinURL(g.uniprot),
+          count: rows.length,
+          examples: rows.slice(0, 3).map((t) => ({
+            kind: proteinKinds[t.kind],
+            result: proteinText(t),
+            source: t.source,
+            reference: primarySource(t),
+            pmid: t.pmid,
+            doi: t.doi,
+            paper: t.paper,
+            journal: t.journal,
+            record: t.pdb ? pdbURL(t.pdb) : t.mechanismId ? mechanismURL(t.mechanismId) : "https://www.ebi.ac.uk/chembl/api/data/activity.json?activity_id=" + t.id
+          }))
+        })),
+        more: start + limit < groups2.length
+      };
+    }
+  );
   const columns = {
     path: str2("本机工作区内的 CSV、TSV、XLSX 或 SDF。", 1024),
     sheet: str2("可见工作表名", 31),
     idColumn: str2("要核对的输入列名"),
     headerless: flag2("没有表头，默认 false。")
   };
-  const format = { type: "string", enum: ["xlsx", "csv"], description: "Excel 七表或仅身份 CSV。" };
+  const format = { type: "string", enum: ["xlsx", "csv"], description: "Excel 八表或仅身份 CSV。" };
   add(
     "inspect",
     "仅检查文件中的可见工作表、列名与可识别类型。",
@@ -9086,5 +10111,6 @@ export {
   apply,
   inject,
   loadDb,
-  name
+  name,
+  panelRoute
 };

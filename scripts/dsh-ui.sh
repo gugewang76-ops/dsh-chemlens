@@ -41,4 +41,4 @@ done
 if [[ -z "$url" ]]; then tail -14 "$run/server.log" | sed -E 's/(token=)[^[:space:]]+/\1[redacted]/g';exit 1;fi
 export CL_HOST="$url"
 cd "$root"
-node scripts/ui.mjs 2>&1 |sed -E 's/(token=)[^[:space:]]+/\1[redacted]/g'
+node scripts/ui.mjs 2>&1 |sed -u -E 's/(token=)[^[:space:]]+/\1[redacted]/g'

@@ -1,10 +1,11 @@
 // ChEMBL measurements, kept distinct from identity matching and mechanism annotations.
 // Use exact molecule IDs only. Never use parent_molecule_chembl_id or a similarity hit.
+import { paperFrom } from './literature.js'
 const API = 'https://www.ebi.ac.uk/chembl/api/data/'
 const ID = /^CHEMBL[1-9]\d{0,11}$/
 const FIELDS = {
   assay: 'assay_chembl_id,confidence_score,assay_organism,assay_cell_type,assay_type',
-  document: 'document_chembl_id,pubmed_id,doi,year',
+  document: 'document_chembl_id,pubmed_id,doi,year,title,journal',
   target: 'target_chembl_id,target_type,target_components,pref_name,organism',
 }
 const names = { assay: '实验', document: '文献', target: '靶点' }
@@ -109,6 +110,7 @@ export function normalizeActivities(chembl, activities, related = {}) {
       pmid: identifier(d?.pubmed_id),
       doi: /^10\.\d{4,9}\/\S+$/i.test(str(d?.doi)) ? str(d.doi) : '',
       year: number(a.document_year) ?? number(d?.year),
+      ...paperFrom(d),
       srcId: str(a.src_id),
       source: 'ChEMBL',
     }
@@ -145,7 +147,7 @@ async function requestJSON(url, context) {
     }
     signal?.addEventListener('abort', onAbort, { once: true })
     timer = setTimeout(() => {
-      reject(new Error('ChEMBL 查询已超时，请稍后重试。'))
+      reject(Object.assign(new Error('ChEMBL 查询已超时，请稍后重试。'), { code: 'CHEMBL_TIMEOUT' }))
       controller.abort()
     }, ms)
   })
@@ -258,7 +260,15 @@ async function getRelated(activities, context) {
  */
 export async function fetchActivities(
   chembl,
-  { signal, limit = 100, offset = 0, fetcher = globalThis.fetch, timeoutMs = 30000 } = {},
+  {
+    signal,
+    limit = 100,
+    offset = 0,
+    fetcher = globalThis.fetch,
+    timeoutMs = 30000,
+    binding = false,
+    defer = false,
+  } = {},
 ) {
   const id = requireId(chembl)
   if (!Number.isInteger(limit) || limit < 1 || limit > 500)
@@ -286,7 +296,8 @@ export async function fetchActivities(
       size +
       '&offset=' +
       position +
-      '&order_by=activity_id'
+      '&order_by=activity_id' +
+      (binding ? '&assay_type=B&standard_type__in=Ki,Kd,IC50&standard_relation=%3D' : '')
     let page
     try {
       page = await getJSON(url, context)
@@ -311,23 +322,122 @@ export async function fetchActivities(
     if (offset + activities.length >= total) break
   }
   checkCancelled(signal)
-  const { related, missing } = await getRelated(activities, context)
-  checkCancelled(signal)
-  const rows = normalizeActivities(id, activities, related)
-  const end = offset + rows.length
-  const partial = offset > 0 || end < total
-  if (partial && rows.length)
-    notes.push('当前为第 ' + (offset + 1) + '–' + end + ' 条，共 ' + total + ' 条。')
-  if (partial && !rows.length) notes.push('已到末页，共 ' + total + ' 条。')
-  if (missing.length) notes.push('部分' + missing.join('、') + '详情暂未取回，保留测量编号和原始记录。')
+  if (defer && activities.length) {
+    const end = offset + activities.length
+    const preview = {
+      rows: normalizeActivities(id, activities),
+      total,
+      offset,
+      nextOffset: end < total ? end : null,
+      partial: offset > 0 || end < total,
+      metadataPartial: true,
+      date: new Date().toISOString(),
+      note: '已载入测量，部分靶点、实验或文献详情尚缺。',
+    }
+    return {
+      preview,
+      complete: (s) => complete({ ...context, signal: s, deadline: Date.now() + timeoutMs + 4500 }),
+    }
+  }
+  return complete(context)
+  async function complete(current) {
+    const { related, missing } = await getRelated(activities, current)
+    checkCancelled(current.signal)
+    const rows = normalizeActivities(id, activities, related)
+    const end = offset + rows.length
+    const partial = offset > 0 || end < total
+    if (partial && rows.length)
+      notes.push('当前为第 ' + (offset + 1) + '–' + end + ' 条，共 ' + total + ' 条。')
+    if (partial && !rows.length) notes.push('已到末页，共 ' + total + ' 条。')
+    if (missing.length) notes.push('部分' + missing.join('、') + '详情暂未取回，保留测量编号和原始记录。')
+    return {
+      rows,
+      total,
+      partial,
+      offset,
+      nextOffset: end < total ? end : null,
+      metadataPartial: missing.length > 0,
+      date: new Date().toISOString(),
+      note: notes.join(''),
+    }
+  }
+}
+
+// Mechanism curation and activity measurements have different denominators.
+// Require a direct annotation and a single protein. Never infer subunit binding.
+export async function fetchMechanisms(
+  chembl,
+  { signal, fetcher = globalThis.fetch, timeoutMs = 26000 } = {},
+) {
+  const id = requireId(chembl)
+  const ctx = { signal, fetcher, timeoutMs, deadline: Date.now() + 2 * timeoutMs + 3000 }
+  const url = API + 'mechanism.json?molecule_chembl_id=' + id + '&limit=100'
+  let result
+  try {
+    result = await getJSON(url, ctx)
+  } catch (error) {
+    checkCancelled(signal)
+    if (error.code !== 'CHEMBL_TIMEOUT') throw error
+    // A slow first response should not drop the other evidence channels.
+    // Keep the original total budget and leave time for target annotation.
+    result = await requestJSON(url, { ...ctx, timeoutMs: Math.min(timeoutMs, 18000) })
+  }
+  if (
+    !Array.isArray(result?.mechanisms) ||
+    result.mechanisms.length > 100 ||
+    result.mechanisms.some((m) => m?.molecule_chembl_id !== id)
+  )
+    throw Error('ChEMBL 机制记录与受试分子不匹配。')
+  const candidates = result.mechanisms.filter(
+    (m) =>
+      Number(m.direct_interaction) === 1 &&
+      identifier(m.mec_id) &&
+      chemblId(m.target_chembl_id) &&
+      str(m.mechanism_of_action),
+  )
+  const { related, missing } = await getRelated(
+    candidates.map((m) => ({ target_chembl_id: m.target_chembl_id })),
+    ctx,
+  )
+  const rows = []
+  for (const m of candidates) {
+    const t = related.target.find((t) => t.target_chembl_id === m.target_chembl_id)
+    if (t?.target_type !== 'SINGLE PROTEIN' || t.target_components?.length !== 1) continue
+    const p = t.target_components[0]
+    if (p?.component_type !== 'PROTEIN' || !str(p.accession)) continue
+    const genes = unique(
+      (p.target_component_synonyms || [])
+        .filter((s) => s.syn_type === 'GENE_SYMBOL')
+        .map((s) => str(s.component_synonym)),
+    )
+    const pmids = unique(
+      (m.mechanism_refs || []).filter((x) => /^pubmed$/i.test(x.ref_type)).map((x) => identifier(x.ref_id)),
+    )
+    rows.push({
+      chembl: id,
+      mechanismId: identifier(m.mec_id),
+      direct: true,
+      mechanism: str(m.mechanism_of_action),
+      actionType: str(m.action_type),
+      source: 'ChEMBL · 作用机制',
+      variantAccession: str(m.variant_sequence?.accession),
+      mutation: str(m.variant_sequence?.mutation),
+      targetId: t.target_chembl_id,
+      targetType: t.target_type,
+      target: str(t.pref_name),
+      gene: genes.length === 1 ? genes[0] : '',
+      uniprot: str(p.accession),
+      organism: str(t.organism),
+      pmids,
+      pmid: pmids[0] || '',
+    })
+  }
+  const partial = missing.length > 0 || result.page_meta?.total_count > result.mechanisms.length
   return {
     rows,
-    total,
     partial,
-    offset,
-    nextOffset: end < total ? end : null,
     metadataPartial: missing.length > 0,
     date: new Date().toISOString(),
-    note: notes.join(''),
+    note: partial ? '部分作用机制或关联蛋白详情未取回。' : '',
   }
 }

@@ -1,4 +1,5 @@
 import { writeWorkbook } from './table.js'
+import { proteinRecords, proteinKinds, proteinText, mechanismURL, pdbURL, sourceTags } from './proteins.js'
 
 const labels = {
   confirmed: '已确认',
@@ -40,6 +41,7 @@ const sheetNames = [
   '05 活性明细',
   '06 待复核项',
   '07 数据来源',
+  '08 互作蛋白',
 ]
 const idHead = [
   '原行号',
@@ -194,6 +196,9 @@ const getNumber = (v) => {
 const makeUrl = (header, value) => {
   if (!present(value)) return ''
   const s = String(value)
+  if (header === 'PDB 结构' && /^[1-9][A-Z0-9]{3}$/.test(s)) return pdbURL(s)
+  if (header === '机制 ID' && /^[1-9]\d{0,18}$/.test(s)) return mechanismURL(s)
+  if (header === '配体' && /^[A-Z0-9]{3,5}$/.test(s)) return 'https://www.rcsb.org/ligand/' + s
   if (header === 'PubChem CID' && /^\d+$/.test(s)) return 'https://pubchem.ncbi.nlm.nih.gov/compound/' + s
   if (header === 'ChEBI ID' && /^CHEBI:\d+$/i.test(s)) return 'https://www.ebi.ac.uk/chebi/' + s
   if (header === '测量 ID' && /^\d+$/.test(s))
@@ -285,7 +290,16 @@ function auditData({ rows = [], activities = {} }) {
   }
   for (const { r, c, status, cid, same, inputFirst } of checked) {
     if (cid && !evidence.has(cid))
-      evidence.set(cid, { c, ...recordsFor(activities?.[cid], cid, owners.get(cid).size > 1) })
+      evidence.set(cid, {
+        c,
+        ...recordsFor(
+          activities?.[cid],
+          cid,
+          owners.get(cid).size > 1 ||
+            !!(activities?.[cid]?.key && c.key && activities[cid].key !== c.key) ||
+            !!c.disputed,
+        ),
+      })
     const e = evidence.get(cid)
     audit.push([
       r.row,
@@ -476,7 +490,7 @@ function sourceData(meta, info, evidence) {
       '',
       '',
       '',
-      meta.version || '0.1.0',
+      meta.version || '0.2.0',
       meta.date,
       '数据日期、来源版本和收录范围可能因记录不同。',
     ],
@@ -578,16 +592,113 @@ function sourceData(meta, info, evidence) {
   }
   return rows
 }
+const proteinHead = [
+  '化合物',
+  'ChEMBL ID',
+  'InChIKey',
+  '基因',
+  '蛋白名称',
+  '物种',
+  'UniProt',
+  '变体',
+  '证据类型',
+  '测量或结构',
+  '来源',
+  'PMID',
+  'DOI',
+  '文献 ID',
+  '年份',
+  'PDB 结构',
+  '配体',
+  '接触链',
+  '靶点 ID',
+  '实验 ID',
+  '测量 ID',
+  '机制 ID',
+  '其他 PMID',
+  '来源日期',
+  '范围说明',
+  '期刊',
+  '文献标题',
+]
+function proteinSheet(entities, evidence, extra = {}) {
+  const table = [proteinHead]
+  for (const { c } of entities.values()) {
+    if (!c.key || c.disputed) continue
+    const cm = c.chembl
+    const data = evidence.get(cm)
+    if (data?.scope === '映射冲突' || (data?.key && data.key !== c.key)) continue
+    const ex = Object.hasOwn(extra, c.key) ? extra[c.key] : {}
+    for (const r of proteinRecords(cm, data?.rows || [], ex, c.key)) {
+      if (table.length > 20000) throw Error('互作证据超过 20000 条，请分批导出。')
+      const source = r.pdb
+        ? ex.structures
+        : r.mechanismId
+          ? ex.mechanisms
+          : ex.binding?.rows?.some((x) => x.id === r.id)
+            ? ex.binding
+            : data
+      table.push([
+        title(c),
+        cm,
+        c.key,
+        r.gene,
+        r.target,
+        r.organism,
+        r.uniprot,
+        r.mutation || r.variantAccession,
+        proteinKinds[r.kind],
+        proteinText(r),
+        r.source,
+        id(r.pmid),
+        r.doi,
+        r.doc,
+        r.year,
+        r.pdb,
+        r.ligand,
+        r.chain,
+        r.targetId,
+        r.assay,
+        id(r.id),
+        r.mechanismId,
+        sourceTags(r).slice(1).join(', '),
+        source?.date?.slice(0, 10),
+        r.pdb
+          ? '结构接触不等于生理作用'
+          : r.kind === 'inhibition'
+            ? '抑制测量不能单独证明直接结合'
+            : r.mechanismId
+              ? '数据库直接互作注释'
+              : '结合实验中的亲和力测量',
+        r.journal,
+        r.paper,
+      ])
+    }
+  }
+  return table
+}
 export function report(result, meta = {}, info = {}) {
   const { audit, checked, entities, evidence, tally, repeats } = auditData(result)
   const { activities, targets, nPartial, knownTargets, assays, knownDocs } = activityData(evidence)
   const properties = propertiesData(entities, checked)
   const review = reviewData(checked, evidence)
   const sources = sourceData(meta, info, evidence)
+  const proteinRows = proteinSheet(entities, evidence, result.proteins)
+  sources.push([
+    '互作蛋白',
+    '已加载证据',
+    '',
+    '按结构及测量去重',
+    proteinRows.length - 1,
+    '',
+    '',
+    '',
+    '保留经完整 InChIKey 核实的 PDBe 接触链、ChEMBL 单蛋白直接互作注释及归属评分 9 的有效结合实验。文献和实验编号可点击。',
+  ])
   const n = checked.length
   const matched = (tally.confirmed || 0) + (tally.related || 0)
   const overview = [
-    ['ChemLens ' + (meta.version || '0.1.0'), '本次结果', '如何阅读', '快速跳转'],
+    ['ChemLens ' + (meta.version || '0.2.0'), '本次结果', '如何阅读', '快速跳转'],
     ['输入总行数', n, '保留原始行号和中间空白行。蓝色下划线可跳转到对应工作表或原始记录。', sheetNames[1]],
     ['身份核对通过率', n ? matched / n : '', '已确认和关联形式行数占输入总行数的比例，保留重复输入。'],
     ['已确认', tally.confirmed || 0, '此行对应一个明确的化合物。'],
@@ -618,6 +729,12 @@ export function report(result, meta = {}, info = {}) {
       nPartial,
       '以上统计限本次导出的记录。请留意缺失、未查询或截断的结果。',
       sheetNames[6],
+    ],
+    [
+      '蛋白互作证据数',
+      proteinRows.length - 1,
+      '每条结构、机制或测量各列一行，可能包含同一蛋白的多条证据。覆盖范围限已加载记录。',
+      sheetNames[7],
     ],
   ]
   return writeWorkbook([
@@ -702,6 +819,17 @@ export function report(result, meta = {}, info = {}) {
           ? String(row[1]).match(/https:\/\/\S+/)?.[0]
           : makeUrl(sources[0][i], row[i]),
     },
+    {
+      name: sheetNames[7],
+      rows: proteinRows,
+      freeze: 2,
+      widths: [
+        24, 18, 35, 16, 40, 23, 18, 19, 18, 29, 22, 16, 35, 20, 12, 16, 14, 20, 19, 19, 19, 17, 28, 18, 39,
+        23, 72,
+      ],
+      color: '07867D',
+      link: linkFor(proteinHead),
+    },
   ])
 }
 
@@ -739,7 +867,7 @@ export function template() {
       filter: false,
       widths: [24, 78],
       rows: [
-        ['ChemLens 0.1.0', '填写说明'],
+        ['ChemLens 0.2.0', '填写说明'],
         ['第一步', '打开「输入」，从第 2 行开始填写。第一列输入化合物名称或标识符，每行一项。'],
         ['编号', '混合输入时建议保留 CID、CHEMBL 或 CHEBI 前缀。裸数字按 PubChem CID 识别。'],
         ['结构', '可填写完整 InChIKey、InChI 或 SMILES。输入 SMILES 时建议加上 SMILES: 前缀。'],

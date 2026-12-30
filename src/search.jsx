@@ -43,6 +43,8 @@ export function SearchPanel({
   help,
   reset,
   online,
+  enabled,
+  toggle,
   live,
   network,
 }) {
@@ -328,6 +330,21 @@ export function SearchPanel({
             </select>
           </label>
         )}
+        {online && (
+          <div className="auto-net">
+            <button type="button" role="switch" aria-checked={enabled} aria-label="自动联网" onClick={toggle}>
+              <i aria-hidden="true" />
+              {enabled ? '自动联网' : '仅本地'}
+            </button>
+            <span>
+              {!enabled
+                ? '不发起外部查询'
+                : mode === 'single'
+                  ? '仅发送当前查询标识'
+                  : '仅补全打开的单行详情'}
+            </span>
+          </div>
+        )}
         <button className="primary" disabled={busy || !can} onClick={submit}>
           {busy ? <LoaderCircle className="spin" /> : <Search />}
           {busy ? '正在核对…' : mode === 'single' ? '查询化合物' : '开始核对'}
@@ -336,7 +353,7 @@ export function SearchPanel({
           <>
             <span className="field-label">快速体验</span>
             <div className="examples">
-              {['槲皮素', '咖啡因', '阿司匹林', '山奈酚', '芦丁', '布洛芬'].map((x) => (
+              {['槲皮素', '咖啡因', '阿司匹林', '红霉素', '山奈酚', '芦丁', '布洛芬'].map((x) => (
                 <button className={'pill' + (q === x ? ' on' : '')} key={x} onClick={() => search(x)}>
                   {x}
                 </button>
@@ -346,7 +363,7 @@ export function SearchPanel({
         )}
         {mode !== 'single' && (
           <p className="hint">
-            上限 10,000 行。用「名称 | CAS」交叉核对，保留竖线两边的空格。文件仅在本地处理。
+            上限 10,000 行。用「名称 | CAS」交叉核对，保留竖线两边的空格。整表在本地处理。
           </p>
         )}
       </div>
@@ -383,7 +400,7 @@ export function SearchPanel({
           <ShieldCheck />
           数据与隐私
         </button>
-        <span>v0.1.0</span>
+        <span>v{meta.version}</span>
         <p>本地收录 {fmt(meta.size)} 个分子</p>
       </div>
     </aside>

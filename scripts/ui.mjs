@@ -11,7 +11,9 @@ const browser = await chromium.launch({
   executablePath: process.env.CL_BROWSER || '/usr/bin/google-chrome',
   args: ['--disable-background-networking', '--disable-sync', '--disable-gpu', '--no-first-run'],
 })
-const html = pathToFileURL(resolve('build/ChemLens.html')).href
+const html = pathToFileURL(
+  resolve('build/' + JSON.parse(readFileSync('package.json')).version + '/ChemLens.html'),
+).href
 let p
 try {
   const errors = [],
@@ -87,9 +89,34 @@ try {
     )
   }
   await wait('槲皮素')
+  const onlineSwitch = cl.getByRole('switch', { name: '自动联网' })
+  if (host) {
+    assert.equal(await onlineSwitch.getAttribute('aria-checked'), 'true')
+    await onlineSwitch.click()
+  }
+  assert.equal(await cl.getByText('联网补查身份', { exact: true }).count(), 0)
   assert.match(await cl.locator('.coverage').innerText(), /240 \/ 2,978/)
   assert.equal(await cl.locator('.ringLegend button').count(), 4)
   await snap(host ? 'dsh' : 'overview')
+  await tap('已报道互作蛋白')
+  const protein = cl.locator('.protein-view')
+  const finder = protein.getByLabel('搜索互作蛋白')
+  await protein.locator('.protein-card').first().waitFor()
+  await finder.fill('4WNJ')
+  await protein.locator('a[href="https://www.rcsb.org/structure/4WNJ"]').waitFor()
+  assert.match(await protein.innerText(), /TTR/)
+  assert.match(await protein.innerText(), /P02766/)
+  assert.equal(await protein.locator('a[href="https://pubmed.ncbi.nlm.nih.gov/26249340/"]').count(), 1)
+  await finder.fill('')
+  await protein.getByLabel('互作证据类型').selectOption('inhibition')
+  await protein.locator('.protein-assay button').first().click()
+  assert.match(await cl.locator('dialog').innerText(), /IC50/)
+  await tap('关闭')
+  await tap('清空筛选')
+  await protein.scrollIntoViewIfNeeded()
+  await cl.locator('.viewtabs').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+  await snap('proteins')
+  await tap('活性概览')
   await save('保存身份卡', 'identity.png')
   await tap('身份详情')
   assert.match(await cl.locator('dialog').innerText(), /REFJWTPEDVJJIY-UHFFFAOYSA-N/)
@@ -140,6 +167,22 @@ try {
     await input.fill(term)
     await input.press('Enter')
   }
+  await search('红霉素')
+  await wait('红霉素')
+  assert.match(await cl.locator('.coverage').innerText(), /100 \/ 4,614/)
+  await tap('已报道互作蛋白')
+  await finder.fill('MLNR')
+  await protein.locator('a[href="https://www.rcsb.org/structure/8IBU"]').waitFor()
+  assert.match(await protein.innerText(), /O43193/)
+  assert.match(await protein.innerText(), /36921049/)
+  assert.match(await protein.innerText(), /Structural basis for motilin and erythromycin recognition/i)
+  assert.match(await protein.innerText(), /Sci Adv/)
+  await finder.fill('motilin and erythromycin')
+  await protein.locator('a[href="https://www.rcsb.org/structure/8IBU"]').waitFor()
+  await finder.fill('MLNR')
+  await snap('erythromycin')
+  await tap('导出结果')
+  await save(/Excel 完整报告/, 'red.xlsx')
   await search('儿茶素')
   await cl.locator('.candidate').first().waitFor()
   assert((await cl.locator('.candidate').count()) > 1)
@@ -195,6 +238,24 @@ try {
       await p.waitForTimeout(80)
       const dims = await cl.evaluate((e) => [e.clientWidth, e.scrollWidth])
       assert(dims[0] + 1 >= dims[1], 'Horizontal overflow ' + width + ' ' + dims)
+      await tap('已报道互作蛋白')
+      await protein.locator('.protein-card').first().waitFor()
+      await cl.locator('.viewtabs').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+      const metrics = await cl.evaluate((el) => [
+        el.clientWidth,
+        el.scrollWidth,
+        ...Array.from(el.querySelectorAll('.protein-view,.viewtabs,.protein-card,.entry')).flatMap((x) => [
+          x.clientWidth,
+          x.scrollWidth,
+        ]),
+      ])
+      for (let i = 0; i < metrics.length; i += 2)
+        assert(
+          metrics[i] + 2 >= metrics[i + 1],
+          'Protein panel overflow ' + width + ' at ' + i + ' ' + metrics,
+        )
+      if ([390, 967, 1280, 325].includes(width)) await snap('proteins-' + width)
+      await tap('活性概览')
       if (width === 390 || width === 967) {
         await cl.evaluate((e) => (e.scrollTop = 0))
         await snap('width-' + width)
@@ -202,42 +263,22 @@ try {
     }
     console.log('PASS widths 325–1280')
   } else {
-    await tap('联网核对')
-    assert.match(await cl.locator('dialog').innerText(), /REFJWTPEDVJJIY-UHFFFAOYSA-N/)
-    await tap('取消')
-    assert.deepEqual(calls, [])
-    if (process.env.CL_LIVE === '1') {
-      p.on('response', (r) => {
-        if (new URL(r.url()).pathname === '/api/chemlens/v1/query')
-          console.log('DSH live response', r.status())
-      })
-      await tap('联网核对')
-      await tap('确认查询')
-      await cl.locator('.network-busy').waitFor({ state: 'hidden', timeout: 75000 })
-      await p.waitForTimeout(200)
-      console.log(
-        'Live identity',
-        await cl
-          .locator('.toast')
-          .first()
-          .innerText({ timeout: 1500 })
-          .catch(() => ''),
-      )
-      await tap('联网查活性')
-      await tap('确认查询')
-      await cl.locator('.network-busy').waitFor({ state: 'hidden', timeout: 75000 })
-      await p.waitForTimeout(250)
-      console.log(
-        'Live evidence',
-        await cl.locator('.coverage').innerText(),
-        await cl
-          .locator('.toast')
-          .first()
-          .innerText({ timeout: 1000 })
-          .catch(() => ''),
-      )
-      await snap('online')
-    }
+    await onlineSwitch.click()
+    assert.equal(await onlineSwitch.getAttribute('aria-checked'), 'true')
+    const { exercise } = await import('./ui-network.mjs')
+    await exercise({
+      p,
+      cl,
+      tap,
+      search,
+      wait,
+      snap,
+      onlineSwitch,
+      calls,
+      save,
+      out,
+      live: process.env.CL_LIVE === '1',
+    })
   }
   assert.deepEqual(errors, [])
   console.log('PASS', host ? 'DSH UI' : 'offline HTML')

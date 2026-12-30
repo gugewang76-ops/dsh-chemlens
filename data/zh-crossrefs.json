@@ -1,0 +1,207 @@
+{
+  "verified": "2026-12-30",
+  "rows": [
+    {
+      "zh": "奥美拉唑",
+      "wd": "Q422210",
+      "cid": 4594,
+      "key": "SUBDBMMJDZJVOS-UHFFFAOYSA-N",
+      "cas": "73590-58-6",
+      "chembl": "CHEMBL1503"
+    },
+    {
+      "zh": "氟西汀",
+      "wd": "Q422244",
+      "cid": 3386,
+      "key": "RTHCYVBBDHJXIQ-UHFFFAOYSA-N",
+      "cas": "54910-89-3",
+      "chembl": "CHEMBL41",
+      "chebi": "CHEBI:86990"
+    },
+    {
+      "zh": "罗红霉素",
+      "wd": "Q424037",
+      "cid": 6915744,
+      "key": "RXZBMPWDPOLZGW-XMRMVWPWSA-N",
+      "cas": "80214-83-1",
+      "chembl": "CHEMBL1214185"
+    },
+    {
+      "zh": "克拉霉素",
+      "wd": "Q118551",
+      "cid": 84029,
+      "key": "AGOYDEPGAOXOCK-KCBOHYOISA-N",
+      "cas": "81103-11-9",
+      "chembl": "CHEMBL1741"
+    },
+    {
+      "zh": "雷贝拉唑",
+      "wd": "Q3515",
+      "cid": 5029,
+      "key": "YREYEVIYCVEVJK-UHFFFAOYSA-N",
+      "cas": "117976-89-3",
+      "chembl": "CHEMBL1219"
+    },
+    {
+      "zh": "泮托拉唑",
+      "wd": "Q286846",
+      "cid": 4679,
+      "key": "IQPSEEYGBUAQFF-UHFFFAOYSA-N",
+      "cas": "102625-70-7",
+      "chembl": "CHEMBL1502"
+    },
+    {
+      "zh": "普伐他汀",
+      "wd": "Q1240093",
+      "cid": 54687,
+      "key": "TUZYXOIXSAXUGO-PZAWKZKUSA-N",
+      "cas": "81093-37-0",
+      "chembl": "CHEMBL1144"
+    },
+    {
+      "zh": "地氯雷他定",
+      "wd": "Q418060",
+      "cid": 124087,
+      "key": "JAUOIFJMECXRGI-UHFFFAOYSA-N",
+      "cas": "100643-71-8",
+      "chembl": "CHEMBL1172"
+    },
+    {
+      "zh": "缬沙坦",
+      "wd": "Q155472",
+      "cid": 60846,
+      "key": "ACWBQPMHZXGDFX-QFIPXVFZSA-N",
+      "cas": "137862-53-4",
+      "chembl": "CHEMBL1069"
+    },
+    {
+      "zh": "美洛昔康",
+      "wd": "Q414028",
+      "cid": 54677470,
+      "key": "ZRVUJXDFFKFLMG-UHFFFAOYSA-N",
+      "cas": "71125-38-7",
+      "chembl": "CHEMBL599"
+    },
+    {
+      "zh": "美托洛尔",
+      "wd": "Q409468",
+      "cid": 4171,
+      "key": "IUBSYMUCCVWXPE-UHFFFAOYSA-N",
+      "cas": "51384-51-1",
+      "chembl": "CHEMBL13"
+    },
+    {
+      "zh": "西酞普兰",
+      "wd": "Q409672",
+      "cid": 2771,
+      "key": "WSEQXVZVJXJVFP-UHFFFAOYSA-N",
+      "cas": "59729-33-8",
+      "chembl": "CHEMBL549"
+    },
+    {
+      "zh": "艾司西酞普兰",
+      "wd": "Q423757",
+      "cid": 146570,
+      "key": "WSEQXVZVJXJVFP-FQEVSTJZSA-N",
+      "cas": "128196-01-0",
+      "chembl": "CHEMBL1508"
+    },
+    {
+      "zh": "文拉法辛",
+      "wd": "Q898407",
+      "cid": 5656,
+      "key": "PNVNVHUZROJLTJ-UHFFFAOYSA-N",
+      "cas": "93413-69-5",
+      "chembl": "CHEMBL637"
+    },
+    {
+      "zh": "度洛西汀",
+      "wd": "Q411932",
+      "cid": 60835,
+      "key": "ZEUITGRIYCTCEM-KRWDZBQOSA-N",
+      "cas": "116539-59-4",
+      "chembl": "CHEMBL1175"
+    },
+    {
+      "zh": "氯氮平",
+      "wd": "Q221361",
+      "cid": 135398737,
+      "key": "QZUDBNBUXVUHMW-UHFFFAOYSA-N",
+      "cas": "5786-21-0",
+      "chembl": "CHEMBL42"
+    },
+    {
+      "zh": "利培酮",
+      "wd": "Q412443",
+      "cid": 5073,
+      "key": "RAPZEAPATHNIPO-UHFFFAOYSA-N",
+      "cas": "106266-06-2",
+      "chembl": "CHEMBL85"
+    },
+    {
+      "zh": "奥氮平",
+      "wd": "Q201872",
+      "cid": 135398745,
+      "key": "KVWDHTXUZHCGIO-UHFFFAOYSA-N",
+      "cas": "132539-06-1",
+      "chembl": "CHEMBL715"
+    },
+    {
+      "zh": "非布司他",
+      "wd": "Q417296",
+      "cid": 134018,
+      "key": "BQSJTQLCZDPROO-UHFFFAOYSA-N",
+      "cas": "144060-53-7",
+      "chembl": "CHEMBL1164729"
+    },
+    {
+      "zh": "雷帕霉素",
+      "wd": "Q32089",
+      "cid": 5284616,
+      "key": "QFJCIRLUMZQUOT-HPLJOQBZSA-N",
+      "cas": "53123-88-9",
+      "chembl": "CHEMBL413",
+      "chebi": "CHEBI:9168"
+    },
+    {
+      "zh": "环孢素",
+      "wd": "Q367700",
+      "cid": 5284373,
+      "key": "PMATZTZNYRCHOR-CGLBZJNRSA-N",
+      "chembl": "CHEMBL160"
+    },
+    {
+      "zh": "丹参酮IIA",
+      "wd": "Q27187517",
+      "cid": 164676,
+      "key": "HYXITZLLTYIPOF-UHFFFAOYSA-N",
+      "cas": "568-72-9",
+      "chembl": "CHEMBL187266",
+      "chebi": "CHEBI:108595"
+    },
+    {
+      "zh": "左旋肉碱",
+      "wd": "Q243309",
+      "cid": 288,
+      "key": "PHIQHXFUZVPYII-UHFFFAOYSA-N",
+      "cas": "406-76-8",
+      "chembl": "CHEMBL172513"
+    },
+    {
+      "zh": "熊去氧胆酸",
+      "wd": "Q241374",
+      "cid": 31401,
+      "key": "RUDATBOHQWOJDD-UZVSRGJWSA-N",
+      "cas": "128-13-2",
+      "chembl": "CHEMBL1551"
+    },
+    {
+      "zh": "辅酶Q10",
+      "wd": "Q321285",
+      "cid": 5281915,
+      "key": "ACTIUHUUMQJHFO-UPTCCGCDSA-N",
+      "cas": "303-98-0",
+      "chembl": "CHEMBL454801"
+    }
+  ]
+}

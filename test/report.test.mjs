@@ -206,7 +206,7 @@ const fixture = () => {
 test('Report · seven linked worksheets, one row per selected measurement, no leakage across identities', () => {
   const data = report(fixture(), { sources: ['synthetic'] }, { file: 'Test.xlsx' })
   const view = inspectTable(data, { format: 'xlsx' })
-  assert.equal(view.visibleSheets.length, 7)
+  assert.equal(view.visibleSheets.length, 8)
   assert.deepEqual(column(data, '02 身份核对', '原行号'), ['2', '3', '4', '5', '6', '7'])
   assert.deepEqual(column(data, '02 身份核对', '状态'), [
     '已确认',

@@ -302,6 +302,13 @@ export function Identity({ m, row, diagram, saveImage }) {
         <Pair label="IUPAC" value={m.iupac} copy />
         <Pair label="别名" value={m.aliases?.join(' · ')} />
         <Pair label="数据来源" value={m.source} />
+        {m.wd && (
+          <Pair
+            label="中文名来源"
+            value={'Wikidata · ' + m.wd}
+            url={'https://www.wikidata.org/wiki/' + encodeURIComponent(m.wd)}
+          />
+        )}
       </dl>
       <p className="hint">
         CAS 为来源数据库中的交叉引用或同义名，需结合结构核实。数据库条目不代表对手中试剂的实物鉴定。

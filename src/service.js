@@ -10,7 +10,7 @@ const unpack = (v) =>
     Uint8Array.fromBase64 ? Uint8Array.fromBase64(v) : Uint8Array.from(atob(v), (c) => c.charCodeAt(0)),
   )
 export function openDb(payload) {
-  const { molecules, activities, date } = JSON.parse(strFromU8(unpack(payload.data)))
+  const { molecules, activities, proteins = {}, date } = JSON.parse(strFromU8(unpack(payload.data)))
   let ready
   function rdkit() {
     return (ready ??= WebAssembly.compile(unpack(payload.wasm))
@@ -28,7 +28,7 @@ export function openDb(payload) {
   }
   const index = createIndex(molecules, rdkit)
   const meta = {
-    version: '0.1.0',
+    version: '0.2.0',
     date,
     sources: sourceNames,
     size: molecules.length,
@@ -37,8 +37,14 @@ export function openDb(payload) {
     zhCount: molecules.filter((m) => m.zh).length,
   }
   const resolve = async (rows) => ({ rows: await index.resolve(rows) })
-  const makeReport = (rows, live = {}, info = {}, format = 'xlsx') => {
-    const result = { rows, activities: selected(rows, { ...activities, ...live }) }
+  const makeReport = (rows, live = {}, info = {}, format = 'xlsx', onlineProteins = {}) => {
+    const byKey = {}
+    for (const r of rows)
+      if (r.match?.key) {
+        const k = r.match.key
+        byKey[k] = { ...proteins[k], ...onlineProteins[k] }
+      }
+    const result = { rows, activities: selected(rows, { ...activities, ...live }), proteins: byKey }
     return (format === 'csv' ? csv : report)(result, meta, info)
   }
   async function task(op, x = {}) {
@@ -58,27 +64,40 @@ export function openDb(payload) {
       }
       case 'detail': {
         const m = x.m
-        let structureData, problem
+        let structureData,
+          problem,
+          blockEvidence = false
         if (m.smiles) {
           try {
             structureData = structure(await rdkit(), m.smiles, true)
-            if (m.key && m.key !== structureData.key) throw Error('渲染结构与数据库标识不一致，请核对来源。')
+            if (m.key && m.key !== structureData.key) {
+              blockEvidence = true
+              throw Error('渲染结构与数据库标识不一致，请核对来源。')
+            }
           } catch (e) {
             problem = e.message || '无法绘制该结构。'
             structureData = null
           }
         }
         const related = index.related(m)
-        const activity = activities[m.chembl]
-        return { structureData, problem, related, activity }
+        const a = activities[m.chembl]
+        const activity = a?.key === m.key ? a : undefined
+        return {
+          structureData,
+          problem,
+          blockEvidence,
+          related,
+          activity: blockEvidence ? undefined : activity,
+          proteins: blockEvidence ? undefined : proteins[m.key],
+        }
       }
       case 'report':
-        return makeReport(x.rows, x.live, x.info, x.format)
+        return makeReport(x.rows, x.live, x.info, x.format, x.proteins)
       case 'template':
         return template()
       default:
         throw Error('未知本地操作')
     }
   }
-  return { index, meta, activities, task, makeReport, stats }
+  return { index, meta, activities, proteins, task, makeReport, stats }
 }

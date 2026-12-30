@@ -155,11 +155,25 @@ export function createIndex(molecules, rdkit) {
       const all = unique(refs.flatMap((r) => r.candidates))
       const good = all.filter((m) => refs.every((r) => r.candidates.some((x) => idOf(x) === idOf(m))))
       if (good.length === 1) return { ...matched(row, input, 'auto', good, '多项标识指向同一条目') }
+      if (refs.some((r) => r.status === 'invalid')) return fail('有标识格式无效，请检查各项输入。')
+      const known = unique(refs.filter((r) => r.match).map((r) => idOf(r.match)))
+      if (known.length > 1)
+        return {
+          row,
+          input,
+          kind,
+          status: 'conflict',
+          match: null,
+          candidates: all,
+          reason: '已有标识指向不同结构，已暂停关联活性。',
+        }
       if (refs.some((r) => !r.candidates.length))
         return {
           row,
           input,
           kind,
+          parts: refs,
+          blockOnline: !!molblock,
           status: 'unmatched',
           reason: '至少有一个标识未核实，请拆行检查。',
           match: null,
@@ -190,6 +204,7 @@ export function createIndex(molecules, rdkit) {
           match: null,
           status: conflict ? 'conflict' : 'unmatched',
           reason: conflict ? 'SDF 结构与附带标识冲突，已暂停关联活性。' : 'SDF 结构和附带标识尚未同时核实。',
+          blockOnline: true,
           candidates: unique([...m, ...r.candidates]),
         }
       }
@@ -218,6 +233,7 @@ export function createIndex(molecules, rdkit) {
         if (q.kind === 'inchi') {
           key = rd.get_inchikey_for_inchi(q.value)
           if (!keyRE.test(key)) return fail('InChI 无法转为完整 InChIKey。')
+          computed = { key }
         } else {
           computed = structure(rd, molblock || q.value)
           key = computed.key
@@ -234,7 +250,7 @@ export function createIndex(molecules, rdkit) {
           candidates: [],
           status: 'unmatched',
           computed,
-          reason: computed ? '结构可解析，尚无对应数据库条目。' : '本地索引未命中，可核对拼写或按需联网。',
+          reason: computed ? '结构可解析，本地暂无对应条目。' : '本地索引没有匹配的条目。',
         }
       return matched(row, input, q.kind, hits, reason)
     } catch (e) {

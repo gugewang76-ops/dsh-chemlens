@@ -10,6 +10,50 @@ const pkg = readJSON('package.json')
 const raw = readJSON('data/compounds.json'),
   activities = readJSON('data/activities.json')
 const snapshot = readJSON('data/identity-meta.json')
+const bindings = readJSON('data/protein-snapshots.json')
+const structures = readJSON('data/structure-snapshots.json')
+const bibliography = readJSON('data/protein-sources.json')
+for (const { molecule: m, activity, binding } of readJSON('data/reference.json')) {
+  if (
+    raw.some((x) => x.key === m.key || x.cid === m.cid) ||
+    activity.key !== m.key ||
+    binding.key !== m.key ||
+    binding.rows.some((r) => r.chembl !== m.chembl)
+  )
+    throw Error('补充快照标识冲突')
+  raw.push(m)
+  activities[m.chembl] = activity
+  bindings[m.chembl] = { ...bindings[m.chembl], key: m.key, binding }
+}
+const proteins = {}
+for (const m of raw) {
+  const extra = bindings[m.chembl],
+    pdb = structures[m.key]
+  if (!extra && !pdb) continue
+  if (
+    (extra &&
+      (extra.key !== m.key ||
+        ['binding', 'mechanisms'].some((k) => extra[k]?.rows?.some((r) => r.chembl !== m.chembl)))) ||
+    (pdb && (pdb.key !== m.key || pdb.rows.some((r) => r.key !== m.key)))
+  )
+    throw Error('互作证据标识冲突 ' + m.key)
+  proteins[m.key] = { ...extra, structures: pdb }
+}
+for (const group of [
+  ...Object.values(activities),
+  ...Object.values(bindings).map((x) => x.binding),
+  ...Object.values(structures),
+]) {
+  for (const r of group?.rows || []) {
+    const citation = bibliography[r.pdb || r.doc]
+    if (!citation?.paper) continue
+    if (r.pmid && citation.pmid && r.pmid !== citation.pmid) continue
+    if (r.doi && citation.doi && r.doi.toLowerCase() !== citation.doi.toLowerCase()) continue
+    if (r.pdb && !((r.pmid && citation.pmid) || (r.doi && citation.doi))) continue
+    r.paper = citation.paper
+    if (citation.journal) r.journal = citation.journal
+  }
+}
 const date = (snapshot.date || snapshot.retrieved || snapshot.snapshot || new Date().toISOString()).slice(
   0,
   10,
@@ -21,7 +65,7 @@ for (const [id, a] of Object.entries(activities)) {
     throw Error('活性对应结构未核实 ' + id)
   if (a.rows.some((r) => r.chembl !== id)) throw Error('活性混入其他分子 ' + id)
 }
-for (const p of ['lib', 'build', 'assets']) mkdirSync(p, { recursive: true })
+for (const p of ['lib', 'build/' + pkg.version, 'assets']) mkdirSync(p, { recursive: true })
 let credits = '# ChemLens ' + pkg.version + ' · 数据与第三方组件\n\n'
 for (const p of ['IDENTITY.md', 'ACTIVITY.md', 'scripts/saxes-license.txt', 'scripts/rdkit-license.txt']) {
   if (existsSync(p))
@@ -37,7 +81,7 @@ const icon = new Resvg(read('assets/icon.svg'), { fitTo: { mode: 'width', value:
 write('assets/icon.png', icon)
 const zip = (v) => gzipSync(v, { level: 9 }).toString('base64')
 const object = {
-  data: zip(JSON.stringify({ molecules: raw, activities, date })),
+  data: zip(JSON.stringify({ molecules: raw, activities, proteins, date })),
   wasm: zip(read(require.resolve('@rdkit/rdkit/RDKit_minimal.wasm'))),
 }
 const literal = JSON.stringify(object)
@@ -95,7 +139,7 @@ const esc = (s) => s.replace(/<\/script/gi, '<\\/script')
 const policy =
   "default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; worker-src blob:; img-src data: blob:; base-uri 'none'; connect-src 'none'; form-action 'none'"
 write(
-  'build/ChemLens.html',
+  'build/' + pkg.version + '/ChemLens.html',
   '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="' +
     policy +
     '"><title>化合物身份与活性助手 · ChemLens ' +

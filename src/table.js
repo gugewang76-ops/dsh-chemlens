@@ -630,7 +630,7 @@ function safeText(text) {
 }
 const span = (text) => text.replace(/[^\x00-\x7f]/g, 'xx').length
 const trusted =
-  /^https:\/\/(?:www\.ebi\.ac\.uk|pubchem\.ncbi\.nlm\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.uniprot\.org|doi\.org|creativecommons\.org)\/[^\\\s\x00-\x1f]*$/i
+  /^https:\/\/(?:www\.ebi\.ac\.uk|pubchem\.ncbi\.nlm\.nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|www\.uniprot\.org|www\.rcsb\.org|www\.wikidata\.org|doi\.org|creativecommons\.org)\/[^\\\s\x00-\x1f]*$/i
 // Numeric scales keep overview counts comparable and retain the exact value for sorting.
 function renderBars(bars = []) {
   return bars
