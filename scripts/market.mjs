@@ -31,6 +31,10 @@ function update(file, source, publishTimestamp) {
   const current = { version: pkg.version, publishTimestamp, source, engines: pkg.engines }
   const prior = entry.versions.find((v) => v.version === pkg.version)
   if (prior) assert.deepEqual(current, prior, 'Published version metadata changed')
+  // Keep the catalog tile usable even on networks where raw.githubusercontent.com is slow.
+  const svg = git('show', hash + ':assets/icon.svg')
+  assert.ok(Buffer.byteLength(svg) < 4096 && !/<script|<image|href=|onload=/i.test(svg))
+  entry.icon = 'data:image/svg+xml;base64,' + Buffer.from(svg, 'utf8').toString('base64')
   entry.description = description
   entry.keywords = keywords
   entry.metadata = { category: 'tools' }
