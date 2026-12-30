@@ -12,16 +12,20 @@
 
 **从 0.1.0 升级**　在「插件 → 我的」选中「化合物身份与活性助手」，在「版本信息」点「重新检查」，再点「升级到 0.2.0 → 更新」。看到「已更新到 0.2.0」后点「完成」。若使用 Git 安装，请回到[原 Git 索引](https://raw.githubusercontent.com/gugewang76-ops/dsh-chemlens/main/index.json)选择更新，并按提示重载。
 
-**从市场搜索**　在「插件 → 发现」搜索 `ChemLens`、`dsh-chemlens` 或「化合物身份与活性助手」，核对作者 `gugewang76-ops`、版本 **0.2.0**。未看到「发现」可在「插件 → 实验性」启用「自定义插件索引」。如果市场暂时只显示旧版，可在「添加索引源」粘贴以下地址，再刷新并搜索。
+**从「插件市场」安装**　使用 DSH Market 的用户可以搜索 `ChemLens`，找到 `gugewang76-ops` 的 `dsh-chemlens`，点「安装」。如果卡片版本还没刷新，展开「指定版本」，只输入 `0.2.0`，点「确认安装」。安装完成后按提示刷新或重启，在「插件 → 我的」核对实际版本。若没有「指定版本」，用上方「添加插件」入口。
+
+**从自定义索引搜索**　在「插件 → 发现」搜索 `ChemLens`、`dsh-chemlens` 或「化合物身份与活性助手」，核对作者 `gugewang76-ops`、版本 **0.2.0**。未看到「发现」可在「插件 → 实验性」启用「自定义插件索引」。如果市场暂时只显示旧版，可在「添加索引源」粘贴以下地址，再刷新并搜索。
 
 ```text
 https://raw.githubusercontent.com/gugewang76-ops/dsh-chemlens/main/npm-index.json
 ```
 
-部分网络下索引或镜像更新较慢。此时可以使用上方的完整包名或在终端指定版本。原先用本地安装包的用户也可使用此命令切换到 npm 版。默认桌面配置为 `desktop`。
+**桌面版请在应用内操作。** DSH 0.4.0-rc.2 由桌面应用管理 `desktop` 配置，命令行会拒绝直接写入。请使用上方的「添加插件」或「我的」。若安装包附带的旧说明提到命令行管理桌面配置，请以本页为准。[下载分步图解](https://github.com/gugewang76-ops/dsh-chemlens/releases/download/v0.2.0/ChemLens-0.2.0-Guide.html)（下载后用浏览器打开）。
+
+**命令行 Web 版**　仅在使用 DSH 的 `web` 配置时运行下列命令。该操作只影响 Web 版。
 
 ```sh
-dsh plugin --profile desktop add --ignore-scripts --registry https://registry.npmjs.org dsh-chemlens@0.2.0
+dsh plugin --profile web add --ignore-scripts --registry https://registry.npmjs.org dsh-chemlens@0.2.0
 ```
 
 [npm 版本页](https://www.npmjs.com/package/dsh-chemlens/v/0.2.0) · [下载插件包](https://github.com/gugewang76-ops/dsh-chemlens/releases/download/v0.2.0/dsh-chemlens-0.2.0.tgz) · [离线版、模板与校验值](https://github.com/gugewang76-ops/dsh-chemlens/releases/tag/v0.2.0)
