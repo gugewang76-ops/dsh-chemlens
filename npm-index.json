@@ -26,8 +26,8 @@
         "en": "ChemLens · Compound Identity and Activity"
       },
       "description": {
-        "zh": "ChemLens 化合物身份与活性助手，核对中文名称、CAS、SMILES 与结构，查看 ChEMBL 实验及文献，批量导出 Excel。",
-        "en": "Verify compound identities, inspect experimental bioactivity and export records with source links."
+        "zh": "ChemLens 化合物身份与活性助手，核对中英文名、CAS 与结构，自动补全活性，按互作蛋白查看实验和文献，导出 Excel。",
+        "en": "Resolve compound identifiers, look up bioactivity and trace reported protein interactions to experiments and publications."
       },
       "author": "gugewang76-ops",
       "homepage": "https://github.com/gugewang76-ops/dsh-chemlens#readme",
@@ -40,6 +40,16 @@
       "icon": "https://raw.githubusercontent.com/gugewang76-ops/dsh-chemlens/main/assets/icon.png",
       "versions": [
         {
+          "version": "0.2.0",
+          "publishTimestamp": 1798608212,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.5 <0.4.0"
+          }
+        },
+        {
           "version": "0.1.0",
           "publishTimestamp": 1798425804,
           "source": {
@@ -51,17 +61,21 @@
         }
       ],
       "keywords": [
+        "ChemLens",
         "化合物",
+        "化合物身份与活性助手",
         "化合物身份",
         "生物活性",
+        "互作蛋白",
         "靶点",
         "分子结构",
         "PubChem",
         "ChEMBL",
+        "UniProt",
+        "PDB",
         "CAS",
         "SMILES",
-        "InChIKey",
-        "ChemLens"
+        "InChIKey"
       ]
     }
   ]
